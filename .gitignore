@@ -1,0 +1,6 @@
+# arquivos de trabalho grandes (refeitos pelo build)
+build/render/
+build/mix/
+build/qa/probe*.json
+build/qa/bg.png
+__pycache__/

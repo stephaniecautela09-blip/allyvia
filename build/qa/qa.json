@@ -1,0 +1,295 @@
+{
+ "area_segura_caixas": {
+  "quadros_verificados": 897,
+  "violacoes": [],
+  "n_violacoes": 0,
+  "menor_folga_px": {
+   "left": {
+    "folga": 15,
+    "quadro": 0,
+    "texto": "Ele sabe explicar"
+   },
+   "right": {
+    "folga": 15,
+    "quadro": 403,
+    "texto": "Um pedaço de proteína"
+   },
+   "top": {
+    "folga": 176.0,
+    "quadro": 688,
+    "texto": "Não se compra"
+   },
+   "bottom": {
+    "folga": 0,
+    "quadro": 2,
+    "texto": "Seu fornecedor sabe explicar"
+   }
+  }
+ },
+ "cortes": [
+  {
+   "quadro": 77,
+   "tempo_s": 2.567,
+   "de": "Cena 1",
+   "para": "Cena 2"
+  },
+  {
+   "quadro": 305,
+   "tempo_s": 10.167,
+   "de": "Cena 2",
+   "para": "Cena 3a"
+  },
+  {
+   "quadro": 393,
+   "tempo_s": 13.1,
+   "de": "Cena 3a",
+   "para": "Cena 3b"
+  },
+  {
+   "quadro": 470,
+   "tempo_s": 15.667,
+   "de": "Cena 3b",
+   "para": "Cena 3c"
+  },
+  {
+   "quadro": 678,
+   "tempo_s": 22.6,
+   "de": "Cena 3c",
+   "para": "Cena 4"
+  },
+  {
+   "quadro": 812,
+   "tempo_s": 27.067,
+   "de": "Cena 4",
+   "para": "Fecho"
+  }
+ ],
+ "duracao_cenas_s": {
+  "Cena 1": 2.567,
+  "Cena 2": 7.6,
+  "Cena 3a": 2.933,
+  "Cena 3b": 2.567,
+  "Cena 3c": 6.933,
+  "Cena 4": 4.467,
+  "Fecho": 2.833
+ },
+ "area_segura_pixels": {
+  "quadros": 897,
+  "quadros_com_tinta_fora": 0,
+  "pixels_fora_max": 0
+ },
+ "cores": {
+  "pixels_por_cor_da_paleta": {
+   "vinho": 0,
+   "perola": 20767402,
+   "nevoa": 8669963,
+   "latao": 1913241,
+   "bordo": 14526
+  },
+  "pixels_fora_da_paleta_max_por_quadro": 1840,
+  "pixels_fora_da_paleta_total": 12747,
+  "quadros_com_pixel_fora_da_paleta": [
+   5,
+   6,
+   7,
+   8,
+   219,
+   220,
+   394,
+   395,
+   397,
+   398,
+   399,
+   403,
+   404,
+   405,
+   448,
+   449,
+   450,
+   451,
+   535,
+   538,
+   539,
+   540,
+   541,
+   542,
+   543,
+   544,
+   545,
+   546,
+   547,
+   548
+  ]
+ },
+ "destaque_latao": {
+  "Cena 1": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 34
+  },
+  "Cena 2": {
+   "max_regioes_latao_na_cena": 2,
+   "quadros_com_2_regioes": [
+    {
+     "de_quadro": 218,
+     "ate_quadro": 218,
+     "duracao_s": 0.033
+    }
+   ],
+   "legenda_com_latao_quadros": 0
+  },
+  "Cena 3a": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 0
+  },
+  "Cena 3b": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 19
+  },
+  "Cena 3c": {
+   "max_regioes_latao_na_cena": 2,
+   "quadros_com_2_regioes": [
+    {
+     "de_quadro": 612,
+     "ate_quadro": 617,
+     "duracao_s": 0.2
+    }
+   ],
+   "legenda_com_latao_quadros": 0
+  },
+  "Cena 4": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 0
+  },
+  "Fecho": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 18
+  }
+ },
+ "cortes_secos": [
+  {
+   "quadro": 77,
+   "mudanca_media_no_corte": 3.0,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "quadro": 305,
+   "mudanca_media_no_corte": 2.39,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "quadro": 393,
+   "mudanca_media_no_corte": 1.27,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "quadro": 470,
+   "mudanca_media_no_corte": 4.85,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "quadro": 678,
+   "mudanca_media_no_corte": 4.2,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "quadro": 812,
+   "mudanca_media_no_corte": 4.61,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "legenda_estilo": {
+  "fontFamily": "Manrope, sans-serif",
+  "fontWeight": "600",
+  "fontSize": "56px",
+  "lineHeight": "67.2px",
+  "color": "rgb(247, 242, 240)",
+  "background": "rgba(30, 4, 8, 0.82)",
+  "padding": "10px",
+  "textTransform": "none",
+  "textAlign": "center",
+  "box": {
+   "left": 252.125,
+   "top": 1160.8125,
+   "right": 827.875,
+   "bottom": 1248,
+   "height": 87.1875
+  },
+  "linhas": 1,
+  "base_da_caixa_ate_o_pe_px": 672
+ },
+ "legenda_posicao": {
+  "quadros_com_legenda": 880,
+  "base_px_do_pe": [
+   672
+  ],
+  "altura_caixa_px": [
+   87.2
+  ],
+  "largura_max_caixa_px": 840.5
+ },
+ "contraste": {
+  "perola_sobre_vinho": 17.58,
+  "nevoa_sobre_vinho": 15.02,
+  "latao_sobre_vinho": 8.58,
+  "bordo_sobre_vinho": 1.65
+ },
+ "logo": {
+  "tinta_do_logo_px": {
+   "top": 469,
+   "bottom": 597,
+   "left": 334,
+   "right": 747
+  },
+  "x_altura_do_A_px": 98,
+  "menor_distancia_ate_outro_elemento_px": 124.0,
+  "onde": [
+   396,
+   721
+  ],
+  "folga_ate_bordas_do_quadro_px": {
+   "esq": 334,
+   "dir": 332,
+   "topo": 469
+  },
+  "respeita_x": true
+ },
+ "audio_mp4": {
+  "LUFS_integrado": -14.0,
+  "LRA": 3.3,
+  "true_peak_dBTP": -2.6,
+  "defasagem_vs_mix_ms": 0.0,
+  "pico_amostra_dBFS": -2.63,
+  "amostras_em_0dBFS": 0
+ },
+ "srt_x_transcricao": {
+  "palavras_srt": 87,
+  "palavras_transcricao": 87,
+  "iguais_palavra_por_palavra": true,
+  "blocos_cobrem_a_fala": true,
+  "n_blocos": 23
+ },
+ "termos_proibidos_encontrados": []
+}

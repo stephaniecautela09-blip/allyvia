@@ -1,0 +1,549 @@
+{
+ "fps": 30,
+ "total_frames": 897,
+ "total_s": 29.9,
+ "lead_s": 0.1,
+ "insercoes_de_pausa": [
+  {
+   "depois_de": "vende?",
+   "no_original_s": 2.371,
+   "duracao_s": 0.146
+  },
+  {
+   "depois_de": "rótulo,",
+   "no_original_s": 3.813,
+   "duracao_s": 0.13
+  },
+  {
+   "depois_de": "tabela",
+   "no_original_s": 4.541,
+   "duracao_s": 0.13
+  },
+  {
+   "depois_de": "laudo.",
+   "no_original_s": 26.521,
+   "duracao_s": 0.18
+  }
+ ],
+ "words": [
+  {
+   "text": "Seu",
+   "start": 0.1,
+   "end": 0.251
+  },
+  {
+   "text": "fornecedor",
+   "start": 0.286,
+   "end": 0.727
+  },
+  {
+   "text": "sabe",
+   "start": 0.762,
+   "end": 0.948
+  },
+  {
+   "text": "explicar",
+   "start": 0.971,
+   "end": 1.4
+  },
+  {
+   "text": "o",
+   "start": 1.424,
+   "end": 1.447
+  },
+  {
+   "text": "que",
+   "start": 1.47,
+   "end": 1.54
+  },
+  {
+   "text": "ele",
+   "start": 1.563,
+   "end": 1.644
+  },
+  {
+   "text": "te",
+   "start": 1.679,
+   "end": 1.772
+  },
+  {
+   "text": "vende?",
+   "start": 1.818,
+   "end": 2.329
+  },
+  {
+   "text": "O",
+   "start": 2.649,
+   "end": 2.707
+  },
+  {
+   "text": "nome",
+   "start": 2.789,
+   "end": 2.94
+  },
+  {
+   "text": "aparece",
+   "start": 2.963,
+   "end": 3.299
+  },
+  {
+   "text": "no",
+   "start": 3.346,
+   "end": 3.427
+  },
+  {
+   "text": "rótulo,",
+   "start": 3.485,
+   "end": 4.008
+  },
+  {
+   "text": "na",
+   "start": 4.231,
+   "end": 4.335
+  },
+  {
+   "text": "tabela",
+   "start": 4.381,
+   "end": 4.869
+  },
+  {
+   "text": "e",
+   "start": 5.092,
+   "end": 5.185
+  },
+  {
+   "text": "no",
+   "start": 5.243,
+   "end": 5.301
+  },
+  {
+   "text": "grupo.",
+   "start": 5.336,
+   "end": 5.789
+  },
+  {
+   "text": "E",
+   "start": 5.998,
+   "end": 6.067
+  },
+  {
+   "text": "fica",
+   "start": 6.137,
+   "end": 6.323
+  },
+  {
+   "text": "a",
+   "start": 6.346,
+   "end": 6.369
+  },
+  {
+   "text": "dúvida:",
+   "start": 6.404,
+   "end": 6.903
+  },
+  {
+   "text": "isso",
+   "start": 7.17,
+   "end": 7.333
+  },
+  {
+   "text": "é",
+   "start": 7.356,
+   "end": 7.379
+  },
+  {
+   "text": "cosmético,",
+   "start": 7.414,
+   "end": 8.169
+  },
+  {
+   "text": "insumo",
+   "start": 8.308,
+   "end": 8.784
+  },
+  {
+   "text": "ou",
+   "start": 8.877,
+   "end": 8.958
+  },
+  {
+   "text": "suplemento?",
+   "start": 8.993,
+   "end": 9.678
+  },
+  {
+   "text": "Peptídeo",
+   "start": 10.258,
+   "end": 10.839
+  },
+  {
+   "text": "é",
+   "start": 10.874,
+   "end": 10.92
+  },
+  {
+   "text": "uma",
+   "start": 10.943,
+   "end": 11.048
+  },
+  {
+   "text": "sequência",
+   "start": 11.083,
+   "end": 11.477
+  },
+  {
+   "text": "curta",
+   "start": 11.547,
+   "end": 11.861
+  },
+  {
+   "text": "de",
+   "start": 11.895,
+   "end": 11.942
+  },
+  {
+   "text": "aminoácidos",
+   "start": 11.965,
+   "end": 12.72
+  },
+  {
+   "text": "—",
+   "start": 12.987,
+   "end": 13.103
+  },
+  {
+   "text": "um",
+   "start": 13.231,
+   "end": 13.289
+  },
+  {
+   "text": "pedaço",
+   "start": 13.323,
+   "end": 13.637
+  },
+  {
+   "text": "de",
+   "start": 13.66,
+   "end": 13.707
+  },
+  {
+   "text": "proteína",
+   "start": 13.741,
+   "end": 14.171
+  },
+  {
+   "text": "que",
+   "start": 14.206,
+   "end": 14.275
+  },
+  {
+   "text": "funciona",
+   "start": 14.31,
+   "end": 14.624
+  },
+  {
+   "text": "como",
+   "start": 14.658,
+   "end": 14.786
+  },
+  {
+   "text": "sinal.",
+   "start": 14.809,
+   "end": 15.262
+  },
+  {
+   "text": "A",
+   "start": 15.761,
+   "end": 15.819
+  },
+  {
+   "text": "mesma",
+   "start": 15.889,
+   "end": 16.11
+  },
+  {
+   "text": "molécula",
+   "start": 16.144,
+   "end": 16.528
+  },
+  {
+   "text": "pode",
+   "start": 16.562,
+   "end": 16.713
+  },
+  {
+   "text": "entrar",
+   "start": 16.737,
+   "end": 16.922
+  },
+  {
+   "text": "em",
+   "start": 16.946,
+   "end": 16.992
+  },
+  {
+   "text": "três",
+   "start": 17.015,
+   "end": 17.143
+  },
+  {
+   "text": "categorias:",
+   "start": 17.166,
+   "end": 17.781
+  },
+  {
+   "text": "cosmético,",
+   "start": 17.805,
+   "end": 18.466
+  },
+  {
+   "text": "insumo",
+   "start": 18.606,
+   "end": 19.117
+  },
+  {
+   "text": "ou",
+   "start": 19.326,
+   "end": 19.418
+  },
+  {
+   "text": "suplemento.",
+   "start": 19.465,
+   "end": 20.138
+  },
+  {
+   "text": "E",
+   "start": 20.347,
+   "end": 20.429
+  },
+  {
+   "text": "a",
+   "start": 20.475,
+   "end": 20.498
+  },
+  {
+   "text": "categoria",
+   "start": 20.533,
+   "end": 20.893
+  },
+  {
+   "text": "define",
+   "start": 20.928,
+   "end": 21.172
+  },
+  {
+   "text": "o",
+   "start": 21.195,
+   "end": 21.218
+  },
+  {
+   "text": "papel",
+   "start": 21.253,
+   "end": 21.462
+  },
+  {
+   "text": "que",
+   "start": 21.485,
+   "end": 21.555
+  },
+  {
+   "text": "vem",
+   "start": 21.59,
+   "end": 21.694
+  },
+  {
+   "text": "junto.",
+   "start": 21.729,
+   "end": 22.112
+  },
+  {
+   "text": "Peptídeo",
+   "start": 22.692,
+   "end": 23.354
+  },
+  {
+   "text": "não",
+   "start": 23.586,
+   "end": 23.726
+  },
+  {
+   "text": "se",
+   "start": 23.749,
+   "end": 23.807
+  },
+  {
+   "text": "compra",
+   "start": 23.853,
+   "end": 24.051
+  },
+  {
+   "text": "pelo",
+   "start": 24.074,
+   "end": 24.225
+  },
+  {
+   "text": "nome.",
+   "start": 24.26,
+   "end": 24.678
+  },
+  {
+   "text": "Se",
+   "start": 24.817,
+   "end": 24.933
+  },
+  {
+   "text": "compra",
+   "start": 24.968,
+   "end": 25.119
+  },
+  {
+   "text": "pela",
+   "start": 25.142,
+   "end": 25.258
+  },
+  {
+   "text": "categoria,",
+   "start": 25.281,
+   "end": 25.792
+  },
+  {
+   "text": "pelo",
+   "start": 25.816,
+   "end": 25.99
+  },
+  {
+   "text": "lote",
+   "start": 26.025,
+   "end": 26.28
+  },
+  {
+   "text": "e",
+   "start": 26.303,
+   "end": 26.326
+  },
+  {
+   "text": "pelo",
+   "start": 26.361,
+   "end": 26.524
+  },
+  {
+   "text": "laudo.",
+   "start": 26.57,
+   "end": 27.0
+  },
+  {
+   "text": "Comente",
+   "start": 27.551,
+   "end": 27.981
+  },
+  {
+   "text": "grupo",
+   "start": 28.039,
+   "end": 28.329
+  },
+  {
+   "text": "que",
+   "start": 28.364,
+   "end": 28.434
+  },
+  {
+   "text": "a",
+   "start": 28.457,
+   "end": 28.48
+  },
+  {
+   "text": "equipe",
+   "start": 28.503,
+   "end": 28.759
+  },
+  {
+   "text": "te",
+   "start": 28.782,
+   "end": 28.863
+  },
+  {
+   "text": "chama.",
+   "start": 28.91,
+   "end": 29.386
+  }
+ ],
+ "cuts": {
+  "c1_c2": 77,
+  "c2_c3a": 305,
+  "c3a_c3b": 393,
+  "c3b_c3c": 470,
+  "c3c_c4": 678,
+  "c4_fecho": 812
+ },
+ "cuts_s": {
+  "c1_c2": 2.567,
+  "c2_c3a": 10.167,
+  "c3a_c3b": 13.1,
+  "c3b_c3c": 15.667,
+  "c3c_c4": 22.6,
+  "c4_fecho": 27.067
+ },
+ "fx": [
+  {
+   "efeito": "toque",
+   "quando": "cartão RÓTULO",
+   "ataque": 4.043,
+   "inicio": 4.035,
+   "fim": 4.205,
+   "silencio": [
+    4.008,
+    4.231
+   ]
+  },
+  {
+   "efeito": "toque",
+   "quando": "cartão TABELA",
+   "ataque": 4.904,
+   "inicio": 4.896,
+   "fim": 5.066,
+   "silencio": [
+    4.869,
+    5.092
+   ]
+  },
+  {
+   "efeito": "toque",
+   "quando": "cartão GRUPO",
+   "ataque": 5.824,
+   "inicio": 5.816,
+   "fim": 5.986,
+   "silencio": [
+    5.789,
+    5.998
+   ]
+  },
+  {
+   "efeito": "carimbo",
+   "quando": "corte para o fecho",
+   "ataque": 27.067,
+   "inicio": 27.05,
+   "fim": 27.35,
+   "silencio": [
+    27.0,
+    27.551
+   ]
+  }
+ ],
+ "musica": {
+  "corte_inicio_no_original_s": 0.844,
+  "fade_out_s": 0.9
+ },
+ "niveis": {
+  "voz_LUFS_antes": -11.4,
+  "fundo_LUFS_ajustado": -33.4,
+  "fundo_rel_voz_LU": -22.0,
+  "toque_pico_rel_voz_dB": -14,
+  "carimbo_pico_rel_voz_dB": -10,
+  "mix_LUFS_antes": -11.4,
+  "ganho_aplicado_dB": -2.6,
+  "final_LUFS": -14.0,
+  "final_LRA": 3.3,
+  "final_true_peak_dBTP": -2.6,
+  "limitador": false
+ }
+}
