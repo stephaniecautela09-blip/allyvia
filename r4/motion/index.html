@@ -10,128 +10,127 @@
 @font-face{font-family:"DM Mono";src:url("../fontes/DMMono-Medium.ttf") format("truetype");font-weight:500}
 :root{--vinho:#1E0408;--perola:#F7F2F0;--nevoa:#E9E0DC;--latao:#D9A24E;--bordo:#6E1222}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;background:var(--vinho);overflow:hidden}
-body.capa{height:1440px}
+html,body{width:1080px;height:1920px;background:var(--vinho);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal}
+body.capa,body.capa #tela{height:1440px}
 #tela{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--vinho);overflow:hidden}
-body.capa #tela{height:1440px}
-.cena{position:absolute;inset:0;display:none}
+.cena,.fixo{position:absolute;inset:0;display:none}
+.cam{position:absolute;inset:0}
 .a{position:absolute;white-space:nowrap}
-.news{font-family:"Newsreader";font-weight:400;font-optical-sizing:auto}
+.m{display:block;overflow:hidden;padding:.16em .09em .24em;margin:-.16em -.09em -.24em}
+.i{display:block}
+.news{font-family:"Newsreader";font-weight:400;font-optical-sizing:auto;font-feature-settings:"kern","liga"}
 .it{font-style:italic}
 .man{font-family:"Manrope"}
 .mono{font-family:"DM Mono";font-weight:500;text-transform:uppercase;letter-spacing:3px}
 .perola{color:var(--perola)}.nevoa{color:var(--nevoa)}.latao{color:var(--latao)}
 svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
-#vinheta{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 78% 62% at 50% 46%, rgba(30,4,8,0) 58%, rgba(14,2,4,.34) 100%)}
+/* luz de estúdio: bordô muito suave atrás do assunto, sem sombra */
+#luz{position:absolute;inset:0;background:radial-gradient(ellipse 70% 46% at 44% 36%, rgba(110,18,34,.34) 0%, rgba(110,18,34,.14) 45%, rgba(110,18,34,0) 78%)}
+#vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 64% at 50% 44%, rgba(30,4,8,0) 56%, rgba(12,1,3,.40) 100%)}
 #leg{position:absolute;left:65px;width:950px;bottom:672px;text-align:center;display:none}
 #leg span{display:inline-block;max-width:950px;padding:10px;background:rgba(30,4,8,.82);
   font-family:"Manrope";font-weight:600;font-size:56px;line-height:66px;color:var(--perola);white-space:nowrap}
 #leg b{font-weight:600;color:var(--latao)}
-/* guias da área segura (só nos quadros de prova) */
 #guias{position:absolute;inset:0;display:none;pointer-events:none}
 #guias div{position:absolute;background:rgba(0,255,140,.55)}
 </style>
 </head>
 <body>
 <div id="tela">
+<div id="luz"></div>
+
+<!-- corrente de procedência (grafismo da marca): quebrada no início, fecha com as três proteções -->
+<div class="fixo" id="fxcorr"><svg class="g" id="corrbase"></svg></div>
 
 <!-- ===== CENA 1 · cartão de citação ===== -->
-<div class="cena" id="c1">
-  <div class="a" id="c1card" style="left:80px;top:300px;width:920px;height:600px;border:2px solid var(--bordo)"></div>
-  <div class="a news perola" id="c1n1" style="left:128px;top:378px;font-size:144px;line-height:153px">1</div>
-  <div class="a news it latao" id="c1n2" style="left:128px;top:531px;font-size:144px;line-height:153px">TONELADA</div>
-  <div class="a man perola" id="c1fr" style="left:132px;top:730px;font-size:48px;line-height:62px;font-weight:500">de peptídeo irregular</div>
-</div>
+<div class="cena" id="c1"><div class="cam" id="cam1">
+  <svg class="g" id="c1top"></svg>
+  <div class="a news perola" id="c1n1" style="left:76px;top:366px;font-size:160px;line-height:170px;letter-spacing:-1px"><span class="m"><span class="i">1</span></span></div>
+  <svg class="g" id="c1regua"></svg>
+  <div class="a news it latao" id="c1n2" style="left:74px;top:536px;font-size:160px;line-height:170px;letter-spacing:-2px"><span class="m"><span class="i">TONELADA</span></span></div>
+  <div class="a man perola" id="c1fr" style="left:80px;top:748px;font-size:48px;line-height:60px;font-weight:500"><span class="m"><span class="i">de peptídeo irregular</span></span></div>
+</div></div>
 
-<!-- crédito: fica no pé durante a cena 1 e a cena 2, sem se mexer no corte -->
-<div id="credito" style="display:none">
-  <svg class="g"><line x1="80" y1="952" x2="120" y2="952" stroke="#E9E0DC" stroke-width="2"/></svg>
-  <div class="a mono nevoa" id="credtxt" style="left:136px;top:938px;font-size:24px;line-height:28px">ICTQ · 2026 · 1º TRIMESTRE</div>
+<!-- chão + crédito: ficam parados no mesmo lugar do corte da cena 1 para a cena 2 -->
+<div class="fixo" id="fxchao"><svg class="g" id="chao"></svg></div>
+<div class="fixo" id="fxcred">
+  <svg class="g"><line x1="80" y1="902" x2="116" y2="902" stroke="#E9E0DC" stroke-width="2"/></svg>
+  <div class="a mono nevoa" id="credtxt" style="left:132px;top:888px;font-size:24px;line-height:28px">ICTQ · 2026 · 1º TRIMESTRE</div>
 </div>
 
 <!-- ===== CENA 2 · caixas ===== -->
-<div class="cena" id="c2">
-  <div class="a news perola" id="c2t1" style="left:80px;top:300px;font-size:88px;line-height:93px">Quem compra <span class="it latao">assina</span></div>
-  <div class="a news perola" id="c2t2" style="left:80px;top:393px;font-size:88px;line-height:93px">pelo que entra</div>
-  <div class="a news perola" id="c2t3" style="left:80px;top:486px;font-size:88px;line-height:93px">no estoque.</div>
+<div class="cena" id="c2"><div class="cam" id="cam2">
+  <div class="a news perola" id="c2t1" style="left:78px;top:296px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">Quem compra <span class="it latao">assina</span></span></span></div>
+  <div class="a news perola" id="c2t2" style="left:78px;top:389px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">pelo que entra</span></span></div>
+  <div class="a news perola" id="c2t3" style="left:78px;top:482px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">no estoque.</span></span></div>
   <svg class="g" id="c2caixas"></svg>
-  <div class="a mono nevoa" id="c2rot" style="left:80px;top:872px;font-size:24px;line-height:28px">VIRACOPOS · 1º TRIMESTRE DE 2026</div>
+  <svg class="g" id="c2cota"></svg>
+</div>
+  <div class="a mono nevoa" id="c2rot" style="left:80px;top:932px;font-size:24px;line-height:28px"><span class="m"><span class="i">VIRACOPOS · 1º TRIMESTRE DE 2026</span></span></div>
 </div>
 
-<!-- ===== CENA 3a · abertura (corrente) ===== -->
-<div class="cena" id="c3i">
-  <svg class="g" id="c3icorr"></svg>
-</div>
+<!-- ===== CENA 3 · abertura ===== -->
+<div class="cena" id="c3i"><div class="cam" id="cam3i"><svg class="g" id="c3ielos"></svg></div></div>
 
-<!-- ===== CENA 3a · CNPJ e nota fiscal ===== -->
+<!-- ===== CENA 3a ===== -->
 <div class="cena" id="c3a">
   <svg class="g" id="c3acorr"></svg>
-  <div class="a" style="left:80px;top:470px;width:920px;height:380px;border:2px solid var(--bordo)"></div>
-  <div class="a mono perola" id="c3a1" style="left:136px;top:526px;font-size:56px;line-height:66px">CNPJ</div>
-  <svg class="g"><line x1="136" y1="636" x2="944" y2="636" stroke="#E9E0DC" stroke-width="1.5" opacity=".9"/></svg>
-  <div class="a mono perola" id="c3a2" style="left:136px;top:666px;font-size:56px;line-height:66px">NOTA FISCAL</div>
+  <div class="cam" id="cam3a">
+  <svg class="g" id="c3afio"></svg>
+  <div class="a mono perola" id="c3a1" style="left:80px;top:508px;font-size:88px;line-height:100px"><span class="m"><span class="i">CNP<span style="margin-left:-.14em">J</span></span></span></div>
+  <div class="a mono perola" id="c3a2" style="left:80px;top:668px;font-size:88px;line-height:100px"><span class="m"><span class="i">NOTA FISCAL</span></span></div>
   <svg class="g" id="c3afil"></svg>
-</div>
+</div></div>
 
-<!-- ===== CENA 3b · laudo do lote ===== -->
+<!-- ===== CENA 3b ===== -->
 <div class="cena" id="c3b">
   <svg class="g" id="c3bcorr"></svg>
-  <div class="a mono perola" id="c3b1" style="left:80px;top:372px;font-size:56px;line-height:66px">LAUDO DO LOTE,</div>
-  <div class="a mono perola" id="c3b2" style="left:80px;top:438px;font-size:56px;line-height:66px">NÃO DA MARCA</div>
+  <div class="cam" id="cam3b">
+  <div class="a mono perola" id="c3b1" style="left:80px;top:362px;font-size:64px;line-height:72px"><span class="m"><span class="i">LAUDO DO LOTE,</span></span></div>
+  <div class="a mono perola" id="c3b2" style="left:80px;top:434px;font-size:64px;line-height:72px"><span class="m"><span class="i">NÃO DA MARCA</span></span></div>
   <svg class="g" id="c3blaudo"></svg>
   <svg class="g" id="c3brot"></svg>
-  <div class="a mono nevoa" id="c3bl1" style="left:110px;top:580px;font-size:24px;line-height:28px">LAUDO</div>
-  <div class="a mono nevoa" id="c3bl2" style="left:110px;top:752px;font-size:24px;line-height:28px">LOTE</div>
-  <div class="a mono nevoa" id="c3bl3" style="left:640px;top:580px;font-size:24px;line-height:28px">RÓTULO</div>
-  <div class="a mono nevoa" id="c3bl4" style="left:640px;top:636px;font-size:24px;line-height:28px">LOTE</div>
   <svg class="g" id="c3blig"></svg>
-  <div class="a mono nevoa" id="c3bmarca" style="left:640px;top:826px;font-size:40px;line-height:48px">MARCA</div>
+  <div class="a mono nevoa" id="c3bmarca" style="left:620px;top:858px;font-size:56px;line-height:64px"><span class="m"><span class="i">MARCA</span></span></div>
   <svg class="g" id="c3brisco"></svg>
-</div>
+</div></div>
 
-<!-- ===== CENA 3c · categorias ===== -->
+<!-- ===== CENA 3c ===== -->
 <div class="cena" id="c3c">
   <svg class="g" id="c3ccorr"></svg>
+  <div class="cam" id="cam3c">
   <svg class="g" id="c3ccols"></svg>
-  <div class="a mono perola" id="c3cl1" style="left:80px;width:206px;text-align:center;top:420px;font-size:26px;line-height:30px">COSMÉTICO</div>
-  <div class="a mono perola" id="c3cl2" style="left:318px;width:206px;text-align:center;top:420px;font-size:26px;line-height:30px">INSUMO</div>
-  <div class="a mono perola" id="c3cl3" style="left:556px;width:206px;text-align:center;top:420px;font-size:26px;line-height:30px">SUPLEMENTO</div>
   <svg class="g" id="c3cfil"></svg>
   <svg class="g" id="c3cfora"></svg>
-  <div class="a man nevoa" id="c3cfora_t" style="left:794px;width:206px;text-align:center;top:586px;font-size:34px;line-height:44px;font-weight:400">fora</div>
-  <div class="a man nevoa" id="c3cfrase" style="left:80px;top:884px;font-size:34px;line-height:44px;font-weight:400">injetável sem registro fica fora</div>
-</div>
+  <div class="a man nevoa" id="c3cfora_t" style="left:794px;width:206px;text-align:center;top:640px;font-size:34px;line-height:44px;font-weight:400"><span class="m"><span class="i">fora</span></span></div>
+  <div class="a man nevoa" id="c3cfrase" style="left:80px;top:1024px;font-size:34px;line-height:44px;font-weight:400"><span class="m"><span class="i">injetável sem registro fica fora</span></span></div>
+</div></div>
 
-<!-- ===== CENA 4 · frase da marca ===== -->
+<!-- ===== CENA 4 · frase da marca, parada ===== -->
 <div class="cena" id="c4">
-  <div class="a news it latao" id="c4t1" style="left:80px;top:600px;font-size:88px;line-height:93px">Procedência</div>
-  <div class="a news perola" id="c4t2" style="left:80px;top:693px;font-size:88px;line-height:93px">antes do preço.</div>
+  <div class="a news it latao" id="c4t1" style="left:76px;top:632px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">Procedência</span></span></div>
+  <div class="a news perola" id="c4t2" style="left:78px;top:725px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">antes do preço.</span></span></div>
 </div>
 
-<!-- ===== FECHO · logo ===== -->
+<!-- ===== FECHO ===== -->
 <div class="cena" id="c5">
-  <div class="a news perola" id="logo" style="left:0;width:1080px;text-align:center;top:500px;font-size:168px;line-height:180px">Allyvia</div>
+  <div class="a news perola" id="logo" style="left:0;width:1080px;text-align:center;top:500px;font-size:168px;line-height:180px;letter-spacing:-1px">Allyvia</div>
   <div class="a man nevoa" id="assin" style="left:0;width:1080px;text-align:center;top:752px;font-size:34px;line-height:44px;font-weight:300;letter-spacing:.5px">Peptídeos para profissionais</div>
-  <div class="a man perola" id="chamada" style="left:0;width:1080px;text-align:center;top:968px;font-size:44px;line-height:56px;font-weight:600">Comente <span class="latao">PROCEDÊNCIA</span></div>
+  <div class="a man perola" id="chamada" style="left:0;width:1080px;text-align:center;top:968px;font-size:44px;line-height:56px;font-weight:600"><span class="m"><span class="i">Comente <span class="latao">PROCEDÊNCIA</span></span></span></div>
 </div>
 
 <div id="vinheta"></div>
 <div id="leg"><span id="legtxt"></span></div>
 <div id="guias">
-  <div style="left:0;right:0;top:270px;height:2px"></div>
-  <div style="left:0;right:0;top:1248px;height:2px"></div>
-  <div style="top:0;bottom:0;left:65px;width:2px"></div>
-  <div style="top:0;bottom:0;left:1015px;width:2px"></div>
+  <div style="left:0;right:0;top:270px;height:2px"></div><div style="left:0;right:0;top:1248px;height:2px"></div>
+  <div style="top:0;bottom:0;left:65px;width:2px"></div><div style="top:0;bottom:0;left:1015px;width:2px"></div>
 </div>
 </div>
 
 <script>
 const FPS = 30;
-// cortes (em quadros) — tirados dos tempos reais da locução editada
 const F = { c2:120, c3i:277, c3a:336, c3b:440, c3c:530, c4:645, c5:792, fim:894 };
-const CENAS = [['c1',0,F.c2],['c3i',F.c3i,F.c3a],['c2',F.c2,F.c3i],['c3a',F.c3a,F.c3b],['c3b',F.c3b,F.c3c],['c3c',F.c3c,F.c4],['c4',F.c4,F.c5],['c5',F.c5,F.fim+1]];
-// legendas: [início s, fim s, texto]  (início = começo real da 1a palavra; fim = antes da próxima fala ou no corte)
+const CENAS = [['c1',0,F.c2],['c2',F.c2,F.c3i],['c3i',F.c3i,F.c3a],['c3a',F.c3a,F.c3b],['c3b',F.c3b,F.c3c],['c3c',F.c3c,F.c4],['c4',F.c4,F.c5],['c5',F.c5,F.fim+1]];
 const LEG = [
  [0.000, 2.633, 'Uma <b>tonelada</b><br>de peptídeo irregular'],
  [2.733, 4.000, 'numa só apreensão.'],
@@ -148,121 +147,218 @@ const LEG = [
  [26.800, 29.800, 'Comente <b>procedência</b><br>que a equipe te chama.'],
 ];
 window.LEG = LEG; window.F = F;
+const C = { perola:'#F7F2F0', nevoa:'#E9E0DC', latao:'#D9A24E', bordo:'#6E1222', vinho:'#1E0408' };
 
-const NS = 'http://www.w3.org/2000/svg';
-function el(svg, tag, at){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); svg.appendChild(e); return e; }
+const NS='http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
-const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
-const expoOut = p => p>=1?1:(1-Math.pow(2,-10*p))/(1-Math.pow(2,-10));
-const cubOut = p => 1-Math.pow(1-p,3);
-const DUR = 0.4, SOBE = 18;
-// entrada padrão: 0,4 s, sobe poucos pixels, sem nada de lado
-function entra(node, t, t0){ const e = expoOut(clamp((t-t0)/DUR,0,1)); node.style.opacity = e; node.style.transform = `translateY(${((1-e)*SOBE).toFixed(2)}px)`; }
-// traço que se desenha (filete, fita, risco)
-function desenha(path, t, t0, d=DUR){ const L = path.getTotalLength(); const e = cubOut(clamp((t-t0)/d,0,1)); path.style.strokeDasharray = L; path.style.strokeDashoffset = (L*(1-e)).toFixed(2); }
+function el(p,tag,at){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); p.appendChild(e); return e; }
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const expoOut=p=>p>=1?1:(1-Math.pow(2,-10*p))/(1-Math.pow(2,-10));
+const cubOut=p=>1-Math.pow(1-p,3);
+const quartInOut=p=>p<.5?8*p*p*p*p:1-Math.pow(-2*p+2,4)/2;
 
-// ---------- desenho: corrente ----------
-function corrente(svg, cx0, cy, r, gap, sw, cor){ const elos=[]; for(let i=0;i<3;i++){ const cx=cx0+i*gap;
-    if(i<2) el(svg,'line',{x1:cx+r,y1:cy,x2:cx+gap-r,y2:cy,stroke:cor,'stroke-width':sw});
-    elos.push(el(svg,'circle',{cx,cy,r,fill:'none',stroke:cor,'stroke-width':sw})); } return elos; }
-const corrIntro = corrente($('c3icorr'), 260, 660, 46, 280, 3, '#E9E0DC');
-// a linha da corrente grande entra junto com os elos
-const corrIntroG = [...$('c3icorr').children];
-function corrPeq(id, ativo){ const elos = corrente($(id), 92, 312, 12, 60, 2, '#E9E0DC'); elos[ativo].setAttribute('fill','#F7F2F0'); elos[ativo].setAttribute('stroke','#F7F2F0'); }
-corrPeq('c3acorr',0); corrPeq('c3bcorr',1); corrPeq('c3ccorr',2);
+// ---- entrada padrão: 0,4 s, sobe 22 px saindo de trás de uma linha (máscara), sem nada de lado ----
+function entra(node,t,t0,sobe=22){ const tgt=node.querySelector?.(':scope > .m > .i')||node; const e=expoOut(clamp((t-t0)/0.4,0,1));
+  tgt.style.opacity=e; tgt.style.transform=`translateY(${((1-e)*sobe).toFixed(2)}px)`; }
+// ---- traço que se desenha ----
+function desenha(p,t,t0,d=.45,ease=cubOut){ const L=p.__L||(p.__L=p.getTotalLength()); const e=ease(clamp((t-t0)/d,0,1));
+  p.style.strokeDasharray=`${L} ${L}`; p.style.strokeDashoffset=(L*(1-e)).toFixed(2); p.style.visibility = e>0?'visible':'hidden'; }
+// ---- recorte que revela um grupo da esquerda para a direita (réguas com marcações) ----
+function revela(rect,t,t0,d,w){ const e=quartInOut(clamp((t-t0)/d,0,1)); rect.setAttribute('width',(w*e).toFixed(2)); }
+// ---- aproximação lenta de câmera (sem lado, sem giro): 0 → 2% ao longo da tomada ----
+function cam(id,t,t0,t1,ax,ay,k=.02){ const p=clamp((t-t0)/(t1-t0),0,1); $(id).style.transformOrigin=`${ax}px ${ay}px`; $(id).style.transform=`scale(${(1+k*p).toFixed(5)})`; }
 
-// ---------- desenho: filete de dado ----------
-function filete(svg, x1, x2, y, cor, sw=2){ const g=el(svg,'g',{});
-  const p=el(g,'path',{d:`M${x1} ${y} H${x2}`,stroke:cor,'stroke-width':sw,fill:'none'});
-  const ticks=[el(g,'line',{x1,y1:y-9,x2:x1,y2:y+9,stroke:cor,'stroke-width':sw}), el(g,'line',{x1:x2,y1:y-9,x2:x2,y2:y+9,stroke:cor,'stroke-width':sw})];
-  return {p, ticks}; }
+// ---- filete de dado: linha fina com marcações finas e pontas firmes ----
+let CLIPN=0;
+function filete(svg,x1,x2,y,cor,{sw=1.5,passo=32,ponta=16,menor=7,op=.5}={}){
+  const id='cl'+(CLIPN++); const defs=el(svg,'defs',{}); const cp=el(defs,'clipPath',{id}); const r=el(cp,'rect',{x:x1-2,y:y-40,width:0,height:80});
+  const g=el(svg,'g',{'clip-path':`url(#${id})`});
+  el(g,'line',{x1,y1:y,x2,y2:y,stroke:cor,'stroke-width':sw});
+  el(g,'line',{x1,y1:y-ponta/2,x2:x1,y2:y+ponta/2,stroke:cor,'stroke-width':sw+.5});
+  el(g,'line',{x1:x2,y1:y-ponta/2,x2,y2:y+ponta/2,stroke:cor,'stroke-width':sw+.5});
+  if(passo) for(let x=x1+passo;x<x2-passo/2;x+=passo) el(g,'line',{x1:x,y1:y-menor,x2:x,y2:y,stroke:cor,'stroke-width':1,opacity:op});
+  return {r,w:x2-x1+4}; }
+function fileteV(svg,x,y1,y2,cor,{sw=1.5,passo=30,ponta=16,menor=7,op=.5}={}){ // vertical, revela de baixo para cima
+  const id='cl'+(CLIPN++); const defs=el(svg,'defs',{}); const cp=el(defs,'clipPath',{id}); const r=el(cp,'rect',{x:x-40,y:y1+2,width:80,height:0});
+  const g=el(svg,'g',{'clip-path':`url(#${id})`});
+  el(g,'line',{x1:x,y1,x2:x,y2,stroke:cor,'stroke-width':sw});
+  el(g,'line',{x1:x-ponta/2,y1,x2:x+ponta/2,y2:y1,stroke:cor,'stroke-width':sw+.5}); el(g,'line',{x1:x-ponta/2,y1:y2,x2:x+ponta/2,y2,stroke:cor,'stroke-width':sw+.5});
+  for(let y=y1-passo;y>y2+passo/2;y-=passo) el(g,'line',{x1:x-menor,y1:y,x2:x,y2:y,stroke:cor,'stroke-width':1,opacity:op});
+  return {r,h:y1-y2+4,y1}; }
+function sobeV(o,t,t0,d){ const e=quartInOut(clamp((t-t0)/d,0,1)); const h=o.h*e; o.r.setAttribute('height',h.toFixed(2)); o.r.setAttribute('y',(o.y1+2-h).toFixed(2)); }
 
-// ---------- cena 2: caixas fechadas, sem identificação ----------
-const CX = $('c2caixas'); const CAIXAS=[]; let FITA;
-(function(){ const W=230,H=106,G=10, base=846, x0=80;
-  const pos=[[0,0],[1,0],[2,0],[0.5,1],[1.5,1]];
-  el(CX,'line',{x1:80,y1:base+2,x2:1000,y2:base+2,stroke:'#E9E0DC','stroke-width':1.5});
-  pos.forEach(([c,r],i)=>{ const x=x0+c*(W+G), y=base-(r+1)*H-r*G; const g=el(CX,'g',{});
-    el(g,'rect',{x,y,width:W,height:H,fill:'#1E0408',stroke:'#E9E0DC','stroke-width':2});
-    el(g,'line',{x1:x,y1:y+26,x2:x+W,y2:y+26,stroke:'#E9E0DC','stroke-width':1.5});
-    const fx=x+W/2-9; // fita: faixa vertical no centro, da borda de cima para baixo
-    const f=el(g,'path',{d:`M${fx} ${y} V${y+H*0.52} M${fx+18} ${y} V${y+H*0.52}`,stroke:'#E9E0DC','stroke-width':1.5,fill:'none'});
+// ---- métricas de texto (para alinhar traços à letra) ----
+function metr(n,txt){ const cs=getComputedStyle(n); const cv=document.createElement('canvas').getContext('2d');
+  cv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m=cv.measureText(txt);
+  const lh=parseFloat(cs.lineHeight), fa=m.fontBoundingBoxAscent, fd=m.fontBoundingBoxDescent; const base=n.offsetTop+(lh-(fa+fd))/2+fa;
+  return {base, topo:base-m.actualBoundingBoxAscent, esq:n.offsetLeft-m.actualBoundingBoxLeft, dir:n.offsetLeft+m.actualBoundingBoxRight}; }
+
+// =============== CORRENTE DE PROCEDÊNCIA (pé do quadro) ===============
+// elos grandes, fio fino. Começa quebrada (faltam três elos); cada proteção fecha um.
+const CB=$('corrbase'), CY=1572, CR=62, CP=236; const ELOS={}, LINKS=[]; const GAP=[-1,0,1];
+(function(){ for(let k=-3;k<=3;k++){ const x=540+k*CP; ELOS[k]={x};
+    if(!GAP.includes(k)) ELOS[k].c=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.nevoa,'stroke-width':2,opacity:.42});
+    else { ELOS[k].ph=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.bordo,'stroke-width':2,'stroke-dasharray':'3 7',opacity:0});
+           ELOS[k].c=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.perola,'stroke-width':2.5,transform:`rotate(-90 ${x} ${CY})`}); } }
+  for(let k=-3;k<3;k++){ const a=ELOS[k].x+CR, b=ELOS[k+1].x-CR; const l=el(CB,'line',{x1:a,y1:CY,x2:b,y2:CY,stroke:C.nevoa,'stroke-width':2,opacity:.42}); LINKS.push({k,l}); }
+  // pontas partidas: o fio sai do elo e para no vazio
+  [[ELOS[-2].x+CR, 1],[ELOS[2].x-CR,-1]].forEach(([x,d])=>{ const g=el(CB,'g',{class:'ponta'});
+    el(g,'line',{x1:x,y1:CY,x2:x+d*44,y2:CY,stroke:C.nevoa,'stroke-width':2,opacity:.42});
+    el(g,'line',{x1:x+d*44,y1:CY-8,x2:x+d*44,y2:CY+8,stroke:C.nevoa,'stroke-width':2,opacity:.42}); });
+})();
+const PONTAS=[...CB.querySelectorAll('.ponta')];
+// quando cada elo que falta se fecha (entrada de cada proteção, junto com o toque)
+const FECHA={'-1':F.c3a/FPS,'0':F.c3b/FPS,'1':F.c3c/FPS};
+
+// =============== CENA 1 ===============
+const T1 = filete($('c1top'),80,1000,318,C.nevoa,{passo:0});
+let REGUA=null;
+function montaRegua(){ const n=$('c1n1'); const m=metr(n,'1'); const y=Math.round(m.base-(m.base-m.topo)*0.5); const x1=Math.round(m.dir+40);
+  REGUA = filete($('c1regua'),x1,1000,y,C.nevoa,{passo:32,ponta:22,menor:9,op:.55}); }
+const CHAO = filete($('chao'),80,1000,860,C.nevoa,{passo:40,ponta:16,menor:7,op:.4});
+
+// =============== CENA 2 · caixas fechadas, sem identificação ===============
+const CX=$('c2caixas'); const CAIXAS=[]; let FITA;
+(function(){ const W=208,H=118,G=8,B=860;
+  const pos=[[80,0],[296,0],[512,0],[728,0],[512,1],[728,1]];
+  pos.forEach(([x,r],i)=>{ const y=B-(r+1)*H-r*G; const g=el(CX,'g',{});
+    el(g,'rect',{x,y,width:W,height:H,fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
+    el(g,'line',{x1:x,y1:y+24,x2:x+W,y2:y+24,stroke:C.nevoa,'stroke-width':1.2,opacity:.75});          // aba
+    el(g,'line',{x1:x+W/2,y1:y,x2:x+W/2,y2:y+24,stroke:C.nevoa,'stroke-width':1.2,opacity:.75});         // emenda da aba
+    const fx=x+W/2-10, fh=y+H*.5;
+    const f=el(g,'path',{d:`M${fx} ${y} V${fh} M${fx+20} ${y} V${fh}`,stroke:C.nevoa,'stroke-width':1.4,fill:'none'}); // fita
+    el(g,'line',{x1:x+12,y1:y+H-12,x2:x+40,y2:y+H-12,stroke:C.nevoa,'stroke-width':1.2,opacity:.45});   // vinco
     if(i===0) FITA=f; CAIXAS.push(g); });
 })();
+const COTA = fileteV($('c2cota'),972,860,616,C.nevoa,{passo:30,ponta:18,menor:7,op:.45});
 
-// ---------- cena 3a: filete latão ----------
-const F3A = filete($('c3afil'), 136, 944, 790, '#D9A24E', 3);
+// =============== CENA 3 · abertura: três elos ===============
+const EI=[]; const EIL=[];
+(function(){ const s=$('c3ielos'); const R=76, xs=[264,540,816], y=640;
+  xs.forEach(x=>EI.push(el(s,'circle',{cx:x,cy:y,r:R,fill:'none',stroke:C.nevoa,'stroke-width':3,transform:`rotate(-90 ${x} ${y})`})));
+  for(let i=0;i<2;i++) EIL.push(el(s,'path',{d:`M${xs[i]+R} ${y} H${xs[i+1]-R}`,stroke:C.nevoa,'stroke-width':3,fill:'none'}));
+})();
 
-// ---------- cena 3b: laudo x rótulo ----------
-const PADRAO=[46,18,30,62,22,38]; // mesmo desenho de lote nos dois campos (sem número)
-function campo(svg,x,y,w,h){ el(svg,'rect',{x,y,width:w,height:h,fill:'none',stroke:'#E9E0DC','stroke-width':1.5}); let cx=x+18; PADRAO.forEach(l=>{ el(svg,'line',{x1:cx,y1:y+h/2,x2:cx+l,y2:y+h/2,stroke:'#E9E0DC','stroke-width':4}); cx+=l+12; }); }
-(function(){ const s=$('c3blaudo'); el(s,'rect',{x:80,y:556,width:400,height:340,fill:'none',stroke:'#E9E0DC','stroke-width':2});
-  [[110,640,300],[110,672,250],[110,704,280]].forEach(([x,y,w])=>el(s,'line',{x1:x,y1:y,x2:x+w,y2:y,stroke:'#E9E0DC','stroke-width':2,opacity:.55}));
-  campo(s,110,792,340,64);
-  const r=$('c3brot'); el(r,'rect',{x:610,y:556,width:390,height:220,fill:'none',stroke:'#E9E0DC','stroke-width':2});
-  campo(r,640,680,330,64); })();
-const LIG = el($('c3blig'),'path',{d:'M450 824 H545 V712 H640',stroke:'#D9A24E','stroke-width':3,fill:'none'});
-const LIGP = [el($('c3blig'),'circle',{cx:450,cy:824,r:6,fill:'#D9A24E'}), el($('c3blig'),'circle',{cx:640,cy:712,r:6,fill:'#D9A24E'})];
-let RISCO;
+// corrente pequena no topo das três tomadas (qual proteção está na tela)
+function corrPeq(id,ativo){ const s=$(id); const xs=[92,152,212], y=316, r=11;
+  for(let i=0;i<2;i++) el(s,'line',{x1:xs[i]+r,y1:y,x2:xs[i+1]-r,y2:y,stroke:C.nevoa,'stroke-width':2,opacity:.7});
+  xs.forEach((x,i)=>el(s,'circle',{cx:x,cy:y,r,fill:i===ativo?C.perola:'none',stroke:i===ativo?C.perola:C.nevoa,'stroke-width':2,opacity:i===ativo?1:.7})); }
+corrPeq('c3acorr',0); corrPeq('c3bcorr',1); corrPeq('c3ccorr',2);
 
-// ---------- cena 3c: colunas ----------
-const COLS=[]; (function(){ const s=$('c3ccols'); [80,318,556].forEach(x=>{ const g=el(s,'g',{});
-   el(g,'rect',{x,y:396,width:206,height:400,fill:'none',stroke:'#E9E0DC','stroke-width':2});
-   el(g,'line',{x1:x+24,y1:466,x2:x+182,y2:466,stroke:'#E9E0DC','stroke-width':1.5,opacity:.6});
-   [[520,118],[556,86],[592,104],[628,72]].forEach(([y,w])=>el(g,'line',{x1:x+24,y1:y,x2:x+24+w,y2:y,stroke:'#E9E0DC','stroke-width':2,opacity:.5})); COLS.push(g); }); })();
-const F3C = filete($('c3cfil'), 80, 762, 826, '#D9A24E', 3);
-const FORA = el($('c3cfora'),'rect',{x:794,y:396,width:206,height:400,fill:'none',stroke:'#6E1222','stroke-width':3});
+// =============== CENA 3a ===============
+const F3T = filete($('c3afio'),80,1000,470,C.nevoa,{passo:0});
+const F3D = (()=>{ const s=$('c3afio'); return el(s,'path',{d:'M80 640 H1000',stroke:C.bordo,'stroke-width':2,fill:'none'}); })();
+const F3A = filete($('c3afil'),80,1000,812,C.latao,{sw:2.5,passo:32,ponta:22,menor:9,op:.8});
 
-function layoutRisco(){ const n=$('c3bmarca'); const tr=n.style.transform; n.style.transform='none';
-  const rg=document.createRange(); rg.selectNodeContents(n); const m=rg.getBoundingClientRect(); n.style.transform=tr;
-  const cs=getComputedStyle(n); const cv=document.createElement('canvas').getContext('2d'); cv.font=`500 ${cs.fontSize} "DM Mono"`;
-  const mt=cv.measureText('MARCA'); const lh=parseFloat(cs.lineHeight); const fa=mt.fontBoundingBoxAscent, fd=mt.fontBoundingBoxDescent;
-  const base=n.offsetTop+(lh-(fa+fd))/2+fa; const y=base-mt.actualBoundingBoxAscent/2;
-  RISCO = el($('c3brisco'),'path',{d:`M${m.left-10} ${y} H${m.right+10}`,stroke:'#6E1222','stroke-width':5,fill:'none'}); }
+// =============== CENA 3b · laudo do lote x rótulo ===============
+const BARRAS=[3,1,1,2,1,3,1,1,2,2,1,3,1,2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,2,1,1,2,1,1,3,1,2];
+function codigo(s,x,y,w,h){ el(s,'rect',{x,y,width:w,height:h,fill:'none',stroke:C.nevoa,'stroke-width':1.4,opacity:.8});
+  const tot=BARRAS.reduce((a,b)=>a+b+1.4,0); const k=(w-40)/tot; let cx=x+20;
+  BARRAS.forEach(b=>{ el(s,'rect',{x:cx.toFixed(2),y:y+14,width:(b*k).toFixed(2),height:h-28,fill:C.nevoa}); cx+=(b+1.4)*k; }); }
+const LAUDO=$('c3blaudo'), ROT=$('c3brot');
+(function(){ // laudo: folha com canto dobrado
+  el(LAUDO,'path',{d:'M80 560 H432 L470 598 V1010 H80 Z',fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
+  el(LAUDO,'path',{d:'M432 560 V598 H470',fill:'none',stroke:C.nevoa,'stroke-width':1.3,opacity:.8});
+  [[112,676,300],[112,708,262],[112,740,286],[112,772,230]].forEach(([x,y,w])=>el(LAUDO,'line',{x1:x,y1:y,x2:x+w,y2:y,stroke:C.nevoa,'stroke-width':2,opacity:.38}));
+  codigo(LAUDO,112,872,326,96);
+  // rótulo: etiqueta de cantos arredondados
+  el(ROT,'rect',{x:590,y:560,width:410,height:250,rx:18,fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
+  codigo(ROT,622,688,346,96);
+})();
+function rotulo(s,txt,x,y){ const t=el(s,'text',{x,y,fill:C.nevoa,'font-family':'DM Mono','font-weight':500,'font-size':24,'letter-spacing':3}); t.textContent=txt; return t; }
+rotulo(LAUDO,'LAUDO',112,612); rotulo(LAUDO,'LOTE',112,850); rotulo(ROT,'RÓTULO',622,612); rotulo(ROT,'LOTE',622,666);
+const LIG = el($('c3blig'),'path',{d:'M438 920 H500 Q514 920 514 906 V750 Q514 736 528 736 H622',stroke:C.latao,'stroke-width':3,fill:'none'});
+const LIGP=[el($('c3blig'),'circle',{cx:438,cy:920,r:6.5,fill:C.latao}),el($('c3blig'),'circle',{cx:622,cy:736,r:6.5,fill:C.latao})];
+let RISCO=null;
+function montaRisco(){ const n=$('c3bmarca'); const m=metr(n,'MARCA'); const y=Math.round(m.base-(m.base-m.topo)*.48);
+  RISCO=el($('c3brisco'),'path',{d:`M${Math.round(m.esq-12)} ${y} H${Math.round(m.dir+12)}`,stroke:C.bordo,'stroke-width':6,fill:'none'}); }
 
-// ---------- relógio determinístico ----------
+// =============== CENA 3c · categorias ===============
+const COLS=[]; (function(){ const s=$('c3ccols'); const Y0=380,Y1=962,W=206;
+  [[80,'COSMÉTICO'],[318,'INSUMO'],[556,'SUPLEMENTO']].forEach(([x,nome])=>{ const g=el(s,'g',{});
+    el(g,'rect',{x,y:Y0,width:W,height:Y1-Y0,fill:'none',stroke:C.nevoa,'stroke-width':1.6});
+    const t=el(g,'text',{x:x+W/2,y:Y0+44,'text-anchor':'middle',fill:C.perola,'font-family':'DM Mono','font-weight':500,'font-size':26,'letter-spacing':3}); t.textContent=nome;
+    el(g,'line',{x1:x+20,y1:Y0+72,x2:x+W-20,y2:Y0+72,stroke:C.nevoa,'stroke-width':1.2,opacity:.6});
+    // prateleiras com caixas pequenas (estoque organizado)
+    [[620,[[24,70,62],[104,58,48]]],[780,[[24,52,44],[86,84,74]]],[940,[[24,90,56],[124,58,40]]]].forEach(([py,cx])=>{
+      el(g,'line',{x1:x+12,y1:py,x2:x+W-12,y2:py,stroke:C.nevoa,'stroke-width':1.2,opacity:.55});
+      cx.forEach(([dx,w,h])=>{ el(g,'rect',{x:x+dx,y:py-h,width:w,height:h,fill:'none',stroke:C.nevoa,'stroke-width':1.3,opacity:.8});
+                               el(g,'line',{x1:x+dx,y1:py-h+12,x2:x+dx+w,y2:py-h+12,stroke:C.nevoa,'stroke-width':1,opacity:.5}); }); });
+    COLS.push(g); }); })();
+const F3C = filete($('c3cfil'),80,762,992,C.latao,{sw:2.5,passo:32,ponta:22,menor:9,op:.8});
+const FORA = el($('c3cfora'),'rect',{x:794,y:380,width:206,height:582,fill:'none',stroke:C.bordo,'stroke-width':3});
+
+// =============== relógio determinístico: tempo = quadro/30 ===============
 window.renderFrame = function(f){
-  const t = f/FPS;
-  for(const [id,a,b] of CENAS) $(id).style.display = (f>=a && f<b) ? 'block' : 'none';
-  $('credito').style.display = (f < F.c3i) ? 'block' : 'none';
-  // cena 1 (começa já em movimento para o 1o quadro não ficar vazio)
-  entra($('c1n1'),t,-0.30); entra($('c1n2'),t,-0.15); entra($('c1fr'),t,1.00); entra($('credtxt'),t,-0.40);
-  // cena 2
-  const t2=F.c2/FPS; entra(CAIXAS[0],t,t2); desenha(FITA,t,t2+0.02,0.48);
-  [0.55,0.85,1.15,1.45].forEach((d,i)=>entra(CAIXAS[i+1],t,t2+d));
-  entra($('c2t1'),t,4.60); entra($('c2t2'),t,4.75); entra($('c2t3'),t,4.90); entra($('c2rot'),t,5.20);
-  // cena 3 abertura: os três elos entram com "Três coisas"
-  const ti=F.c3i/FPS; corrIntro.forEach((c,i)=>entra(c,t,ti+0.17+i*0.15));
-  corrIntroG.filter(n=>n.tagName==='line').forEach((n,i)=>entra(n,t,ti+0.17+(i+1)*0.15));
+  const t=f/FPS;
+  for(const [id,a,b] of CENAS) $(id).style.display=(f>=a&&f<b)?'block':'none';
+  $('fxcorr').style.display = f<F.c4 ? 'block':'none';
+  $('fxchao').style.display = f<F.c3i ? 'block':'none';
+  $('fxcred').style.display = f<F.c3i ? 'block':'none';
+
+  // corrente de procedência: três elos faltando; cada proteção fecha um
+  for(const k of GAP){ const E=ELOS[k], tf=FECHA[k];
+    E.ph.setAttribute('opacity', (f>=F.c3i && t<tf) ? .9 : 0);
+    desenha(E.c,t,tf,.4); }
+  for(const {k,l} of LINKS){ const g=[k,k+1].filter(j=>GAP.includes(j)); const tf=g.length?Math.max(...g.map(j=>FECHA[j])):-1;
+    if(tf<0) continue; desenha(l,t,tf+.12,.3); }
+  // as pontas partidas somem quando o elo vizinho se fecha
+  PONTAS[0].style.opacity = t>=FECHA['-1']+.1 ? 0 : 1; PONTAS[1].style.opacity = t>=FECHA['1']+.1 ? 0 : 1;
+
+  // CENA 1: número e fonte já no quadro 0; régua mede "1"; chão fecha o cartão em "numa só apreensão"
+  cam('cam1',t,0,4.0,80,860);
+  revela(T1.r,t,-0.45,.7,T1.w);
+  entra($('c1n1'),t,-0.32); entra($('c1n2'),t,-0.18);
+  if(f<F.c2 && !REGUA) montaRegua(); if(REGUA) revela(REGUA.r,t,-0.12,.8,REGUA.w);
+  entra($('c1fr'),t,1.00);
+  revela(CHAO.r,t,2.76,.55,CHAO.w);
+
+  // CENA 2: caixas entram uma a uma (a primeira leva a fita, junto com o som)
+  const t2=F.c2/FPS; cam('cam2',t,t2,F.c3i/FPS,80,860);
+  CAIXAS.forEach((g,i)=>entra(g,t,i?t2+i*.24:t2-.12,20)); desenha(FITA,t,t2+.02,.48);
+  entra($('c2t1'),t,4.60); entra($('c2t2'),t,4.75); entra($('c2t3'),t,4.90);
+  entra($('c2rot'),t,5.60);
+  sobeV(COTA,t,7.36,.6);
+
+  // CENA 3 abertura: "Três · coisas · protegem"
+  const ti=F.c3i/FPS; cam('cam3i',t,ti,F.c3a/FPS,540,640,.025);
+  [9.19,9.80,10.16].forEach((t0,i)=>desenha(EI[i],t,t0,.42)); desenha(EIL[0],t,9.70,.25); desenha(EIL[1],t,10.06,.25);
+
   // 3a
-  const ta=F.c3a/FPS; entra($('c3a1'),t,ta); entra($('c3a2'),t,ta+0.15);
-  desenha(F3A.p,t,13.58); F3A.ticks.forEach(k=>entra(k,t,13.58));
+  const ta=F.c3a/FPS; cam('cam3a',t,ta,F.c3b/FPS,80,640);
+  revela(F3T.r,t,ta-.12,.45,F3T.w); desenha(F3D,t,ta,.5);
+  entra($('c3a1'),t,ta-.1); entra($('c3a2'),t,13.55); revela(F3A.r,t,13.78,.55,F3A.w);
+
   // 3b
-  const tb=F.c3b/FPS; entra($('c3b1'),t,tb); entra($('c3b2'),t,tb+0.15);
-  ['c3blaudo','c3bl1','c3bl2'].forEach(id=>entra($(id),t,15.00)); ['c3brot','c3bl3','c3bl4'].forEach(id=>entra($(id),t,15.30));
-  desenha(LIG,t,15.54); LIGP.forEach(p=>entra(p,t,15.54));
-  if(f>=F.c3b && f<F.c3c && !RISCO) layoutRisco();
-  entra($('c3bmarca'),t,16.70); if(RISCO) desenha(RISCO,t,17.07,0.30);
+  const tb=F.c3b/FPS; cam('cam3b',t,tb,F.c3c/FPS,80,780);
+  entra($('c3b1'),t,tb-.1); entra($('c3b2'),t,tb+.05);
+  entra(LAUDO,t,15.00,20); entra(ROT,t,15.22,20);
+  desenha(LIG,t,15.54,.45); LIGP.forEach((p,i)=>p.setAttribute('opacity', t>=15.54+(i?0.42:0)?1:0));
+  if(f>=F.c3b && f<F.c3c && !RISCO) montaRisco();
+  entra($('c3bmarca'),t,16.72); if(RISCO) desenha(RISCO,t,17.07,.3);
+
   // 3c
-  const tc=F.c3c/FPS; COLS.forEach((g,i)=>entra(g,t,tc+i*0.15)); ['c3cl1','c3cl2','c3cl3'].forEach((id,i)=>entra($(id),t,tc+i*0.15));
-  desenha(F3C.p,t,19.14); F3C.ticks.forEach(k=>entra(k,t,19.14));
-  entra(FORA,t,19.86); entra($('c3cfora_t'),t,19.86); entra($('c3cfrase'),t,20.01);
-  // 4
-  const t4=F.c4/FPS; entra($('c4t1'),t,t4); entra($('c4t2'),t,t4+0.15);
+  const tc=F.c3c/FPS; cam('cam3c',t,tc,F.c4/FPS,80,700);
+  COLS.forEach((g,i)=>entra(g,t,tc-.1+i*.15,20));
+  revela(F3C.r,t,19.14,.55,F3C.w);
+  entra(FORA,t,19.86,20); entra($('c3cfora_t'),t,19.98); entra($('c3cfrase'),t,20.10);
+
+  // 4: frase parada, fundo limpo
+  const t4=F.c4/FPS; entra($('c4t1'),t,t4-.1); entra($('c4t2'),t,22.62);
+
   // fecho: logo parado desde o corte; só a chamada entra
   entra($('chamada'),t,26.80);
-  // legenda
-  const c = LEG.find(([a,b])=> t>=a-1e-6 && t<b-1e-6);
-  $('leg').style.display = c ? 'block' : 'none'; if(c) $('legtxt').innerHTML = c[2];
+
+  const c=LEG.find(([a,b])=>f>=Math.round(a*FPS)&&f<Math.round(b*FPS)); // por quadro: a legenda troca exatamente no corte
+  $('leg').style.display=c?'block':'none'; if(c) $('legtxt').innerHTML=c[2];
 };
-window.mostrarGuias = on => { $('guias').style.display = on ? 'block' : 'none'; };
+window.mostrarGuias = on => { $('guias').style.display = on?'block':'none'; };
 window.modoCapa = function(){
   document.body.classList.add('capa');
-  for(const [id] of CENAS) $(id).style.display='none';
-  $('c1').style.display='block'; $('credito').style.display='block'; $('leg').style.display='none';
-  // capa 3:4 (1080x1440): mesmo cartão, centrado no recorte
-  const dy = 87; ['c1card','c1n1','c1n2','c1fr','credtxt'].forEach(id=>{ const n=$(id); n.style.opacity=1; n.style.transform=`translateY(${dy}px)`; });
-  document.querySelector('#credito svg').style.transform=`translateY(${dy}px)`;
+  window.renderFrame(110); window.renderFrame(110);
+  $('fxcorr').style.display='none'; $('leg').style.display='none';
+  const dy=94; ['c1','fxchao','fxcred'].forEach(id=>{ $(id).style.transform=`translateY(${dy}px)`; });
+  $('cam1').style.transform='none';
 };
 window.pronto = document.fonts.ready.then(()=>true);
 </script>
