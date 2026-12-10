@@ -1,0 +1,3 @@
+# arquivos intermediários pesados (refeitos pelos scripts de src/)
+build/
+frames/

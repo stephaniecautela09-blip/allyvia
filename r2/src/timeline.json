@@ -1,0 +1,27 @@
+{
+  "fps": 30,
+  "total_frames": 870,
+  "cuts_frames": {"c1": 0, "c2": 76, "c3": 276, "c3a": 321, "c3b": 417, "c3c": 522, "c4": 642, "fecho": 759},
+  "planos_frames": {"c2b": 147, "c2c": 193, "fecho_logo": 822},
+  "voice_take": "loc_t1.mp3",
+  "voice_segments": [
+    {"id": "S1", "src": [0.00, 2.30],  "dst": 0.10, "txt": "Esse laudo aí pode não ser do seu lote."},
+    {"id": "S2", "src": [2.62, 5.70],  "dst": 3.10, "txt": "Chega um PDF bonito, com carimbo e assinatura."},
+    {"id": "S3", "src": [6.33, 8.84],  "dst": 6.55, "txt": "E é você que assina pelo que entra no estoque."},
+    {"id": "S4", "src": [9.62, 10.62], "dst": 9.40, "txt": "Três campos."},
+    {"id": "S5", "src": [11.10, 13.83],"dst": 10.90, "txt": "Um: o lote do laudo é o mesmo do rótulo?"},
+    {"id": "S6", "src": [14.62, 17.65],"dst": 14.10, "txt": "Dois: a data de emissão cobre esse lote?"},
+    {"id": "S7", "src": [18.40, 21.89],"dst": 17.60, "txt": "Três: qual laboratório assinou, e por qual método?"},
+    {"id": "S8", "src": [22.16, 25.72],"dst": 21.50, "txt": "Se um desses três não fecha, não é laudo: é papel."},
+    {"id": "S9", "src": [26.23, 28.79],"dst": 25.80, "txt": "Comente laudo que a equipe te chama no grupo."}
+  ],
+  "sfx": [
+    {"nome": "sfx-01-papel-virando",  "fonte": "papel_3.mp3",   "corte": [0.70, 1.24], "em": 2.5333, "pico_dbfs": -15, "fade_out": 0.10},
+    {"nome": "sfx-02-toque-campo",    "fonte": "toque_3.mp3",   "corte": [0.00, 0.17], "em": 10.70,  "pico_dbfs": -20, "fade_out": 0.08},
+    {"nome": "sfx-02-toque-campo",    "fonte": "toque_3.mp3",   "corte": [0.00, 0.17], "em": 13.90,  "pico_dbfs": -20, "fade_out": 0.08},
+    {"nome": "sfx-02-toque-campo",    "fonte": "toque_3.mp3",   "corte": [0.00, 0.17], "em": 17.40,  "pico_dbfs": -20, "fade_out": 0.08},
+    {"nome": "sfx-03-carimbo",        "fonte": "carimbo_3.mp3", "corte": [0.17, 0.62], "em": 25.25,  "pico_dbfs": -9,  "fade_out": 0.15}
+  ],
+  "fundo": {"fonte": "fundo.mp3", "alvo_lufs_na_mixagem": -24.0, "fade_out": 0.7},
+  "mix_alvo_lufs": -14.0
+}

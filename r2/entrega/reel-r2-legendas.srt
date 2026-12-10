@@ -1,0 +1,67 @@
+1
+00:00:00,060 --> 00:00:00,930
+Esse laudo aí
+
+2
+00:00:00,931 --> 00:00:02,532
+pode não ser do seu lote.
+
+3
+00:00:03,087 --> 00:00:04,746
+Chega um PDF bonito,
+
+4
+00:00:04,747 --> 00:00:06,432
+com carimbo e assinatura.
+
+5
+00:00:06,510 --> 00:00:07,586
+E é você que assina
+
+6
+00:00:07,587 --> 00:00:09,199
+pelo que entra no estoque.
+
+7
+00:00:09,360 --> 00:00:10,699
+Três campos.
+
+8
+00:00:10,860 --> 00:00:12,507
+Um: o lote do laudo
+
+9
+00:00:12,508 --> 00:00:13,899
+é o mesmo do rótulo?
+
+10
+00:00:14,092 --> 00:00:16,076
+Dois: a data de emissão
+
+11
+00:00:16,077 --> 00:00:17,399
+cobre esse lote?
+
+12
+00:00:17,560 --> 00:00:19,291
+Três: qual laboratório
+
+13
+00:00:19,292 --> 00:00:21,390
+assinou, e por qual método?
+
+14
+00:00:21,510 --> 00:00:23,413
+Se um desses três não fecha,
+
+15
+00:00:23,414 --> 00:00:25,299
+não é laudo: é papel.
+
+16
+00:00:25,760 --> 00:00:26,627
+Comente LAUDO
+
+17
+00:00:26,628 --> 00:00:28,660
+que a equipe te chama no grupo.
