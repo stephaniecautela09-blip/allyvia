@@ -14,35 +14,49 @@ html, body { width: 1080px; height: 1920px; background: var(--vinho); overflow: 
 body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
 #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--vinho); overflow: hidden; }
 .scene { position: absolute; inset: 0; display: none; }
+.cam { position: absolute; inset: 0; transform-origin: 540px 700px; }
 .abs { position: absolute; }
 .titulo { font-family: 'Newsreader'; font-weight: 400; font-size: 88px; line-height: 1.06; color: var(--perola); letter-spacing: -0.5px; }
-.titulo em, .sub em { font-style: italic; color: var(--latao); }
+.titulo em { font-style: italic; color: var(--latao); }
 .sub { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.1; color: var(--latao); white-space: nowrap; }
 .texto { font-family: 'Manrope'; font-weight: 400; font-size: 34px; line-height: 1.3; color: var(--nevoa); white-space: nowrap; }
 .dado { font-family: 'DM Mono'; font-weight: 500; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; color: var(--nevoa); line-height: 1; white-space: nowrap; }
-.dado.grande { font-size: 88px; color: var(--perola); }
+.dado.grande { font-size: 88px; color: var(--perola); letter-spacing: 2px; }
 .dado.zoom { font-size: 72px; color: var(--perola); }
 .dado.medio { font-size: 48px; color: var(--perola); }
 .line { display: block; white-space: nowrap; }
 svg { position: absolute; overflow: visible; }
 .knock { background: var(--vinho); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 22px 6px 0; }
 .ns { vector-effect: non-scaling-stroke; }
+.caret { display: inline-block; width: 0.56em; height: 0.82em; background: var(--perola); vertical-align: -0.04em; margin-left: 0.06em; }
+.fill-box { transform-box: fill-box; transform-origin: center; }
 /* legenda queimada */
 #cap { position: absolute; left: 50%; bottom: 672px; transform: translateX(-50%); max-width: 920px; width: max-content;
   background: rgba(30, 4, 8, 0.82); padding: 10px; text-align: center; display: none;
   font-family: 'Manrope'; font-weight: 600; font-size: 56px; line-height: 1.2; color: var(--perola); }
 #cap .hl { color: var(--latao); }
+/* marcas de corte (moldura de documento), fixas */
+#marcas { display: none; }
 /* grade da área segura: só nos quadros de prova */
 #safe { position: absolute; left: 65px; top: 270px; width: 950px; height: 978px; outline: 2px dashed #00FF66; display: none; }
 body.prova #safe { display: block; }
 body.capa, body.capa #stage { height: 1440px; }
 body.capa #s1 { transform: translateY(60px); }
+body.capa #marcas { transform: translateY(60px); }
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- CENA 1 · gancho -->
+<!-- marcas de corte nos cantos da área útil (bordô, só grafismo) -->
+<svg id="marcas" style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <g fill="none" stroke="#6E1222" stroke-width="2">
+    <path d="M64 308 V282 H90"/><path d="M990 282 H1016 V308"/>
+    <path d="M64 1112 V1138 H90"/><path d="M990 1138 H1016 V1112"/>
+  </g>
+</svg>
+
+<!-- CENA 1 · gancho: laudo parado, inclinado 2° -->
 <div class="scene" id="s1">
   <svg style="left:250px; top:282px; transform: rotate(-2deg); transform-origin: 290px 370px;" width="580" height="740" viewBox="0 0 580 740">
     <path d="M1 1 H534 L579 46 V739 H1 Z" fill="#1E0408" stroke="#E9E0DC" stroke-width="2"/>
@@ -50,60 +64,69 @@ body.capa #s1 { transform: translateY(60px); }
     <text x="40" y="80" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">LAUDO DE ANALISE</text>
     <text x="40" y="116" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">MODELO ILUSTRATIVO</text>
     <line x1="40" y1="150" x2="540" y2="150" stroke="#E9E0DC" stroke-width="2"/>
+    <line x1="40" y1="156" x2="540" y2="156" stroke="#E9E0DC" stroke-width="1"/>
+    <text x="40" y="214" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">LOTE</text>
+    <text x="190" y="214" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">AB-1234</text>
     <g fill="#6E1222">
-      <rect x="40" y="190" width="110" height="14"/><rect x="190" y="190" width="230" height="14"/>
       <rect x="40" y="246" width="110" height="14"/><rect x="190" y="246" width="270" height="14"/>
       <rect x="40" y="302" width="110" height="14"/><rect x="190" y="302" width="180" height="14"/>
       <rect x="40" y="358" width="110" height="14"/><rect x="190" y="358" width="240" height="14"/>
       <rect x="40" y="414" width="110" height="14"/><rect x="190" y="414" width="200" height="14"/>
     </g>
     <g stroke="#6E1222" stroke-width="2">
-      <line x1="40" y1="224" x2="540" y2="224"/><line x1="40" y1="280" x2="540" y2="280"/>
+      <line x1="40" y1="230" x2="540" y2="230"/><line x1="40" y1="280" x2="540" y2="280"/>
       <line x1="40" y1="336" x2="540" y2="336"/><line x1="40" y1="392" x2="540" y2="392"/>
+      <line x1="40" y1="448" x2="540" y2="448"/>
+    </g>
+    <g transform="translate(486 506) rotate(-9)" fill="none" stroke="#E9E0DC">
+      <circle r="48" stroke-width="2"/><circle r="38" stroke-width="1"/>
+      <line x1="-28" y1="-7" x2="28" y2="-7" stroke-width="2"/><line x1="-28" y1="7" x2="28" y2="7" stroke-width="2"/>
     </g>
   </svg>
   <div class="abs titulo" style="left:80px; top:806px;">
     <span class="line" id="t11"><span class="knock">Esse laudo</span></span>
-    <span class="line" id="t12"><span class="knock">não é do <em>seu lote?</em></span></span>
+    <span class="line" id="t12"><span class="knock">não é do <span id="seulote" style="font-style:italic; position:relative; display:inline-block;">seu lote?<span id="ul1" style="position:absolute; left:2px; bottom:6px; height:3px; width:0; background:var(--latao);"></span></span></span></span>
   </div>
 </div>
 
-<!-- CENA 2 · o PDF bonito (três enquadramentos do mesmo laudo) -->
+<!-- CENA 2 · o PDF bonito: três enquadramentos do mesmo laudo -->
 <div class="scene" id="s2">
   <div id="folha2" class="abs" style="left:0; top:0; width:700px; height:740px; transform-origin: 0 0;">
     <svg style="left:0; top:0;" width="700" height="740" viewBox="0 0 700 740">
-      <path d="M1 1 H654 L699 46 V739 H1 Z" fill="#1E0408" stroke="#E9E0DC" stroke-width="2"/>
+      <path id="borda2" d="M1 1 H654 L699 46 V739 H1 Z" fill="#1E0408" stroke="#E9E0DC" stroke-width="2"/>
       <path d="M654 1 V46 H699" fill="none" stroke="#E9E0DC" stroke-width="2"/>
       <g fill="#6E1222">
-        <rect x="40" y="184" width="120" height="14"/><rect x="200" y="184" width="250" height="14"/>
-        <rect x="40" y="234" width="120" height="14"/><rect x="200" y="234" width="200" height="14"/>
-        <rect x="40" y="284" width="120" height="14"/><rect x="200" y="284" width="230" height="14"/>
-        <rect x="40" y="334" width="120" height="14"/><rect x="200" y="334" width="170" height="14"/>
+        <rect class="bar" x="40" y="184" width="120" height="14"/><rect class="bar" x="200" y="184" width="250" height="14"/>
+        <rect class="bar" x="40" y="234" width="120" height="14"/><rect class="bar" x="200" y="234" width="200" height="14"/>
+        <rect class="bar" x="40" y="284" width="120" height="14"/><rect class="bar" x="200" y="284" width="230" height="14"/>
+        <rect class="bar" x="40" y="334" width="120" height="14"/><rect class="bar" x="200" y="334" width="170" height="14"/>
       </g>
       <g stroke="#6E1222" stroke-width="2">
-        <line x1="40" y1="216" x2="660" y2="216"/><line x1="40" y1="266" x2="660" y2="266"/>
-        <line x1="40" y1="316" x2="660" y2="316"/><line x1="40" y1="366" x2="660" y2="366"/>
+        <line class="regua" x1="40" y1="216" x2="660" y2="216"/><line class="regua" x1="40" y1="266" x2="660" y2="266"/>
+        <line class="regua" x1="40" y1="316" x2="660" y2="316"/><line class="regua" x1="40" y1="366" x2="660" y2="366"/>
       </g>
       <g id="cab">
-        <rect x="40" y="40" width="64" height="64" fill="none" stroke="#F7F2F0" stroke-width="2.5"/>
-        <rect x="58" y="58" width="28" height="28" fill="none" stroke="#F7F2F0" stroke-width="2"/>
-        <rect x="128" y="48" width="230" height="14" fill="#F7F2F0"/>
-        <rect x="128" y="76" width="160" height="10" fill="#E9E0DC"/>
-        <line x1="40" y1="134" x2="660" y2="134" stroke="#F7F2F0" stroke-width="2"/>
-        <line x1="40" y1="141" x2="660" y2="141" stroke="#F7F2F0" stroke-width="1.5"/>
+        <rect id="cab_q1" x="40" y="40" width="64" height="64" fill="none" stroke="#F7F2F0" stroke-width="2.5"/>
+        <rect id="cab_q2" x="58" y="58" width="28" height="28" fill="none" stroke="#F7F2F0" stroke-width="2"/>
+        <rect id="cab_b1" x="128" y="48" width="230" height="14" fill="#F7F2F0"/>
+        <rect id="cab_b2" x="128" y="76" width="160" height="10" fill="#E9E0DC"/>
+        <line id="cab_r1" x1="40" y1="134" x2="660" y2="134" stroke="#F7F2F0" stroke-width="2"/>
+        <line id="cab_r2" x1="40" y1="141" x2="660" y2="141" stroke="#F7F2F0" stroke-width="1.5"/>
       </g>
       <g id="car">
-        <g transform="translate(505 530) rotate(-9)">
-          <circle r="90" fill="none" stroke="#F7F2F0" stroke-width="3"/>
-          <circle r="72" fill="none" stroke="#F7F2F0" stroke-width="1.5"/>
-          <g id="ticks" stroke="#F7F2F0" stroke-width="2"></g>
-          <line x1="-58" y1="-16" x2="58" y2="-16" stroke="#F7F2F0" stroke-width="2"/>
-          <line x1="-58" y1="16" x2="58" y2="16" stroke="#F7F2F0" stroke-width="2"/>
-          <rect x="-40" y="-5" width="80" height="10" fill="#F7F2F0"/>
+        <g id="carS" class="fill-box">
+          <g transform="translate(505 530) rotate(-9)" id="carT" stroke="#F7F2F0">
+            <circle r="90" fill="none" stroke-width="3"/>
+            <circle r="72" fill="none" stroke-width="1.5"/>
+            <g id="ticks" stroke-width="2"></g>
+            <line x1="-58" y1="-16" x2="58" y2="-16" stroke-width="2"/>
+            <line x1="-58" y1="16" x2="58" y2="16" stroke-width="2"/>
+            <rect id="carBar" x="-40" y="-5" width="80" height="10" fill="#F7F2F0" stroke="none"/>
+          </g>
         </g>
       </g>
       <g id="ass">
-        <line x1="40" y1="640" x2="320" y2="640" stroke="#E9E0DC" stroke-width="2"/>
+        <line id="ass_l" x1="40" y1="640" x2="320" y2="640" stroke="#E9E0DC" stroke-width="2"/>
         <path id="rubrica" d="M56 622 C 70 560, 92 560, 88 610 C 86 640, 104 600, 122 588 C 140 576, 132 628, 150 618 C 170 606, 176 578, 196 582 C 214 586, 196 626, 222 614 C 246 602, 252 590, 300 596"
               fill="none" stroke="#F7F2F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
@@ -113,97 +136,132 @@ body.capa #s1 { transform: translateY(60px); }
   <div id="lb_cab" class="abs dado">CABECALHO</div>
   <div id="lb_car" class="abs dado">CARIMBO</div>
   <div id="lb_ass" class="abs dado">ASSINATURA</div>
+  <div id="lb_pdf" class="abs dado">PDF · PAG 1/1</div>
   <div id="prova2" class="abs sub">nada disso é prova</div>
 </div>
 
 <!-- CENA 3 · abertura: a corrente dos três campos -->
-<div class="scene" id="s3">
+<div class="scene" id="s3"><div class="cam">
+  <div id="k3" class="abs dado" style="left:0; width:1080px; text-align:center; top:452px;">CONFIRA ANTES DE FECHAR</div>
   <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
-    <line id="el12" x1="330" y1="640" x2="460" y2="640" stroke="#E9E0DC" stroke-width="2"/>
-    <line id="el23" x1="620" y1="640" x2="750" y2="640" stroke="#E9E0DC" stroke-width="2"/>
-    <g id="el1"><circle cx="250" cy="640" r="80" fill="#D9A24E" stroke="#D9A24E" stroke-width="2.5"/>
-      <text x="250" y="652" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#1E0408">01</text></g>
-    <g id="el2"><circle cx="540" cy="640" r="80" fill="none" stroke="#F7F2F0" stroke-width="2.5"/>
-      <text x="540" y="652" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#F7F2F0">02</text></g>
-    <g id="el3"><circle cx="830" cy="640" r="80" fill="none" stroke="#F7F2F0" stroke-width="2.5"/>
-      <text x="830" y="652" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#F7F2F0">03</text></g>
+    <line id="el12" x1="342" y1="660" x2="448" y2="660" stroke="#E9E0DC" stroke-width="2"/>
+    <line id="el23" x1="632" y1="660" x2="738" y2="660" stroke="#E9E0DC" stroke-width="2"/>
+    <circle id="el1f" cx="250" cy="660" r="92" fill="#D9A24E"/>
+    <circle id="el1" cx="250" cy="660" r="92" fill="none" stroke="#F7F2F0" stroke-width="2.5" transform="rotate(-90 250 660)"/>
+    <circle id="el2" cx="540" cy="660" r="92" fill="none" stroke="#F7F2F0" stroke-width="2.5" transform="rotate(-90 540 660)"/>
+    <circle id="el3" cx="830" cy="660" r="92" fill="none" stroke="#F7F2F0" stroke-width="2.5" transform="rotate(-90 830 660)"/>
+    <text id="n1" x="250" y="672" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#F7F2F0">01</text>
+    <text id="n2" x="540" y="672" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#F7F2F0">02</text>
+    <text id="n3" x="830" y="672" text-anchor="middle" font-family="DM Mono" font-weight="500" font-size="34" letter-spacing="3" fill="#F7F2F0">03</text>
   </svg>
-  <div id="cl1" class="abs dado" style="left:150px; width:200px; text-align:center; top:756px;">LOTE</div>
-  <div id="cl2" class="abs dado" style="left:440px; width:200px; text-align:center; top:756px;">EMISSAO</div>
-  <div id="cl3" class="abs dado" style="left:710px; width:240px; text-align:center; top:756px;">LAB · METODO</div>
-</div>
+  <div id="cl1" class="abs dado" style="left:150px; width:200px; text-align:center; top:790px;">LOTE</div>
+  <div id="cl2" class="abs dado" style="left:440px; width:200px; text-align:center; top:790px;">EMISSAO</div>
+  <div id="cl3" class="abs dado" style="left:700px; width:260px; text-align:center; top:790px;">LAB · METODO</div>
+</div></div>
 
 <!-- CENA 3a · lote do laudo = lote do rótulo -->
-<div class="scene" id="s3a">
-  <div class="abs dado idx" style="left:80px; top:296px;">01 / 03</div>
+<div class="scene" id="s3a"><div class="cam">
+  <div class="abs dado idx" style="left:80px; top:298px;">01 / 03 · LOTE</div>
+  <svg class="mini" style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
   <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
-    <path d="M1080 380 H120 V700 H1080" fill="none" stroke="#E9E0DC" stroke-width="2"/>
-    <g fill="#6E1222"><rect x="160" y="414" width="130" height="16"/><rect x="330" y="414" width="300" height="16"/>
-      <rect x="160" y="652" width="130" height="16"/><rect x="330" y="652" width="240" height="16"/></g>
-    <line x1="120" y1="456" x2="1080" y2="456" stroke="#6E1222" stroke-width="2"/>
-    <line x1="120" y1="482" x2="1080" y2="482" stroke="#E9E0DC" stroke-width="2"/>
-    <line x1="120" y1="612" x2="1080" y2="612" stroke="#E9E0DC" stroke-width="2"/>
-    <rect x="120" y="760" width="840" height="270" rx="22" fill="#1E0408" stroke="#E9E0DC" stroke-width="2"/>
-    <g fill="#6E1222"><rect x="160" y="800" width="300" height="16"/><rect x="160" y="830" width="200" height="12"/></g>
-    <line x1="120" y1="870" x2="960" y2="870" stroke="#E9E0DC" stroke-width="1.5"/>
-    <text x="1000" y="436" text-anchor="end" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">LAUDO</text>
-    <text x="920" y="822" text-anchor="end" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">ROTULO DO FRASCO</text>
-    <text x="160" y="558" font-family="DM Mono" font-weight="500" font-size="30" letter-spacing="3" fill="#E9E0DC">LOTE</text>
-    <text x="160" y="966" font-family="DM Mono" font-weight="500" font-size="30" letter-spacing="3" fill="#E9E0DC">LOTE</text>
+    <g id="pl3a">
+      <path id="pl3a_b" d="M1080 380 H120 V700 H1080" fill="none" stroke="#E9E0DC" stroke-width="2"/>
+      <g fill="#6E1222"><rect class="bar3a" x="160" y="414" width="130" height="16"/><rect class="bar3a" x="330" y="414" width="300" height="16"/>
+        <rect class="bar3a" x="160" y="652" width="130" height="16"/><rect class="bar3a" x="330" y="652" width="240" height="16"/></g>
+      <line x1="120" y1="456" x2="1080" y2="456" stroke="#6E1222" stroke-width="2"/>
+      <line x1="120" y1="482" x2="1080" y2="482" stroke="#E9E0DC" stroke-width="2"/>
+      <line x1="120" y1="612" x2="1080" y2="612" stroke="#E9E0DC" stroke-width="2"/>
+      <text x="1000" y="436" text-anchor="end" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">LAUDO</text>
+      <text x="160" y="558" font-family="DM Mono" font-weight="500" font-size="30" letter-spacing="3" fill="#E9E0DC">LOTE</text>
+    </g>
+    <rect id="foco1" x="140" y="500" width="520" height="94" fill="none" stroke="#F7F2F0" stroke-width="2"/>
+    <g id="pl3b">
+      <rect x="120" y="760" width="840" height="270" rx="22" fill="#1E0408" stroke="#E9E0DC" stroke-width="2"/>
+      <g fill="#6E1222"><rect x="160" y="800" width="300" height="16"/><rect x="160" y="830" width="200" height="12"/></g>
+      <g id="barras" fill="#6E1222"></g>
+      <line x1="120" y1="870" x2="960" y2="870" stroke="#E9E0DC" stroke-width="1.5"/>
+      <text x="920" y="822" text-anchor="end" font-family="DM Mono" font-weight="500" font-size="24" letter-spacing="3" fill="#E9E0DC">ROTULO DO FRASCO</text>
+      <text x="160" y="966" font-family="DM Mono" font-weight="500" font-size="30" letter-spacing="3" fill="#E9E0DC">LOTE</text>
+    </g>
+    <rect id="foco2" x="140" y="908" width="520" height="94" fill="none" stroke="#F7F2F0" stroke-width="2"/>
     <path id="lig3a" d="M146 547 H90 V955 H146" fill="none" stroke="#D9A24E" stroke-width="3"/>
   </svg>
-  <div id="v3a1" class="abs dado zoom" style="left:300px; top:518px;">AB-1234</div>
-  <div id="v3a2" class="abs dado zoom" style="left:300px; top:926px;">AB-1234</div>
+  <div id="v3a1" class="abs dado zoom" style="left:300px; top:518px;" data-txt="AB-1234"></div>
+  <div id="v3a2" class="abs dado zoom" style="left:300px; top:926px;" data-txt="AB-1234"></div>
   <div id="t3a" class="abs dado" style="left:120px; top:1070px; color: var(--perola);">LOTE DO LAUDO = LOTE DO ROTULO</div>
-</div>
+</div></div>
 
-<!-- CENA 3b · emissão e validade -->
-<div class="scene" id="s3b">
-  <div class="abs dado idx" style="left:80px; top:296px;">02 / 03</div>
-  <div id="c3b1" class="abs" style="left:80px; top:520px;">
+<!-- CENA 3b · emissão e validade, numa linha do tempo -->
+<div class="scene" id="s3b"><div class="cam">
+  <div class="abs dado idx" style="left:80px; top:298px;">02 / 03 · EMISSAO</div>
+  <svg class="mini" style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="c3b1" class="abs" style="left:80px; top:420px;">
     <div class="dado">EMISSAO</div>
-    <div class="dado grande" style="margin-top:28px;">03/2026</div>
+    <div id="v3b1" class="dado grande" style="margin-top:28px;" data-txt="03/2026"></div>
   </div>
-  <div id="c3b2" class="abs" style="left:560px; top:520px;">
+  <div id="c3b2" class="abs" style="left:560px; top:420px;">
     <div class="dado">VALIDADE</div>
-    <div class="dado grande" style="margin-top:28px;">03/2028</div>
+    <div id="v3b2" class="dado grande" style="margin-top:28px;" data-txt="03/2028"></div>
   </div>
   <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
-    <g id="fil3b"><line x1="80" y1="760" x2="1000" y2="760" stroke="#E9E0DC" stroke-width="2"/>
-      <rect x="80" y="758" width="56" height="5" fill="#D9A24E"/></g>
+    <g id="eixo">
+      <line x1="80" y1="760" x2="1000" y2="760" stroke="#E9E0DC" stroke-width="2"/>
+      <rect x="80" y="758" width="56" height="5" fill="#D9A24E"/>
+      <g id="marcas3b" stroke="#E9E0DC" stroke-width="2"></g>
+    </g>
+    <rect id="vig" x="187" y="755" width="560" height="10" fill="#F7F2F0"/>
+    <line id="vig_a" x1="187" y1="730" x2="187" y2="760" stroke="#F7F2F0" stroke-width="2"/>
+    <line id="vig_b" x1="747" y1="730" x2="747" y2="760" stroke="#F7F2F0" stroke-width="2"/>
+    <g id="lote3b"><circle cx="513" cy="760" r="11" fill="#1E0408" stroke="#F7F2F0" stroke-width="3"/></g>
   </svg>
-  <div id="d3b" class="abs dado" style="left:80px; top:786px;">EMISSAO · VALIDADE</div>
-  <div id="p3b" class="abs texto" style="left:80px; top:880px;">laudo antigo não cobre lote novo</div>
-</div>
+  <div id="anos" class="abs" style="left:0; top:780px; width:1080px; height:30px;">
+    <div class="abs dado" style="left:140px; top:0;">2026</div>
+    <div class="abs dado" style="left:420px; top:0;">2027</div>
+    <div class="abs dado" style="left:700px; top:0;">2028</div>
+  </div>
+  <div id="lb_lote3b" class="abs dado" style="left:473px; width:80px; text-align:center; top:700px; color:var(--perola);">LOTE</div>
+  <div id="d3b" class="abs dado" style="left:80px; top:828px;">EMISSAO · VALIDADE</div>
+  <div id="p3b" class="abs texto" style="left:80px; top:900px;">laudo antigo não cobre lote novo</div>
+</div></div>
 
 <!-- CENA 3c · laboratório e método -->
-<div class="scene" id="s3c">
-  <div class="abs dado idx" style="left:80px; top:296px;">03 / 03</div>
-  <div id="r3c1" class="abs" style="left:80px; top:520px;">
+<div class="scene" id="s3c"><div class="cam">
+  <div class="abs dado idx" style="left:80px; top:298px;">03 / 03 · LABORATORIO E METODO</div>
+  <svg class="mini" style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="r3c1" class="abs" style="left:80px; top:420px;">
     <div class="dado">LABORATORIO</div>
-    <div class="dado medio" style="margin-top:24px;">NOME DO LAB.</div>
+    <div id="v3c1" class="dado medio" style="margin-top:24px;" data-txt="NOME DO LAB."></div>
   </div>
-  <div id="r3c2" class="abs" style="left:80px; top:690px;">
+  <div id="r3c2" class="abs" style="left:640px; top:420px;">
     <div class="dado">METODO</div>
-    <div class="dado medio" style="margin-top:24px;">HPLC</div>
-  </div>
-  <div id="r3c3" class="abs" style="left:640px; top:520px;">
-    <div class="dado">PUREZA</div>
-    <div class="dado zoom" style="margin-top:28px;">XX,X %</div>
+    <div id="v3c2" class="dado medio" style="margin-top:24px;" data-txt="HPLC"></div>
   </div>
   <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
-    <g id="fil3c"><line x1="80" y1="860" x2="1000" y2="860" stroke="#E9E0DC" stroke-width="2"/>
-      <rect x="80" y="858" width="56" height="5" fill="#D9A24E"/></g>
+    <line id="ass3c_l" x1="80" y1="640" x2="420" y2="640" stroke="#E9E0DC" stroke-width="2"/>
+    <path id="rub3c" d="M96 626 C 108 580, 126 580, 122 616 C 120 640, 136 606, 152 598 C 168 590, 160 630, 178 622 C 196 612, 200 590, 218 594 C 234 598, 220 628, 244 618 C 266 608, 276 600, 330 604"
+          fill="none" stroke="#F7F2F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="fil3c"><line x1="80" y1="1000" x2="1000" y2="1000" stroke="#E9E0DC" stroke-width="2"/>
+      <rect x="80" y="998" width="56" height="5" fill="#D9A24E"/></g>
+    <path id="cromo" d="M140 1000 L300 1000 C318 1000 324 988 330 988 C336 988 342 1000 356 1000 L556 1000 C590 1000 600 800 620 800 C640 800 650 1000 684 1000 L780 1000 C794 1000 800 982 806 982 C812 982 818 1000 832 1000 L980 1000"
+          fill="none" stroke="#F7F2F0" stroke-width="2.5" stroke-linejoin="round"/>
   </svg>
-  <div id="d3c" class="abs dado" style="left:80px; top:886px;">LABORATORIO · METODO</div>
-</div>
+  <div id="lb_ass3c" class="abs dado" style="left:80px; top:656px;">ASSINATURA</div>
+  <div id="r3c3" class="abs" style="left:668px; top:790px;">
+    <div class="dado">PUREZA</div>
+    <div class="dado medio" style="margin-top:20px;">XX,X %</div>
+  </div>
+  <div id="d3c" class="abs dado" style="left:80px; top:1024px;">LABORATORIO · METODO</div>
+</div></div>
 
-<!-- CENA 4 · resumo -->
-<div class="scene" id="s4">
+<!-- CENA 4 · resumo: um filete não fecha -->
+<div class="scene" id="s4"><div class="cam">
   <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
     <g id="f41"><line x1="80" y1="330" x2="1000" y2="330" stroke="#E9E0DC" stroke-width="2"/><rect x="80" y="328" width="56" height="5" fill="#F7F2F0"/></g>
-    <g id="f42"><line x1="80" y1="430" x2="1000" y2="430" stroke="#E9E0DC" stroke-width="2"/><rect x="80" y="428" width="56" height="5" fill="#F7F2F0"/></g>
+    <g id="f42"><line id="f42a" x1="80" y1="430" x2="560" y2="430" stroke="#E9E0DC" stroke-width="2"/>
+      <line id="f42b" x1="560" y1="430" x2="1000" y2="430" stroke="#E9E0DC" stroke-width="2"/>
+      <rect id="f42t" x="80" y="428" width="56" height="5" fill="#F7F2F0"/></g>
     <g id="f43"><line x1="80" y1="530" x2="1000" y2="530" stroke="#E9E0DC" stroke-width="2"/><rect x="80" y="528" width="56" height="5" fill="#F7F2F0"/></g>
+    <line id="risco42" x1="76" y1="465" x2="500" y2="465" stroke="#6E1222" stroke-width="4"/>
   </svg>
   <div id="l41" class="abs dado" style="left:80px; top:352px;">01 · LOTE = ROTULO</div>
   <div id="l42" class="abs dado" style="left:80px; top:452px;">02 · EMISSAO COBRE O LOTE</div>
@@ -213,14 +271,16 @@ body.capa #s1 { transform: translateY(60px); }
     <span class="line" id="t42">não fecha,</span>
     <span class="line" id="t43">é <em>papel.</em></span>
   </div>
-</div>
+</div></div>
 
-<!-- FECHO 1 · chamada -->
-<div class="scene" id="s5">
-  <div id="cta" class="abs titulo" style="left:0; width:1080px; top:620px; text-align:center;">
-    Comente <em>LAUDO</em>
-  </div>
-</div>
+<!-- FECHO 1 · chamada: o comentário -->
+<div class="scene" id="s5"><div class="cam"><div id="cta" class="abs" style="left:0; top:0; width:1080px; height:1920px; transform-origin:540px 725px;">
+  <div class="abs titulo" style="left:0; width:1080px; top:500px; text-align:center;">Comente</div>
+  <svg style="left:0; top:0;" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <rect x="190" y="660" width="700" height="130" rx="65" fill="none" stroke="#F7F2F0" stroke-width="2.5"/>
+  </svg>
+  <div class="abs" style="left:250px; top:682px; height:88px; line-height:88px; font-family:'Newsreader'; font-style:italic; font-size:76px; color:var(--latao); white-space:nowrap;"><span id="campo" data-txt="LAUDO"></span><span id="caret5" style="display:inline-block; width:3px; height:64px; background:var(--perola); vertical-align:-6px; margin-left:6px;"></span></div>
+</div></div></div>
 
 <!-- FECHO 2 · logo (provisório: nome em Newsreader até a logo oficial chegar) -->
 <div class="scene" id="s6">
@@ -239,105 +299,211 @@ body.capa #s1 { transform: translateY(60px); }
 
 <script src="cues.js"></script>
 <script>
-const C = window.CUES, FPS = 30, DUR_IN = 0.4, STAG = 0.15, RISE = 12;
+const C = window.CUES, FPS = 30, DUR_IN = 0.4, STAG = 0.15, RISE = 16;
 const $ = id => document.getElementById(id);
+const el = x => typeof x === 'string' ? $(x) : x;
 const clamp = x => Math.max(0, Math.min(1, x));
-const ease = p => 1 - Math.pow(1 - p, 3);
+const expo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const cubic = p => 1 - Math.pow(1 - p, 3);
+const inout = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+// tempo de uma palavra da locução (transcrição real)
+function W(txt, n = 1) { let k = 0; for (const w of C.words) if (w.txt.replace(/[.,:?]/g, '') === txt && ++k === n) return w.s; throw new Error(txt); }
+
+// ---------- montagem de grafismos repetidos
 (() => { const g = $('ticks'); let s = '';
   for (let i = 0; i < 36; i++) { const a = i * Math.PI * 2 / 36;
     s += `<line x1="${(78*Math.cos(a)).toFixed(2)}" y1="${(78*Math.sin(a)).toFixed(2)}" x2="${(85*Math.cos(a)).toFixed(2)}" y2="${(85*Math.sin(a)).toFixed(2)}"/>`; }
   g.innerHTML = s; })();
-const el = x => typeof x === 'string' ? $(x) : x;
-// entrada da casa: 0,4 s, sobe poucos pixels, sem quique, sem lateral, sem giro
+(() => { // código de barras genérico do rótulo (bordô)
+  let s = '', x = 700; const larg = [3,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,3,2,1,2,1,1,3,2];
+  for (const w of larg) { s += `<rect x="${x}" y="890" width="${w*2.4}" height="64"/>`; x += w*2.4 + 3.2; }
+  $('barras').innerHTML = s; })();
+(() => { // marcas de mês na linha do tempo (jan/2026 a dez/2028)
+  let s = ''; for (let m = 0; m <= 36; m++) { const x = 140 + m * 23.333; const h = m % 12 === 0 ? 14 : (m % 3 === 0 ? 8 : 0);
+    if (h) s += `<line x1="${x.toFixed(1)}" y1="${760 - h}" x2="${x.toFixed(1)}" y2="760"/>`; }
+  $('marcas3b').innerHTML = s; })();
+// mini corrente (indicador de campo), estados: feito (névoa), atual (pérola), a fazer (contorno)
+document.querySelectorAll('.mini').forEach((svg, i) => {
+  let s = `<line x1="902" y1="310" x2="970" y2="310" stroke="#E9E0DC" stroke-width="1.5"/>`;
+  for (let k = 0; k < 3; k++) { const cx = 902 + k * 34, fill = k < i ? '#E9E0DC' : (k === i ? '#F7F2F0' : '#1E0408');
+    s += `<circle cx="${cx}" cy="310" r="9" fill="${fill}" stroke="#F7F2F0" stroke-width="2"/>`; }
+  svg.innerHTML = s; });
+
+// ---------- primitivas de movimento (sem lateral, sem giro, sem quique)
+// entrada da casa: 0,4 s, sobe 16 px com foco chegando
 function enter(x, t, t0) {
-  const e = el(x), p = ease(clamp((t - t0) / DUR_IN));
-  e.style.opacity = p;
-  e.style.transform = `translateY(${((1 - p) * RISE).toFixed(2)}px)`;
+  const e = el(x), p = clamp((t - t0) / DUR_IN);
+  e.style.opacity = cubic(clamp((t - t0) / 0.28));
+  e.style.transform = `translateY(${((1 - expo(p)) * RISE).toFixed(2)}px)`;
+  const b = (1 - clamp((t - t0) / 0.25)) * 5;
+  e.style.filter = b > 0.05 && p > 0 ? `blur(${b.toFixed(2)}px)` : 'none';
 }
-function draw(x, t, t0) {
-  const e = el(x), len = e.getTotalLength(), p = ease(clamp((t - t0) / DUR_IN));
+function draw(x, t, t0, dur = DUR_IN) {
+  const e = el(x), len = e.getTotalLength(), p = expo(clamp((t - t0) / dur));
   e.style.strokeDasharray = `${len} ${len}`;
   e.style.strokeDashoffset = (len * (1 - p)).toFixed(2);
-  e.style.opacity = p > 0 ? 1 : 0;
+  e.style.opacity = t >= t0 ? 1 : 0;
 }
-function wipe(x, t, t0) {
-  const p = ease(clamp((t - t0) / DUR_IN));
-  el(x).style.clipPath = `inset(-10px ${((1 - p) * 100).toFixed(3)}% -10px 0)`;
+function wipe(x, t, t0, dur = DUR_IN) {
+  const p = expo(clamp((t - t0) / dur));
+  el(x).style.clipPath = `inset(-12px ${((1 - p) * 100).toFixed(3)}% -12px -12px)`;
+  el(x).style.opacity = t >= t0 ? 1 : 0;
 }
+function growW(x, t, t0, dur = 0.3) { // barra crescendo da esquerda (SVG rect)
+  const e = el(x); if (!e.dataset.w) e.dataset.w = e.getAttribute('width');
+  e.setAttribute('width', (parseFloat(e.dataset.w) * expo(clamp((t - t0) / dur))).toFixed(2));
+}
+// dado sendo digitado (DM Mono), com cursor; antes de começar, o cursor pisca no campo vazio
+function type(x, t, t0, tPisca, dur = DUR_IN) {
+  const e = el(x), s = e.dataset.txt, n = Math.floor(clamp((t - t0) / dur) * s.length + 1e-6);
+  const typing = t >= t0 && n < s.length, waiting = t < t0 && t >= tPisca && Math.floor((t - tPisca) * 2.5) % 2 === 0;
+  const after = t >= t0 + dur && t < t0 + dur + 0.25;
+  const html = s.slice(0, t >= t0 ? n : 0) + ((typing || waiting || after) ? '<span class="caret"></span>' : '');
+  if (e.dataset.k !== html) { e.innerHTML = html; e.dataset.k = html; }
+}
+// carimbo: chega 8% maior e assenta em 0,16 s (sem passar do ponto)
+function stamp(x, t, t0) {
+  const e = el(x), p = clamp((t - t0) / 0.16);
+  e.style.transform = `scale(${(1 + 0.08 * (1 - cubic(p))).toFixed(4)})`;
+  e.style.opacity = t >= t0 ? clamp((t - t0) / 0.05) : 0;
+}
+// câmera: aproximação lenta e contínua durante o plano
+function push(x, t, t0, t1, amt = 0.022) { el(x).style.transform = `scale(${(1 + amt * inout(clamp((t - t0) / (t1 - t0)))).toFixed(5)})`; }
 const hide = x => { el(x).style.opacity = 0; };
+const cor = (x, c) => { el(x).style.color = c; };
 
-// cena 2: três enquadramentos do mesmo laudo (corte seco entre eles)
+// ---------- cena 2: enquadramentos
 const F2 = { aberto: { k: 1, ox: 190, oy: 290 }, medio: { k: 1.5, ox: 15, oy: -170 }, fechado: { k: 2.2, ox: -571, oy: -566 } };
 function place(id, f, sx, sy, alinhar) {
   const x = f.ox + f.k * sx, y = f.oy + f.k * sy, e = $(id);
   if (alinhar === 'dir') { e.style.left = 'auto'; e.style.right = (1080 - x) + 'px'; } else { e.style.right = 'auto'; e.style.left = x + 'px'; }
   e.style.top = y + 'px';
 }
+const BARS2 = [...document.querySelectorAll('#s2 .bar')], REGUAS2 = [...document.querySelectorAll('#s2 .regua')];
+const BARS3A = [...document.querySelectorAll('.bar3a')];
 
 const ORDEM = [['s1', 'c1'], ['s2', 'c2'], ['s3', 'c3'], ['s3a', 'c3a'], ['s3b', 'c3b'], ['s3c', 'c3c'], ['s4', 'c4'], ['s5', 'fecho'], ['s6', 'fecho_logo']];
+const FIM = { s1: C.cut.c2, s3: C.cut.c3a, s3a: C.cut.c3b, s3b: C.cut.c3c, s3c: C.cut.c4, s4: C.cut.fecho, s5: C.cut.fecho_logo };
 
 window.render = function (t) {
   let cur = 's1';
   for (const [id, k] of ORDEM) if (t >= C.cut[k] - 1e-6) cur = id;
   for (const [id] of ORDEM) $(id).style.display = id === cur ? 'block' : 'none';
+  $('marcas').style.display = (cur === 's5' || cur === 's6') ? 'none' : 'block';
+  const cam = document.querySelector(`#${cur} .cam`);
+  if (cam) { const t0 = C.cut[ORDEM.find(o => o[0] === cur)[1]]; push(cam, t, t0, FIM[cur]); }
 
-  if (cur === 's1') { enter('t11', t, 0); enter('t12', t, STAG); }
+  if (cur === 's1') {
+    enter('t11', t, 0); enter('t12', t, STAG);
+    const tl = W('seu');                               // "seu lote" ganha o latão quando é dito
+    $('seulote').style.color = t >= tl ? 'var(--latao)' : 'var(--perola)';
+    $('ul1').style.width = (expo(clamp((t - tl) / DUR_IN)) * 100) + '%';
+  }
 
   if (cur === 's2') {
     const plano = t < C.cut.c2b - 1e-6 ? 'aberto' : t < C.cut.c2c - 1e-6 ? 'medio' : 'fechado';
-    const f = F2[plano];
+    const t0p = plano === 'aberto' ? C.cut.c2 : plano === 'medio' ? C.cut.c2b : C.cut.c2c;
+    const t1p = plano === 'aberto' ? C.cut.c2b : plano === 'medio' ? C.cut.c2c : C.cut.c3;
+    const base = F2[plano], d = 1 + 0.022 * inout(clamp((t - t0p) / (t1p - t0p))), cx = 540, cy = 700;
+    const f = { k: base.k * d, ox: cx + (base.ox - cx) * d, oy: cy + (base.oy - cy) * d };
     $('folha2').style.transform = `translate(${f.ox}px, ${f.oy}px) scale(${f.k})`;
-    // rótulos em DM Mono 24 fora da escala, presos aos cantos de cada elemento
-    place('lb_cab', f, 660, 98, 'dir');
-    place('lb_car', f, 640, 412, 'dir');
-    place('lb_ass', f, 40, 656, 'esq');
+    place('lb_cab', f, 660, 98, 'dir'); place('lb_car', f, 640, 412, 'dir'); place('lb_ass', f, 40, 656, 'esq');
+    place('lb_pdf', f, 40, 690, 'esq');
     place('prova2', f, 640, 650, 'dir'); $('prova2').style.top = (f.oy + f.k * 650 + 22) + 'px';
-    enter('cab', t, C.pdf); enter('lb_cab', t, C.pdf);
-    enter('car', t, C.carimbo); enter('lb_car', t, C.carimbo);
-    enter('ass', t, C.assinatura); draw('rubrica', t, C.assinatura); enter('lb_ass', t, C.assinatura);
-    if (plano === 'medio') hide('lb_cab');               // cabeçalho sai do quadro
-    if (plano === 'fechado') { hide('lb_cab'); hide('lb_ass'); hide('ass'); }   // assinatura fica fora do close
-    if (plano !== 'fechado') { hide('fil2'); hide('prova2'); }
-    else { draw('fil2', t, C.e_voce); enter('prova2', t, C.e_voce + STAG); }
+    // o PDF "carrega": linhas do corpo entram em cascata no corte
+    BARS2.forEach((b, i) => growW(b, t, C.cut.c2 + 0.05 + i * 0.035));
+    REGUAS2.forEach((r, i) => draw(r, t, C.cut.c2 + 0.05 + i * 0.07));
+    enter('lb_pdf', t, C.cut.c2 + 0.2);
+    // cabeçalho no "PDF"
+    draw('cab_q1', t, C.pdf); draw('cab_q2', t, C.pdf + 0.08);
+    growW('cab_b1', t, C.pdf + 0.1); growW('cab_b2', t, C.pdf + 0.18);
+    draw('cab_r1', t, C.pdf + 0.05); draw('cab_r2', t, C.pdf + 0.12);
+    enter('lb_cab', t, C.pdf + STAG);
+    // carimbo bate no "carimbo"; assinatura é desenhada no "assinatura"
+    stamp('carS', t, C.carimbo); enter('lb_car', t, C.carimbo + 0.1);
+    draw('ass_l', t, C.assinatura - 0.05); draw('rubrica', t, C.assinatura, 0.5); enter('lb_ass', t, C.assinatura + 0.1);
+    if (plano !== 'aberto') { hide('lb_cab'); hide('lb_pdf'); }
+    if (plano === 'fechado') { hide('lb_ass'); hide('ass'); } else $('ass').style.opacity = 1;
+    // "nada disso é prova": o filete passa por baixo e o carimbo perde a força (pérola -> bordô)
+    if (plano !== 'fechado') { hide('fil2'); hide('prova2'); $('carT').style.stroke = '#F7F2F0'; $('carBar').style.fill = '#F7F2F0'; }
+    else {
+      draw('fil2', t, C.e_voce); enter('prova2', t, C.e_voce + STAG);
+      const apaga = t >= W('assina') ? '#6E1222' : '#F7F2F0';
+      $('carT').style.stroke = apaga; $('carBar').style.fill = apaga;
+    }
   }
 
   if (cur === 's3') {
     const t0 = C.cut.c3 + 0.05;
-    enter('el1', t, t0); enter('cl1', t, t0);
-    enter('el12', t, t0 + STAG); enter('el2', t, t0 + STAG); enter('cl2', t, t0 + STAG);
-    enter('el23', t, t0 + STAG * 2); enter('el3', t, t0 + STAG * 2); enter('cl3', t, t0 + STAG * 2);
+    enter('k3', t, t0);
+    ['el1', 'el2', 'el3'].forEach((c, i) => draw(c, t, t0 + 0.1 + i * STAG, 0.5));
+    draw('el12', t, t0 + 0.35); draw('el23', t, t0 + 0.5);
+    ['n1', 'n2', 'n3'].forEach((n, i) => enter(n, t, t0 + 0.2 + i * STAG));
+    ['cl1', 'cl2', 'cl3'].forEach((n, i) => enter(n, t, t0 + 0.25 + i * STAG));
+    // o primeiro elo enche de latão quando a voz diz "campos"
+    const pf = expo(clamp((t - W('campos')) / 0.3));
+    $('el1f').setAttribute('r', (92 * pf).toFixed(2)); $('el1f').style.opacity = pf > 0 ? 1 : 0;
+    $('n1').setAttribute('fill', pf > 0.5 ? '#1E0408' : '#F7F2F0');
   }
+
   if (cur === 's3a') {
-    const tq = C.cut.c3a;
-    enter(document.querySelector('#s3a .idx'), t, tq);
-    enter('v3a1', t, tq); enter('v3a2', t, tq + STAG);
-    draw('lig3a', t, C.mesmo - 0.1);
-    enter('t3a', t, C.mesmo - 0.1 + STAG);
+    const t0 = C.cut.c3a;
+    enter(document.querySelector('#s3a .idx'), t, t0); enter(document.querySelector('#s3a .mini'), t, t0 + 0.05);
+    draw('pl3a_b', t, t0, 0.5); BARS3A.forEach((b, i) => growW(b, t, t0 + 0.1 + i * 0.05));
+    enter('pl3b', t, t0 + STAG);
+    const tl = W('lote', 2), tm = W('mesmo');
+    type('v3a1', t, tl, t0 + 0.3); draw('foco1', t, tl - 0.05, 0.5);
+    type('v3a2', t, tm, t0 + 0.45); draw('foco2', t, tm - 0.05, 0.5);
+    draw('lig3a', t, W('rótulo') - 0.25, 0.45);
+    enter('t3a', t, W('rótulo') - 0.1);
   }
+
   if (cur === 's3b') {
-    const tq = C.cut.c3b;
-    enter(document.querySelector('#s3b .idx'), t, tq);
-    enter('c3b1', t, tq); enter('c3b2', t, tq + STAG);
-    wipe('fil3b', t, C.emissao); enter('d3b', t, C.emissao + STAG);
-    enter('p3b', t, C.lote_s6);
+    const t0 = C.cut.c3b;
+    enter(document.querySelector('#s3b .idx'), t, t0); enter(document.querySelector('#s3b .mini'), t, t0 + 0.05);
+    enter('c3b1', t, t0 + 0.1); enter('c3b2', t, t0 + 0.1 + STAG);
+    type('v3b1', t, W('data'), t0 + 0.4); type('v3b2', t, W('data') + STAG * 2, t0 + 0.55);
+    wipe('eixo', t, t0 + 0.2, 0.6); enter('anos', t, t0 + 0.45); enter('d3b', t, t0 + 0.6);
+    // faixa de validade se abre no "cobre"; o lote cai dentro dela no "lote"
+    growW('vig', t, W('cobre'), 0.45); draw('vig_a', t, W('cobre') - 0.05, 0.2); draw('vig_b', t, W('cobre') + 0.3, 0.2);
+    enter('lote3b', t, W('lote', 3)); enter('lb_lote3b', t, W('lote', 3));
+    enter('p3b', t, W('lote', 3) + 0.3);
   }
+
   if (cur === 's3c') {
-    const tq = C.cut.c3c;
-    enter(document.querySelector('#s3c .idx'), t, tq);
-    enter('r3c1', t, tq);
-    enter('r3c3', t, C.assinou);
-    enter('r3c2', t, C.metodo);
-    wipe('fil3c', t, C.metodo + STAG); enter('d3c', t, C.metodo + STAG * 2);
+    const t0 = C.cut.c3c;
+    enter(document.querySelector('#s3c .idx'), t, t0); enter(document.querySelector('#s3c .mini'), t, t0 + 0.05);
+    enter('r3c1', t, t0 + 0.1); enter('r3c2', t, t0 + 0.1 + STAG);
+    wipe('fil3c', t, t0 + 0.25, 0.6); enter('d3c', t, t0 + 0.45);
+    draw('ass3c_l', t, t0 + 0.3, 0.5); enter('lb_ass3c', t, t0 + 0.4);
+    type('v3c1', t, W('laboratório'), t0 + 0.4);
+    draw('rub3c', t, W('assinou'), 0.5);
+    draw('cromo', t, W('por') - 0.05, 0.7);
+    type('v3c2', t, W('método'), t0 + 0.55);
+    enter('r3c3', t, W('método') + 0.15);
   }
+
   if (cur === 's4') {
     const t0 = C.cut.c4;
     wipe('f41', t, t0); wipe('f42', t, t0 + STAG); wipe('f43', t, t0 + STAG * 2);
-    enter('l41', t, t0); enter('l42', t, t0 + STAG); enter('l43', t, t0 + STAG * 2);
-    enter('t41', t, C.se); enter('t42', t, C.se + STAG);
+    enter('l41', t, t0 + 0.05); enter('l42', t, t0 + 0.05 + STAG); enter('l43', t, t0 + 0.05 + STAG * 2);
+    enter('t41', t, C.se); enter('t42', t, C.nao_fecha);
+    // no "não fecha" o filete 02 se parte: a ponta direita recolhe e o item é riscado
+    const tq = W('fecha');
+    const pq = expo(clamp((t - tq) / 0.35));
+    $('f42a').setAttribute('x2', (560 - 60 * pq).toFixed(1));      // abre um vão: a linha não fecha
+    $('f42b').setAttribute('x1', (560 + 60 * pq).toFixed(1));
+    $('f42t').setAttribute('fill', t >= tq ? '#6E1222' : '#F7F2F0');
+    draw('risco42', t, tq + 0.1, 0.35);
     enter('t43', t, C.e_papel);
   }
-  if (cur === 's5') enter('cta', t, C.cut.fecho);
-  // s6 (logo) entra no corte seco e fica parado
+
+  if (cur === 's5') {
+    stamp('cta', t, C.cut.fecho);                      // chega junto com a pancada do carimbo
+    type('campo', t, W('laudo', 4), C.cut.fecho, 0.35);
+    $('caret5').style.opacity = (Math.floor((t - C.cut.fecho) * 2.5) % 2 === 0 || (t >= W('laudo', 4) && t < W('laudo', 4) + 0.6)) ? 1 : 0;
+    document.querySelectorAll('#campo .caret').forEach(c => c.remove());
+  }
 
   const cap = $('cap');
   const c = C.caps.find(c => t >= c.s && t < c.e);
@@ -349,7 +515,7 @@ window.render = function (t) {
   } else cap.style.display = 'none';
 };
 window.renderFrame = f => window.render(f / FPS);
-window.renderCapa = () => { document.body.classList.add('capa'); window.render(2.0); $('cap').style.display = 'none'; };
+window.renderCapa = () => { document.body.classList.add('capa'); window.render(2.3); $('cap').style.display = 'none'; };
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Cliente: Allyvia (@alvpepie) · Peptídeos para profissionais
 Peça: R2 · Laudo · formato Narrado, marca sem rosto, locução por IA
-Montagem e conferência: 10/12/2026
+Montagem e conferência: 10/12/2026 · **versão 2** (animação refeita com acabamento de editor; o áudio é o mesmo da versão 1)
 
 ---
 
@@ -19,7 +19,7 @@ Montagem e conferência: 10/12/2026
 | `audio/sfx-02-toque-campo.mp3` | Toque dos campos (usado 3 vezes na cena 3) |
 | `audio/sfx-03-carimbo.mp3` | Carimbo do fecho |
 | `audio/fundo-instrumental-r2.mp3` | Fundo instrumental, no volume da mixagem |
-| `../prova/` | 11 quadros de prova, um por plano, com a área segura marcada em verde tracejado |
+| `../prova/` | 11 quadros de prova (versão 2), um por plano, com a área segura marcada em verde tracejado |
 
 ---
 
@@ -49,7 +49,7 @@ Montagem e conferência: 10/12/2026
 | Nenhum dado real | **OK** | Tudo esquemático: lote AB-1234, datas 03/2026 e 03/2028, "NOME DO LAB.", método HPLC, pureza "XX,X %". O laudo da cena 1 tem a etiqueta "MODELO ILUSTRATIVO" |
 | Nenhum item proibido | **OK** | Sem seringa, agulha, aplicação, rosto, corpo, antes e depois, azul hospitalar, dourado metálico, emoji, foto de banco, sombra ou 3D. Sem preço, oferta, dose, protocolo, molécula, selo, comparação com remédio ou injetável |
 | Logo com área de proteção, sem sombra, sem contorno | **OK (logo provisório)** | O elemento mais perto ("Comente LAUDO") fica 150 px abaixo do slogan, mais que a altura das letras do nome |
-| Ter visto 6 quadros do MP4 | **OK: 11 quadros vistos** | Quadros tirados do MP4 final em 1,0 · 3,9 · 5,9 · 8,0 · 10,0 · 13,0 · 16,9 · 20,9 · 24,9 · 26,5 · 28,5 s, mais um recorte ampliado para ver o grão |
+| Ter visto 6 quadros do MP4 | **OK: 12 quadros vistos (versão 2)** | Quadros tirados do MP4 final em 0,4 · 2,3 · 3,9 · 5,3 · 7,8 · 9,6 · 12,2 · 16,8 · 20,6 · 23,2 · 26,6 · 28,5 s, mais os quadros no meio de cada movimento |
 | Ter ouvido o áudio inteiro | **NÃO CUMPRIDO de ouvido** | Não consigo ouvir. Conferi por transcrição, volume (EBU R128), espectrograma, envelope de cada som e procura de estalos nas emendas. Falta uma pessoa ouvir (aviso 6) |
 | Voz, parâmetros e nomes dos efeitos registrados | **OK** | Seção 6 |
 
@@ -66,32 +66,40 @@ Montagem e conferência: 10/12/2026
 | Áudio | AAC 48 kHz estéreo | AAC LC 48 kHz estéreo, 192 kbps |
 | Volume final | -14 LUFS | **-14,0 LUFS**, pico real -1,7 dBTP, variação 1,9 LU |
 | Fundo instrumental | -24 a -20 dB | **-23,6 LUFS** (pico -7,6) |
-| Tamanho | não pedido | 55 MB (cerca de 15,9 Mbps) |
+| Tamanho | não pedido | 56 MB (cerca de 16 Mbps) |
 | Grão | 2 a 3% | Grão de cerca de 3 px, renovado 15 vezes por segundo. Desvio de 3,1 níveis (1,2%), com variação típica de ±2,4% |
 | Vinheta | muito leve | Os cantos ficam cerca de 16% mais escuros que o centro |
 | Cor medida no vídeo | vinho #1E0408 | centro do quadro: 28,3,6 (diferença de 2 a 3 níveis, normal da compressão em fundo muito escuro) |
 
-Observação sobre o tamanho: a primeira versão, com grão de pixel único trocando a cada quadro, ficou com 192 MB (o grão quase não comprime). Troquei por um grão um pouco maior e mais "de filme". Com isso o arquivo caiu para 55 MB, mantendo o CRF 18 pedido.
+Observação sobre o tamanho: a primeira versão, com grão de pixel único trocando a cada quadro, ficou com 192 MB (o grão quase não comprime). Troquei por um grão um pouco maior e mais "de filme". Com isso o arquivo caiu para 56 MB, mantendo o CRF 18 pedido.
 
 ---
 
-## 5. Linha do tempo (planos)
+## 5. Linha do tempo (planos) · versão 2
 
 Cada troca é corte seco. O "latão da cena" é o único elemento em #D9A24E naquele plano. Quando a legenda destaca uma palavra em latão, é sempre a mesma palavra que está em latão na tela.
 
-| Plano | Tempo | Dura | O que aparece | Latão |
+O que mudou da versão 1 para a 2:
+- **Movimento preso à fala.** Cada elemento entra na palavra exata da locução (tempos tirados da transcrição).
+- **Dados "digitados".** Os dados (lote, datas, laboratório, método) aparecem letra por letra, com cursor, como num sistema.
+- **Câmera viva.** Cada plano tem uma aproximação lenta (2%), para nenhum quadro ficar parado. A exceção é a cena 1, em que a folha fica parada, como pede o roteiro.
+- **Entrada com foco.** O texto sobe 16 px e entra em foco em 0,4 s, sem lateral, sem giro e sem quique.
+- **Gráficos que explicam.** Linha do tempo da validade, gráfico esquemático do método, código de barras genérico no rótulo e o filete que se parte no "não fecha".
+- **Marcas de canto em bordô** emoldurando a área útil, como uma folha de documento.
+
+| Plano | Tempo | Dura | O que acontece | Latão |
 |---|---|---|---|---|
-| 1 · Gancho | 0,00–2,53 | 2,53 s | Laudo esquemático parado, inclinado 2°. Título "Esse laudo / não é do *seu lote?*" | "seu lote?" (e "seu lote" na legenda) |
-| 2a · PDF | 2,53–4,90 | 2,37 s | Laudo inteiro; o cabeçalho entra no "PDF". Rótulo CABECALHO | nenhum |
-| 2b · Carimbo e assinatura | 4,90–6,43 | 1,53 s | Laudo mais perto; o carimbo entra no "carimbo" e a assinatura no "assinatura". Rótulos CARIMBO e ASSINATURA | nenhum |
-| 2c · Nada disso é prova | 6,43–9,20 | 2,77 s | Close no carimbo; o filete latão passa por baixo e "nada disso é prova" entra colado nele | filete + frase (uma peça só) |
-| 3 · Três campos | 9,20–10,70 | 1,50 s | A corrente: três elos de contorno pérola, o 01 cheio em latão. LOTE · EMISSAO · LAB · METODO | elo 01 |
-| 3a · Lote | 10,70–13,90 | 3,20 s | Campo LOTE do laudo ampliado e rótulo do frasco, os dois "AB-1234", ligados pelo filete. "LOTE DO LAUDO = LOTE DO ROTULO" | filete de ligação |
-| 3b · Emissão | 13,90–17,40 | 3,50 s | EMISSAO 03/2026 · VALIDADE 03/2028, filete de dado, "laudo antigo não cobre lote novo" | traço do filete |
-| 3c · Laboratório e método | 17,40–21,40 | 4,00 s | LABORATORIO "NOME DO LAB." · METODO "HPLC" · PUREZA "XX,X %" (dado, sem adjetivo), filete de dado | traço do filete |
-| 4 · Resumo | 21,40–25,30 | 3,90 s | Três filetes empilhados (névoa, traço pérola). Título "Se um dos três / não fecha, / é *papel.*" | "papel." (e na legenda) |
-| Fecho 1 · Chamada | 25,30–27,40 | 2,10 s | "Comente *LAUDO*" grande. O carimbo soa no corte | "LAUDO" (e na legenda) |
-| Fecho 2 · Logo | 27,40–29,00 | 1,60 s | "Allyvia" + "Peptídeos para profissionais" + "Comente *LAUDO*" pequeno | "LAUDO" |
+| 1 · Gancho | 0,00–2,53 | 2,53 s | Laudo parado, inclinado 2°, com o campo LOTE. O título sobe em foco. No "seu" da fala, "*seu lote?*" vira latão e ganha um sublinhado | "seu lote?" e o sublinhado (e "seu lote" na legenda) |
+| 2a · PDF | 2,53–4,90 | 2,37 s | As linhas do laudo "carregam" em cascata. No "PDF" o cabeçalho se desenha. Rótulos CABECALHO e PDF · PAG 1/1 | nenhum |
+| 2b · Carimbo e assinatura | 4,90–6,43 | 1,53 s | Laudo mais perto. O carimbo "bate" no "carimbo" (chega 8% maior e assenta) e a assinatura é desenhada no "assinatura" | nenhum |
+| 2c · Nada disso é prova | 6,43–9,20 | 2,77 s | Close no carimbo. O filete latão passa por baixo e "nada disso é prova" entra colado nele. No "assina", o carimbo perde a força (pérola vira bordô) | filete + frase (uma peça só) |
+| 3 · Três campos | 9,20–10,70 | 1,50 s | "CONFIRA ANTES DE FECHAR". Os três elos da corrente se desenham. No "campos", o elo 01 enche de latão | elo 01 |
+| 3a · Lote | 10,70–13,90 | 3,20 s | Indicador "01 / 03 · LOTE" com mini corrente. O lote do laudo é digitado no "lote" e o do rótulo no "mesmo", cada campo com moldura de foco. O colchete liga os dois no "rótulo" | colchete de ligação |
+| 3b · Emissão | 13,90–17,40 | 3,50 s | As datas são digitadas no "data". Linha do tempo 2026–2028: a faixa de validade se abre no "cobre" e o lote cai dentro dela no "lote". "laudo antigo não cobre lote novo" | traço do filete (eixo) |
+| 3c · Laboratório e método | 17,40–21,40 | 4,00 s | "NOME DO LAB." é digitado no "laboratório" e a assinatura desenhada no "assinou". Gráfico esquemático do método (um pico) desenhado no "por qual método". "HPLC" é digitado e PUREZA "XX,X %" aparece ao lado do pico, como dado | traço do filete |
+| 4 · Resumo | 21,40–25,30 | 3,90 s | Três filetes empilhados. No "fecha", o filete 02 se parte (abre um vão), o traço dele vira bordô e o item é riscado. "Se um dos três / não fecha, / é *papel.*" | "papel." (e na legenda) |
+| Fecho 1 · Chamada | 25,30–27,40 | 2,10 s | "Comente" e um campo de comentário chegam junto com a pancada do carimbo. No "laudo" da fala, "*LAUDO*" é digitado dentro do campo | "LAUDO" (e na legenda) |
+| Fecho 2 · Logo | 27,40–29,00 | 1,60 s | "Allyvia" + "Peptídeos para profissionais" + "Comente *LAUDO*" pequeno, parados | "LAUDO" |
 
 Sons, todos fora da fala:
 - papel em 2,53 s;
@@ -161,6 +169,14 @@ Nada proibido no áudio: sem whoosh, riser, impacto de trailer, notificação, b
 4. **Título da cena 4 em 88 px.** Não cabe em 2 linhas na largura útil, então ficou em 3: "Se um dos três / não fecha, / é papel.".
 5. **"LAUDO" em caixa alta na legenda.** A regra é legenda sem caixa alta. Mantive só a palavra-chave em maiúsculas, igual à legenda do post, para a pessoa saber exatamente o que comentar.
 6. **Paleta e logo.** Ver avisos 1 e 2.
+7. **Grafismos novos da versão 2.** O briefing lista como grafismos a corrente e o filete de dado. Para dar acabamento profissional, a versão 2 também usa:
+   - a linha do tempo da validade (feita a partir do filete de dado);
+   - o gráfico esquemático do método (desenhado sobre o filete);
+   - um código de barras genérico no rótulo;
+   - o campo de comentário do fecho;
+   - marcas de canto.
+
+   Tudo isso é só linha, nas cores da lista: sem molécula, sem DNA, sem partícula, sem 3D e sem sombra. Se a marca quiser só corrente e filete, dá para tirar qualquer um deles e gerar de novo.
 
 ---
 
