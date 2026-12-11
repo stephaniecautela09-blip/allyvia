@@ -33,8 +33,12 @@ try:
 except OSError:
     lab_font = small = ImageFont.load_default()
 
-CENAS = [('1', 'Cena 1', 60), ('2', 'Cena 2', 290), ('3a', 'Cena 3a', 390), ('3b', 'Cena 3b', 465),
-         ('3c', 'Cena 3c', 670), ('4', 'Cena 4', 805), ('5', 'Fecho', 896)]
+# um quadro de cada tomada, já com tudo o que entra nela visível
+CENAS = [(s['id'][1:], f"Tomada {int(s['id'][1:])} · {s['cena']}", f) for s, f in
+         zip(TL['shots'], [80, 172, 218, 300, 390, 466, 530, 604, 675, 740, 808, 896])]
+for old in os.listdir(PROVA):
+    if old.startswith('area-segura-'):
+        os.remove(os.path.join(PROVA, old))
 rects = probe([f for _, _, f in CENAS])
 for key, nome, f in CENAS:
     im = frame(f).convert('RGBA')
@@ -60,20 +64,21 @@ for key, nome, f in CENAS:
     d.text((20, H - 640 - 34), 'amarelo: 640 px do pé (base pedida para a legenda)', font=small, fill=(255, 210, 0, 255))
     d.text((20, SAFE[3] + 12), 'azul: 672 px do pé (limite da área segura) = base usada', font=small, fill=(0, 229, 255, 255))
     out = Image.alpha_composite(im, ov).convert('RGB')
-    out.save(os.path.join(PROVA, f'area-segura-cena-{key}.jpg'), quality=88)
+    out.save(os.path.join(PROVA, f'area-segura-tomada-{key}.jpg'), quality=88)
     print(nome, f, 'menor folga', round(worst, 1))
 
 # prancha com quadros espalhados pelo MP4 final
-spread = [0, 120, 260, 360, 450, 560, 720, 850]
+spread = [40, 150, 210, 290, 380, 460, 525, 580, 660, 735, 800, 860]
 ims = [frame(f) for f in spread]
-s = 0.34
+s = 0.3
 th = [im.resize((int(W * s), int(H * s)), Image.LANCZOS) for im in ims]
-gap = 10
-sheet = Image.new('RGB', (4 * th[0].width + 5 * gap, 2 * (th[0].height + 40) + gap), (245, 242, 240))
+gap, cols = 10, 6
+rows = (len(th) + cols - 1) // cols
+sheet = Image.new('RGB', (cols * th[0].width + (cols + 1) * gap, rows * (th[0].height + 40) + gap), (245, 242, 240))
 d = ImageDraw.Draw(sheet)
 for i, (f, tt) in enumerate(zip(spread, th)):
-    x = gap + (i % 4) * (tt.width + gap)
-    y = (i // 4) * (tt.height + 40 + gap // 2)
+    x = gap + (i % cols) * (tt.width + gap)
+    y = (i // cols) * (tt.height + 40 + gap // 2)
     d.text((x, y + 8), f'quadro {f} · {f / TL["fps"]:.2f} s', font=small, fill=(30, 4, 8))
     sheet.paste(tt, (x, y + 36))
 sheet.save(os.path.join(PROVA, 'quadros-do-mp4-final.jpg'), quality=88)

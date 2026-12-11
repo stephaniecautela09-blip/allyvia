@@ -63,11 +63,11 @@
     "e": 2.329
    }
   ],
-  "end": 2.567
+  "end": 2.599
  },
  {
   "text": "O nome aparece no rótulo,",
-  "start": 2.567,
+  "start": 2.599,
   "last_end": 4.008,
   "words": [
    {
@@ -129,11 +129,11 @@
     "e": 5.789
    }
   ],
-  "end": 5.948
+  "end": 5.833
  },
  {
   "text": "E fica a dúvida:",
-  "start": 5.948,
+  "start": 5.833,
   "last_end": 6.903,
   "words": [
    {
@@ -371,11 +371,11 @@
     "e": 17.781
    }
   ],
-  "end": 17.781
+  "end": 17.8
  },
  {
   "text": "cosmético, insumo",
-  "start": 17.781,
+  "start": 17.8,
   "last_end": 19.117,
   "words": [
    {
@@ -407,11 +407,11 @@
     "e": 20.138
    }
   ],
-  "end": 20.297
+  "end": 20.267
  },
  {
   "text": "E a categoria define",
-  "start": 20.297,
+  "start": 20.267,
   "last_end": 21.172,
   "words": [
    {
@@ -435,6 +435,11 @@
     "e": 21.172
    }
   ],
+  "hl": {
+   "word": "categoria",
+   "at": 20.297,
+   "regra": "junto com o bloco"
+  },
   "end": 21.172
  },
  {
@@ -468,11 +473,11 @@
     "e": 22.112
    }
   ],
-  "end": 22.6
+  "end": 22.633
  },
  {
   "text": "Peptídeo não se compra",
-  "start": 22.6,
+  "start": 22.633,
   "last_end": 24.051,
   "words": [
    {
@@ -514,11 +519,16 @@
     "e": 24.678
    }
   ],
-  "end": 24.767
+  "hl": {
+   "word": "nome.",
+   "at": 24.051,
+   "regra": "junto com o bloco"
+  },
+  "end": 24.8
  },
  {
   "text": "Se compra pela categoria,",
-  "start": 24.767,
+  "start": 24.8,
   "last_end": 25.792,
   "words": [
    {

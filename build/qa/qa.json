@@ -5,19 +5,19 @@
   "n_violacoes": 0,
   "menor_folga_px": {
    "left": {
-    "folga": 15,
-    "quadro": 0,
-    "texto": "Ele sabe explicar"
+    "folga": 2.1,
+    "quadro": 221,
+    "texto": "afinal, o que é?"
    },
    "right": {
-    "folga": 15,
-    "quadro": 403,
+    "folga": 2.1,
+    "quadro": 468,
     "texto": "Um pedaço de proteína"
    },
    "top": {
-    "folga": 176.0,
-    "quadro": 688,
-    "texto": "Não se compra"
+    "folga": 121.9,
+    "quadro": 533,
+    "texto": "A mesma molécula"
    },
    "bottom": {
     "folga": 0,
@@ -28,50 +28,85 @@
  },
  "cortes": [
   {
-   "quadro": 77,
-   "tempo_s": 2.567,
-   "de": "Cena 1",
-   "para": "Cena 2"
+   "quadro": 85,
+   "tempo_s": 2.833,
+   "de": "Tomada 1 (Cena 1)",
+   "para": "Tomada 2 (Cena 2)"
+  },
+  {
+   "quadro": 175,
+   "tempo_s": 5.833,
+   "de": "Tomada 2 (Cena 2)",
+   "para": "Tomada 3 (Cena 2)"
+  },
+  {
+   "quadro": 222,
+   "tempo_s": 7.4,
+   "de": "Tomada 3 (Cena 2)",
+   "para": "Tomada 4 (Cena 2)"
   },
   {
    "quadro": 305,
    "tempo_s": 10.167,
-   "de": "Cena 2",
-   "para": "Cena 3a"
+   "de": "Tomada 4 (Cena 2)",
+   "para": "Tomada 5 (Cena 3a)"
   },
   {
    "quadro": 393,
    "tempo_s": 13.1,
-   "de": "Cena 3a",
-   "para": "Cena 3b"
+   "de": "Tomada 5 (Cena 3a)",
+   "para": "Tomada 6 (Cena 3b)"
   },
   {
    "quadro": 470,
    "tempo_s": 15.667,
-   "de": "Cena 3b",
-   "para": "Cena 3c"
+   "de": "Tomada 6 (Cena 3b)",
+   "para": "Tomada 7 (Cena 3c)"
   },
   {
-   "quadro": 678,
-   "tempo_s": 22.6,
-   "de": "Cena 3c",
-   "para": "Cena 4"
+   "quadro": 534,
+   "tempo_s": 17.8,
+   "de": "Tomada 7 (Cena 3c)",
+   "para": "Tomada 8 (Cena 3c)"
+  },
+  {
+   "quadro": 608,
+   "tempo_s": 20.267,
+   "de": "Tomada 8 (Cena 3c)",
+   "para": "Tomada 9 (Cena 3c)"
+  },
+  {
+   "quadro": 679,
+   "tempo_s": 22.633,
+   "de": "Tomada 9 (Cena 3c)",
+   "para": "Tomada 10 (Cena 4)"
+  },
+  {
+   "quadro": 744,
+   "tempo_s": 24.8,
+   "de": "Tomada 10 (Cena 4)",
+   "para": "Tomada 11 (Cena 4)"
   },
   {
    "quadro": 812,
    "tempo_s": 27.067,
-   "de": "Cena 4",
-   "para": "Fecho"
+   "de": "Tomada 11 (Cena 4)",
+   "para": "Tomada 12 (Fecho)"
   }
  ],
  "duracao_cenas_s": {
-  "Cena 1": 2.567,
-  "Cena 2": 7.6,
-  "Cena 3a": 2.933,
-  "Cena 3b": 2.567,
-  "Cena 3c": 6.933,
-  "Cena 4": 4.467,
-  "Fecho": 2.833
+  "Tomada 1 (Cena 1)": 2.833,
+  "Tomada 2 (Cena 2)": 3.0,
+  "Tomada 3 (Cena 2)": 1.567,
+  "Tomada 4 (Cena 2)": 2.767,
+  "Tomada 5 (Cena 3a)": 2.933,
+  "Tomada 6 (Cena 3b)": 2.567,
+  "Tomada 7 (Cena 3c)": 2.133,
+  "Tomada 8 (Cena 3c)": 2.467,
+  "Tomada 9 (Cena 3c)": 2.367,
+  "Tomada 10 (Cena 4)": 2.167,
+  "Tomada 11 (Cena 4)": 2.267,
+  "Tomada 12 (Fecho)": 2.833
  },
  "area_segura_pixels": {
   "quadros": 897,
@@ -80,91 +115,130 @@
  },
  "cores": {
   "pixels_por_cor_da_paleta": {
-   "vinho": 0,
-   "perola": 20767402,
-   "nevoa": 8669963,
-   "latao": 1913241,
-   "bordo": 14526
+   "vinho": 969,
+   "perola": 19696281,
+   "nevoa": 7215270,
+   "latao": 2791775,
+   "bordo": 35914419
   },
-  "pixels_fora_da_paleta_max_por_quadro": 1840,
-  "pixels_fora_da_paleta_total": 12747,
+  "pixels_fora_da_paleta_max_por_quadro": 6704,
+  "pixels_fora_da_paleta_total": 156267,
   "quadros_com_pixel_fora_da_paleta": [
    5,
    6,
    7,
    8,
-   219,
-   220,
-   394,
-   395,
-   397,
-   398,
-   399,
-   403,
-   404,
-   405,
-   448,
-   449,
-   450,
-   451,
-   535,
-   538,
-   539,
-   540,
-   541,
-   542,
-   543,
-   544,
-   545,
-   546,
-   547,
-   548
-  ]
+   33,
+   34,
+   35,
+   36,
+   121,
+   122,
+   123,
+   124,
+   147,
+   148,
+   149,
+   193,
+   194,
+   195,
+   226,
+   227,
+   228,
+   229,
+   252,
+   253,
+   254,
+   255,
+   256,
+   272,
+   273,
+   274
+  ],
+  "quadros_com_pixel_fora_da_paleta_n": 319,
+  "pixels_que_nem_sao_mistura_de_cores_da_paleta_total": 134,
+  "pixels_que_nem_sao_mistura_de_cores_da_paleta_max_por_quadro": 74
  },
  "destaque_latao": {
-  "Cena 1": {
-   "max_regioes_latao_na_cena": 1,
-   "quadros_com_2_regioes": [],
+  "Tomada 1 (Cena 1)": {
+   "max_regioes_latao_na_cena": 3,
+   "quadros_com_2_regioes": [
+    {
+     "de_quadro": 36,
+     "ate_quadro": 36,
+     "duracao_s": 0.033
+    }
+   ],
    "legenda_com_latao_quadros": 34
   },
-  "Cena 2": {
+  "Tomada 2 (Cena 2)": {
+   "max_regioes_latao_na_cena": 0,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 0
+  },
+  "Tomada 3 (Cena 2)": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 0
+  },
+  "Tomada 4 (Cena 2)": {
    "max_regioes_latao_na_cena": 2,
    "quadros_com_2_regioes": [
     {
-     "de_quadro": 218,
-     "ate_quadro": 218,
+     "de_quadro": 252,
+     "ate_quadro": 252,
+     "duracao_s": 0.033
+    },
+    {
+     "de_quadro": 276,
+     "ate_quadro": 276,
      "duracao_s": 0.033
     }
    ],
    "legenda_com_latao_quadros": 0
   },
-  "Cena 3a": {
+  "Tomada 5 (Cena 3a)": {
    "max_regioes_latao_na_cena": 1,
    "quadros_com_2_regioes": [],
    "legenda_com_latao_quadros": 0
   },
-  "Cena 3b": {
+  "Tomada 6 (Cena 3b)": {
    "max_regioes_latao_na_cena": 1,
    "quadros_com_2_regioes": [],
    "legenda_com_latao_quadros": 19
   },
-  "Cena 3c": {
+  "Tomada 7 (Cena 3c)": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 0
+  },
+  "Tomada 8 (Cena 3c)": {
    "max_regioes_latao_na_cena": 2,
    "quadros_com_2_regioes": [
     {
-     "de_quadro": 612,
-     "ate_quadro": 617,
+     "de_quadro": 597,
+     "ate_quadro": 602,
      "duracao_s": 0.2
     }
    ],
    "legenda_com_latao_quadros": 0
   },
-  "Cena 4": {
+  "Tomada 9 (Cena 3c)": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 19
+  },
+  "Tomada 10 (Cena 4)": {
+   "max_regioes_latao_na_cena": 1,
+   "quadros_com_2_regioes": [],
+   "legenda_com_latao_quadros": 16
+  },
+  "Tomada 11 (Cena 4)": {
    "max_regioes_latao_na_cena": 1,
    "quadros_com_2_regioes": [],
    "legenda_com_latao_quadros": 0
   },
-  "Fecho": {
+  "Tomada 12 (Fecho)": {
    "max_regioes_latao_na_cena": 1,
    "quadros_com_2_regioes": [],
    "legenda_com_latao_quadros": 18
@@ -172,51 +246,91 @@
  },
  "cortes_secos": [
   {
-   "quadro": 77,
-   "mudanca_media_no_corte": 3.0,
+   "quadro": 85,
+   "mudanca_media_no_corte": 2.71,
    "mudanca_media_2_quadros_antes": [
     0.0,
-    0.0
+    0.01
+   ]
+  },
+  {
+   "quadro": 175,
+   "mudanca_media_no_corte": 10.4,
+   "mudanca_media_2_quadros_antes": [
+    0.35,
+    0.57
+   ]
+  },
+  {
+   "quadro": 222,
+   "mudanca_media_no_corte": 4.31,
+   "mudanca_media_2_quadros_antes": [
+    0.02,
+    0.01
    ]
   },
   {
    "quadro": 305,
-   "mudanca_media_no_corte": 2.39,
+   "mudanca_media_no_corte": 4.21,
    "mudanca_media_2_quadros_antes": [
-    0.0,
-    0.0
+    0.01,
+    0.02
    ]
   },
   {
    "quadro": 393,
-   "mudanca_media_no_corte": 1.27,
+   "mudanca_media_no_corte": 2.2,
    "mudanca_media_2_quadros_antes": [
     0.0,
-    0.0
+    0.01
    ]
   },
   {
    "quadro": 470,
-   "mudanca_media_no_corte": 4.85,
+   "mudanca_media_no_corte": 5.69,
    "mudanca_media_2_quadros_antes": [
-    0.0,
-    0.0
+    0.02,
+    0.02
    ]
   },
   {
-   "quadro": 678,
-   "mudanca_media_no_corte": 4.2,
+   "quadro": 534,
+   "mudanca_media_no_corte": 3.59,
    "mudanca_media_2_quadros_antes": [
     0.0,
-    0.0
+    0.01
+   ]
+  },
+  {
+   "quadro": 608,
+   "mudanca_media_no_corte": 7.26,
+   "mudanca_media_2_quadros_antes": [
+    0.04,
+    0.01
+   ]
+  },
+  {
+   "quadro": 679,
+   "mudanca_media_no_corte": 3.61,
+   "mudanca_media_2_quadros_antes": [
+    0.0,
+    0.01
+   ]
+  },
+  {
+   "quadro": 744,
+   "mudanca_media_no_corte": 3.5,
+   "mudanca_media_2_quadros_antes": [
+    0.01,
+    0.01
    ]
   },
   {
    "quadro": 812,
-   "mudanca_media_no_corte": 4.61,
+   "mudanca_media_no_corte": 5.31,
    "mudanca_media_2_quadros_antes": [
-    0.0,
-    0.0
+    0.01,
+    0.03
    ]
   }
  ],
@@ -258,21 +372,21 @@
  },
  "logo": {
   "tinta_do_logo_px": {
-   "top": 469,
-   "bottom": 597,
-   "left": 334,
-   "right": 747
+   "top": 462,
+   "bottom": 594,
+   "left": 328,
+   "right": 752
   },
-  "x_altura_do_A_px": 98,
-  "menor_distancia_ate_outro_elemento_px": 124.0,
+  "x_altura_do_A_px": 101,
+  "menor_distancia_ate_outro_elemento_px": 128.0,
   "onde": [
-   396,
-   721
+   391,
+   722
   ],
   "folga_ate_bordas_do_quadro_px": {
-   "esq": 334,
-   "dir": 332,
-   "topo": 469
+   "esq": 328,
+   "dir": 327,
+   "topo": 462
   },
   "respeita_x": true
  },

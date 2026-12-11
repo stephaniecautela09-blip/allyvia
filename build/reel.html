@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Allyvia · R1 Peptídeos · animação</title>
+<title>Allyvia · R1 Peptídeos · animação v2</title>
 <style>
 /* Fontes locais (Fontsource, licença OFL). Nada é carregado da internet. */
 @font-face { font-family: 'Newsreader'; src: url('fonts/newsreader-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-style: normal; }
@@ -12,37 +12,25 @@
 @font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
 @font-face { font-family: 'DM Mono'; src: url('fonts/dm-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
 
-:root {
-  --vinho: #1E0408; --perola: #F7F2F0; --nevoa: #E9E0DC; --latao: #D9A24E; --bordo: #6E1222;
-}
+:root { --vinho: #1E0408; --perola: #F7F2F0; --nevoa: #E9E0DC; --latao: #D9A24E; --bordo: #6E1222; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--vinho); }
 body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; }
 #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--vinho); overflow: hidden; }
 .scene { position: absolute; inset: 0; display: none; }
-.abs { position: absolute; }
-.title { font-family: 'Newsreader', serif; font-weight: 400; font-size: 88px; line-height: 1.06; color: var(--perola); letter-spacing: -0.012em; font-optical-sizing: auto; white-space: nowrap; }
+.cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.abs { position: absolute; white-space: nowrap; }
+.title { font-family: 'Newsreader', serif; font-weight: 400; font-size: 88px; line-height: 1.06; color: var(--perola); letter-spacing: -0.012em; }
 .title em, .sub em { font-style: italic; }
-.acc { color: var(--latao); }
-.sub { font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.15; color: var(--perola); white-space: nowrap; }
-.mono { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; line-height: 1.2; white-space: nowrap; }
-.body { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.22; }
-.line { display: block; }
+.sub { font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.15; color: var(--perola); }
+.mono { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 24px; letter-spacing: 3px; text-transform: uppercase; line-height: 1.2; color: var(--nevoa); }
+.body { font-family: 'Manrope', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.22; color: var(--perola); }
 svg { position: absolute; left: 0; top: 0; overflow: visible; }
 
-/* cartões da cena 2 */
-.card { position: absolute; border: 2px solid var(--nevoa); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--perola); }
-/* colunas da cena 3c */
-.col { position: absolute; border: 2px solid var(--nevoa); border-radius: 4px; }
-.col .mono { position: absolute; left: 22px; top: 26px; color: var(--perola); }
-.col .who { position: absolute; left: 22px; right: 18px; top: 96px; color: var(--perola); }
-.col .ask { position: absolute; left: 22px; right: 18px; bottom: 34px; color: var(--nevoa); }
-.filete { position: absolute; left: -2px; right: -2px; bottom: -2px; height: 6px; background: var(--latao); transform-origin: left center; transform: scaleX(0); border-radius: 0 0 4px 4px; }
-
 /* fecho */
-.logo { font-family: 'Newsreader', serif; font-weight: 400; font-size: 132px; line-height: 1; color: var(--perola); letter-spacing: -0.01em; white-space: nowrap; }
-.tag { font-family: 'Manrope', sans-serif; font-weight: 300; font-size: 34px; line-height: 1.2; color: var(--nevoa); white-space: nowrap; letter-spacing: 0.01em; }
-.cta { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 52px; line-height: 1.2; color: var(--latao); white-space: nowrap; }
+.logo { font-family: 'Newsreader', serif; font-weight: 400; font-size: 132px; line-height: 1; color: var(--perola); letter-spacing: -0.01em; }
+.tag { font-family: 'Manrope', sans-serif; font-weight: 300; font-size: 34px; line-height: 1.2; color: var(--nevoa); letter-spacing: 0.01em; }
+.cta { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 52px; line-height: 1.2; color: var(--latao); }
 
 /* legenda queimada */
 #cap { position: absolute; left: 80px; right: 80px; bottom: 672px; display: flex; justify-content: center; pointer-events: none; }
@@ -60,13 +48,7 @@ body.guides #guides { display: block; }
 </head>
 <body>
 <div id="stage">
-  <div class="scene" id="s1"></div>
-  <div class="scene" id="s2"></div>
-  <div class="scene" id="s3a"></div>
-  <div class="scene" id="s3b"></div>
-  <div class="scene" id="s3c"></div>
-  <div class="scene" id="s4"></div>
-  <div class="scene" id="s5"></div>
+  <div id="shots"></div>
   <div id="vignette"></div>
   <div id="cap"><div id="capbox"></div></div>
   <svg id="guides" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
@@ -74,263 +56,524 @@ body.guides #guides { display: block; }
 <script>
 'use strict';
 /* =========================================================================
+   Allyvia · R1 · v2 — 12 tomadas, corte seco, a imagem obedece à fala.
    Relógio determinístico: renderAt(t) desenha o quadro do tempo t (s).
-   Sem requestAnimationFrame, sem transições CSS: tudo é função pura de t.
+   Sem requestAnimationFrame, sem transição CSS: tudo é função pura de t.
    ========================================================================= */
 const C = { vinho: '#1E0408', perola: '#F7F2F0', nevoa: '#E9E0DC', latao: '#D9A24E', bordo: '#6E1222' };
-const M = 80;              // margem lateral
-const ENTER = 0.4;         // entrada de texto
-const STAG = 0.15;         // uma linha a cada 0,15 s
-const RISE = 16;           // sobe poucos pixels
-const ACC = 0.3;           // troca de destaque
-let TL = null, CAPS = null, CUT = null, W = null, OPTS = {};
+const M = 80, CW = 920;     // margem lateral e largura útil
+const ENTER = 0.4;          // texto entra em 0,4 s
+const STAG = 0.15;          // uma linha a cada 0,15 s
+const ACC = 0.3;            // troca de destaque em 0,3 s
+const PUSH = 0.028;         // câmera: aproximação lenta e contínua em cada tomada (2,8 %)
+let TL, CAPS, W, OPTS = {}, F1;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const easeOut = p => 1 - Math.pow(1 - p, 3);
-const easeInOut = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 const lerp = (a, b, p) => a + (b - a) * p;
+const qOut = p => 1 - Math.pow(1 - p, 5);                                     // entrada: rápida e assenta macio
+const cio = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;     // desenho de traço
+const sio = p => -(Math.cos(Math.PI * p) - 1) / 2;                            // câmera
+const cOut = p => 1 - Math.pow(1 - p, 3);                                      // traço que nasce no corte
+const prog = (t, t0, d) => clamp((t - t0) / d);
 function mix(c1, c2, p) {
   const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
   const a = h(c1), b = h(c2);
   return 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], p))).join(',') + ')';
 }
-// entrada padrão: aparece e sobe RISE px em 0,4 s
-function enter(el, t, t0, dur = ENTER, rise = RISE) {
-  const p = clamp((t - t0) / dur);
-  el.style.opacity = easeOut(p).toFixed(4);
-  el.style.transform = `translateY(${(rise * (1 - easeOut(p))).toFixed(3)}px)`;
-  return p;
-}
-function wt(text, nth = 1, key = 'start') {      // tempo de uma palavra na fala real
+// palavra da fala real: wt('categoria', 2) = 2ª vez que "categoria" é dita
+function wt(text, nth = 1, key = 'start') {
   let k = 0;
   for (const w of W) if (w.text === text && ++k === nth) return w[key];
-  throw new Error('palavra não encontrada: ' + text);
+  throw new Error('palavra não encontrada: ' + text + ' #' + nth);
 }
+const $ = id => document.getElementById(id);
+const SVGNS = 'http://www.w3.org/2000/svg';
 function mk(tag, attrs, parent, html) {
-  const ns = ['svg', 'circle', 'line', 'rect', 'g', 'path'].includes(tag) ? 'http://www.w3.org/2000/svg' : null;
-  const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
+  const svgTags = ['svg', 'circle', 'line', 'rect', 'g', 'path'];
+  const e = svgTags.includes(tag) ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
   for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
   if (html != null) e.innerHTML = html;
   if (parent) parent.appendChild(e);
   return e;
 }
-const $ = id => document.getElementById(id);
-const E = {};
-
-/* ------------------------------------------------------------------ montagem */
-function build() {
-  /* CENA 1 — título em duas linhas, à esquerda, parado */
-  const s1 = $('s1');
-  E.t1 = mk('div', { class: 'abs title', style: `left:${M}px;top:612px` }, s1);
-  E.t1a = mk('span', { class: 'line txt' }, E.t1, 'Ele sabe <em class="acc">explicar</em>');
-  E.t1b = mk('span', { class: 'line txt' }, E.t1, 'o que te vende?');
-
-  /* CENA 2 — três cartões, linha de interrogação, pergunta */
-  const s2 = $('s2');
-  const cw = (1080 - 2 * M - 2 * 28) / 3, ch = 150, cy = 548;
-  E.cards = ['Rótulo', 'Tabela', 'Grupo'].map((w, i) => {
-    const c = mk('div', { class: 'card', style: `left:${M + i * (cw + 28)}px;top:${cy}px;width:${cw}px;height:${ch}px` }, s2);
-    c.word = mk('span', { class: 'mono txt', style: 'display:inline-block' }, c, w);
-    return c;
-  });
-  E.q2svg = mk('svg', { width: 1080, height: 1920, viewBox: '0 0 1080 1920' }, s2);
-  E.q2line = mk('line', { x1: M, y1: cy + ch + 44, x2: M, y2: cy + ch + 44, stroke: C.latao, 'stroke-width': 3, 'stroke-linecap': 'butt' }, E.q2svg);
-  E.q2 = mk('div', { class: 'abs sub txt', style: `left:${M}px;top:${cy + ch + 82}px;color:${C.latao}` }, s2, 'afinal, o que é?');
-
-  /* CENA 3a/3b — a corrente (um único SVG redesenhado por quadro) */
-  for (const id of ['s3a', 's3b']) {
-    const svg = mk('svg', { width: 1080, height: 1920, viewBox: '0 0 1080 1920' }, $(id));
-    const g = { svg, circles: [], threads: [] };
-    for (let i = 0; i < 8; i++) g.circles.push(mk('circle', { fill: 'none', stroke: C.perola }, svg));
-    for (let i = 0; i < 7; i++) g.threads.push(mk('line', { stroke: C.perola, 'stroke-linecap': 'butt' }, svg));
-    g.fill = mk('circle', { fill: C.latao, stroke: 'none' }, svg);      // o elo cheio (5º)
-    E['chain_' + id] = g;
-  }
-  E.lab3a = mk('div', { class: 'abs mono txt', style: `left:${M}px;top:772px;color:${C.nevoa}` }, $('s3a'), 'Sequência curta de aminoácidos');
-  // 88 px não cabe "que funciona como sinal" em 920 px (mede 923): três linhas, "sinal" sozinho na última
-  E.t3b = mk('div', { class: 'abs title', style: `left:${M}px;width:${1080 - 2 * M}px;top:548px;text-align:center` }, $('s3b'));
-  E.t3b1 = mk('span', { class: 'line txt' }, E.t3b, 'Um pedaço de proteína');
-  E.t3b2 = mk('span', { class: 'line txt' }, E.t3b, 'que funciona como');
-  E.t3b3 = mk('span', { class: 'line txt' }, E.t3b, '<em id="sinal">sinal</em>');
-
-  /* CENA 3c — três colunas */
-  const s3c = $('s3c');
-  const colw = (1080 - 2 * M - 2 * 24) / 3, coly = 424, colh = 420;
-  const cols = [
-    ['Cosmético', 'Clínica de estética', 'Qual o ativo?'],
-    ['Insumo', 'Farmácia de manipulação', 'Cadê o laudo deste lote?'],
-    ['Suplemento', 'Consultório', 'De onde vem?'],
-  ];
-  E.cols = cols.map((c, i) => {
-    const d = mk('div', { class: 'col', style: `left:${M + i * (colw + 24)}px;top:${coly}px;width:${colw}px;height:${colh}px` }, s3c);
-    mk('div', { class: 'mono txt' }, d, c[0]);
-    mk('div', { class: 'body who txt' }, d, c[1]);
-    mk('div', { class: 'body ask txt' }, d, c[2]);
-    d.filete = mk('div', { class: 'filete' }, d);
-    return d;
-  });
-  E.t3c = mk('div', { class: 'abs sub txt', style: `left:${M}px;top:${coly + colh + 44}px` }, s3c, 'o que muda é a categoria');
-
-  /* CENA 4 — frase de fechamento e filete de dado */
-  const s4 = $('s4');
-  // 88 px não cabe "Não se compra pelo nome." em 920 px (mede 1007): quatro linhas
-  E.t4 = mk('div', { class: 'abs title', style: `left:${M}px;top:446px` }, s4);
-  E.t4a = mk('span', { class: 'line txt' }, E.t4, 'Não se compra');
-  E.t4a2 = mk('span', { class: 'line txt' }, E.t4, 'pelo nome.');
-  E.t4b = mk('span', { class: 'line txt' }, E.t4, 'Se compra');
-  E.t4b2 = mk('span', { class: 'line txt' }, E.t4, 'pelo <em>papel</em>.');
-  const fy = 880;
-  E.f4svg = mk('svg', { width: 1080, height: 1920, viewBox: '0 0 1080 1920' }, s4);
-  E.f4line = mk('line', { x1: M, y1: fy, x2: M, y2: fy, stroke: C.nevoa, 'stroke-width': 2 }, E.f4svg);
-  E.f4tip = mk('rect', { x: M, y: fy - 3, width: 0, height: 6, fill: C.latao }, E.f4svg);
-  E.f4data = [['Categoria', M], ['Lote', M + 320], ['Laudo', M + 640]].map(([w, x]) => {
-    const tick = mk('line', { x1: x, y1: fy, x2: x, y2: fy + 14, stroke: C.nevoa, 'stroke-width': 2, opacity: 0 }, E.f4svg);
-    const lab = mk('div', { class: 'abs mono txt', style: `left:${x}px;top:${fy + 26}px;color:${C.nevoa}` }, s4, w);
-    return { tick, lab, x };
-  });
-  E.fy = fy;
-
-  /* FECHO — logo, assinatura e chamada.
-     Sem arquivo de logo: "Allyvia" escrito em Newsreader pérola (provisório).
-     Com build/assets/logo-perola.svg (ou .png): usa o arquivo, centralizado, 128 px de altura. */
-  const s5 = $('s5');
-  if (OPTS.logoSrc) {
-    E.logo = mk('div', { class: 'abs txt', id: 'logo', style: `left:${M}px;width:${1080 - 2 * M}px;text-align:center;top:470px;height:128px` }, s5,
-      `<img src="${OPTS.logoSrc}" alt="Allyvia" style="height:128px;width:auto;display:inline-block">`);
-  } else {
-    E.logo = mk('div', { class: 'abs logo txt', id: 'logo', style: `left:${M}px;width:${1080 - 2 * M}px;text-align:center;top:470px` }, s5, 'Allyvia');
-  }
-  E.tag = mk('div', { class: 'abs tag txt', style: `left:${M}px;width:${1080 - 2 * M}px;text-align:center;top:716px` }, s5, 'Peptídeos para profissionais');
-  E.cta = mk('div', { class: 'abs cta txt', style: `left:${M}px;width:${1080 - 2 * M}px;text-align:center;top:900px` }, s5, 'Comente GRUPO');
+// texto posicionado: x,y = canto superior esquerdo da caixa; align 'center' usa a largura útil inteira
+function tx(parent, cls, x, y, html, o = {}) {
+  const st = [`left:${x}px`, `top:${y}px`];
+  if (o.w) st.push(`width:${o.w}px`);
+  if (o.align) st.push(`text-align:${o.align}`);
+  if (o.color) st.push(`color:${o.color}`);
+  return mk('div', { class: `abs txt ${cls}`, style: st.join(';') }, parent, html);
 }
 
-/* ------------------------------------------------------------------ corrente */
-const CH_A = { x0: M, cy: 690, r: 35, step: (920 - 70) / 7, sw: 3, tw: 1.5 };    // 3a: largura total 920
-const CH_B = { x0: M, cy: 318, r: 15, step: 52, sw: 2, tw: 1.2 };               // 3b: pequena, no canto superior
-function drawChain(g, L, prog, fillColor, fillP, strokeColor5) {
-  // prog(i) -> [0..1] do círculo i;  tprog(i) -> [0..1] do fio i
+/* ---------------------------------------------------------------- movimentos */
+// entrada da marca: aparece e sobe poucos px em 0,4 s
+function rise(el, t, t0, dy = 20, dur = ENTER) {
+  const p = prog(t, t0, dur), e = qOut(p);
+  el.style.opacity = e.toFixed(4);
+  el.style.transform = `translateY(${(dy * (1 - e)).toFixed(3)}px)`;
+  return p;
+}
+// traço que se desenha (linha, círculo, contorno)
+function stroke(el, p) {
+  if (el._len == null) el._len = el.getTotalLength();
+  const L = el._len;
+  el.setAttribute('stroke-dasharray', `${L.toFixed(2)} ${(L + 4).toFixed(2)}`);
+  el.setAttribute('stroke-dashoffset', (L * (1 - p)).toFixed(3));
+  el.style.opacity = p > 0 ? 1 : 0;
+}
+// contorno retangular desenhado a partir do canto superior esquerdo, pelos dois lados, até fechar embaixo à direita
+function frame(parent, x, y, w, h, color, sw = 2) {
+  const a = mk('path', { d: `M${x},${y} H${x + w} V${y + h}`, fill: 'none', stroke: color, 'stroke-width': sw, 'stroke-linecap': 'square' }, parent);
+  const b = mk('path', { d: `M${x},${y} V${y + h} H${x + w}`, fill: 'none', stroke: color, 'stroke-width': sw, 'stroke-linecap': 'square' }, parent);
+  return { a, b, set(p, col) { stroke(a, p); stroke(b, p); if (col) { a.setAttribute('stroke', col); b.setAttribute('stroke', col); } } };
+}
+function hline(parent, x1, y, x2, color, sw = 2) {
+  return mk('path', { d: `M${x1},${y} H${x2}`, fill: 'none', stroke: color, 'stroke-width': sw, 'stroke-linecap': 'butt' }, parent);
+}
+function vline(parent, x, y1, y2, color, sw = 2) {
+  return mk('path', { d: `M${x},${y1} V${y2}`, fill: 'none', stroke: color, 'stroke-width': sw, 'stroke-linecap': 'butt' }, parent);
+}
+function ring(parent, cx, cy, r, color, sw = 3) {
+  // círculo como caminho que começa à esquerda e gira no sentido horário
+  return mk('path', { d: `M${cx - r},${cy} a${r},${r} 0 1,1 ${2 * r},0 a${r},${r} 0 1,1 ${-2 * r},0`, fill: 'none', stroke: color, 'stroke-width': sw }, parent);
+}
+function bar(parent, x, y, w, h, color) { return mk('rect', { x, y, width: w, height: h, fill: color }, parent); }
+function fade(el, t, t0, dur = ENTER) { const e = qOut(prog(t, t0, dur)); el.style.opacity = e.toFixed(4); return e; }
+
+/* ---------------------------------------------------------------- tomadas */
+const SH = {};   // tomadas montadas
+function shot(id) {
+  const root = mk('div', { class: 'scene', id }, $('shots'));
+  const cam = mk('div', { class: 'cam' }, root);
+  const svg = mk('svg', { width: 1080, height: 1920, viewBox: '0 0 1080 1920' }, cam);
+  const s = { id, root, cam, svg, E: {} };
+  const info = TL.shots.find(x => x.id === id);
+  s.f0 = info.from; s.f1 = info.to; s.t0 = info.from / TL.fps; s.t1 = info.to / TL.fps;
+  s.tin = s.t0 - 2 / TL.fps;   // entradas da tomada começam 2 quadros antes do corte: o 1º quadro já tem imagem
+  SH[id] = s;
+  return s;
+}
+// câmera: aproximação lenta e contínua (nada entra de lado, nada gira)
+function camera(s, t, ox, oy, extra = 0) {
+  const p = sio(prog(t, s.t0, s.t1 - s.t0));
+  const k = 1 + PUSH * p + extra;
+  s.cam.style.transformOrigin = `${ox}px ${oy}px`;
+  s.cam.style.transform = `scale(${k.toFixed(5)})`;
+}
+
+/* ---- T01 · gancho ---- */
+function b01() {
+  const s = shot('t01'), E = s.E;
+  // "explicar" sozinho na linha do meio: a palavra principal ganha o próprio espaço
+  E.l1 = tx(s.cam, 'title', M, 520, 'Ele sabe');
+  E.l2 = tx(s.cam, 'title', M, 613, '<em id="w-explicar">explicar</em>');
+  E.l3 = tx(s.cam, 'title', M, 706, 'o que te vende?');
+  E.rule = hline(s.svg, M, 862, M + 880, C.nevoa, 2);
+  E.mono = tx(s.cam, 'mono', M, 888, 'Peptídeos para profissionais');
+}
+function r01(t) {
+  const s = SH.t01, E = s.E;
+  // assenta: a imagem já começa em movimento (aproxima 4,5 % → 0 em 0,8 s) e segue empurrando devagar
+  const settle = 0.045 * (1 - qOut(prog(t, 0, 0.8)));
+  camera(s, t, M, 700, settle);
+  rise(E.l1, t, -0.3, 22);
+  rise(E.l2, t, wt('explicar') - 0.1, 22);
+  rise(E.l3, t, wt('o') - 0.08, 22);
+  $('w-explicar').style.color = mix(C.perola, C.latao, cio(prog(t, wt('explicar') + 0.02, ACC)));
+  stroke(E.rule, cio(prog(t, -0.25, 0.9)));    // já está se desenhando no 1º quadro
+  rise(E.mono, t, -0.1, 12);
+}
+
+/* ---- T02 · o nome nos três lugares ---- */
+const CARD = { x: M, w: CW, h: 184, gap: 24, top: 404 };
+function b02() {
+  const s = shot('t02'), E = s.E;
+  E.cards = ['Rótulo', 'Tabela', 'Grupo'].map((nm, i) => {
+    const x = CARD.x, y = CARD.top + i * (CARD.h + CARD.gap), w = CARD.w, h = CARD.h;
+    const c = { x, y };
+    c.bg = mk('rect', { x, y, width: w, height: h, fill: C.bordo }, s.svg);   // placa bordô: acende quando o nome pousa
+    c.fr = frame(s.svg, x, y, w, h, C.nevoa, 2);
+    c.idx = tx(s.cam, 'mono', x + 40, y + 38, '0' + (i + 1));
+    c.lab = tx(s.cam, 'mono', x + 40, y + h - 38 - 29, nm, { color: C.perola });
+    // o mesmo nome, nos três lugares
+    c.name = tx(s.cam, 'title', x + 260, y + (h - 93) / 2 - 4, 'Peptídeo', { w: w - 300, align: 'right' });
+    return c;
+  });
+}
+function r02(t) {
+  const s = SH.t02, E = s.E;
+  camera(s, t, 540, 704);
+  const toques = TL.fx.filter(e => e.efeito === 'toque').map(e => e.ataque);
+  E.cards.forEach((c, i) => {
+    const ts = s.tin + i * STAG;                         // a estrutura dos três cartões se desenha no corte
+    const on = cio(prog(t, toques[i] - 0.12, ACC));      // o cartão acende junto com o toque
+    c.fr.set(cOut(prog(t, ts - 0.08, 0.6)), mix(C.nevoa, C.perola, on));
+    c.bg.style.opacity = on.toFixed(4);
+    rise(c.idx, t, ts + 0.1, 12);
+    // o conteúdo do cartão pousa junto com o toque, logo depois de a palavra ser dita
+    const tl = toques[i] - 0.2;
+    rise(c.lab, t, tl, 12);
+    rise(c.name, t, tl, 20);
+  });
+}
+
+/* ---- T03 · a dúvida ---- */
+function b03() {
+  const s = shot('t03'), E = s.E;
+  const w = (CW - 2 * 24) / 3, h = 160, y = 556;
+  E.cards = ['Rótulo', 'Tabela', 'Grupo'].map((nm, i) => {
+    const x = M + i * (w + 24);
+    mk('rect', { x, y, width: w, height: h, fill: C.bordo, stroke: C.perola, 'stroke-width': 2 }, s.svg);
+    tx(s.cam, 'mono', x + 24, y + 24, '0' + (i + 1));
+    tx(s.cam, 'mono', x + 24, y + h - 24 - 29, nm, { color: C.perola });
+  });
+  E.line = hline(s.svg, M, 770, M + CW, C.latao, 4);
+  E.q = tx(s.cam, 'sub', M, 806, 'afinal, o que é?', { color: C.latao });
+}
+function r03(t) {
+  const s = SH.t03, E = s.E;
+  camera(s, t, 540, 700);
+  // a linha de interrogação sublinha o conjunto quando a dúvida é dita; o destaque passa para a pergunta
+  stroke(E.line, cio(prog(t, wt('E', 1) - 0.06, 0.45)));
+  const tq = wt('dúvida:') - 0.08;
+  rise(E.q, t, tq, 14);
+  const pa = cio(prog(t, tq, ACC));
+  E.line.setAttribute('stroke', mix(C.latao, C.nevoa, pa));
+  E.line.setAttribute('stroke-width', lerp(4, 2, pa));
+}
+
+/* ---- T04 · cosmético, insumo ou suplemento? ---- */
+function b04() {
+  const s = shot('t04'), E = s.E;
+  E.q = tx(s.cam, 'sub', M, 404, 'afinal, o que é?', { color: C.nevoa });
+  E.top = hline(s.svg, M, 494, M + CW, C.nevoa, 1.5);
+  const words = ['cosmético', 'insumo', 'suplemento'];
+  E.rows = words.map((wd, i) => {
+    const y = 494 + i * 146;
+    const r = {};
+    r.idx = tx(s.cam, 'mono', M, y + 60, '0' + (i + 1));
+    r.word = tx(s.cam, 'title', M + 120, y + 26, `<em>${wd}</em>`);
+    r.rule = hline(s.svg, M, y + 146, M + CW, C.nevoa, 1.5);
+    return r;
+  });
+}
+function r04(t) {
+  const s = SH.t04, E = s.E;
+  camera(s, t, 540, 700);
+  rise(E.q, t, s.tin, 14);
+  stroke(E.top, cio(prog(t, s.tin, 0.5)));
+  const said = [wt('cosmético,', 1), wt('insumo', 1), wt('suplemento?')];
+  E.rows.forEach((r, i) => {
+    const te = said[i] - 0.1;
+    rise(r.idx, t, te, 12);
+    rise(r.word, t, te, 22);
+    stroke(r.rule, cio(prog(t, te, 0.5)));
+    // um destaque por vez: a opção que está sendo dita fica latão
+    const on = cio(prog(t, said[i], ACC)), off = i < 2 ? cio(prog(t, said[i + 1], ACC)) : 0;
+    r.word.style.color = mix(C.perola, C.latao, on * (1 - off));
+  });
+}
+
+/* ---- corrente (T05 grande, T06 vai para o canto) ---- */
+const CH5 = { x0: M, cy: 738, r: 54, step: (CW - 108) / 7, amp: 64, sw: 3, tw: 2 };
+const CH6 = { x0: M, cy: 352, r: 16, step: 41, amp: 18, sw: 2, tw: 1.5 };
+function chainBuild(svg) {
+  const g = { rings: [], threads: [] };
+  g.root = mk('g', {}, svg);
+  for (let i = 0; i < 7; i++) g.threads.push(mk('path', { fill: 'none', stroke: C.perola }, g.root));
+  for (let i = 0; i < 8; i++) g.rings.push(mk('path', { fill: 'none', stroke: C.perola }, g.root));
+  g.fill = mk('circle', { fill: C.latao }, g.root);
+  return g;
+}
+function chainPos(L, i) { return [L.x0 + L.r + i * L.step, L.cy + (i % 2 ? L.amp : -L.amp)]; }
+function chainDraw(g, L, pr, pt, fillP, fillCol, ring5Col) {
   for (let i = 0; i < 8; i++) {
-    const c = g.circles[i], cx = L.x0 + L.r + i * L.step, p = prog.c(i);
-    const circ = 2 * Math.PI * L.r;
-    c.setAttribute('cx', cx); c.setAttribute('cy', L.cy); c.setAttribute('r', L.r);
-    c.setAttribute('stroke-width', L.sw);
-    c.setAttribute('stroke-dasharray', `${circ} ${circ}`);
-    c.setAttribute('stroke-dashoffset', (circ * (1 - p)).toFixed(3));
-    c.setAttribute('transform', `rotate(180 ${cx} ${L.cy})`);       // começa a desenhar pela esquerda
-    c.setAttribute('stroke', i === 4 ? strokeColor5 : C.perola);
-    c.style.opacity = p > 0 ? 1 : 0;
+    const [cx, cy] = chainPos(L, i), r = L.r, el = g.rings[i];
+    el.setAttribute('d', `M${cx - r},${cy} a${r},${r} 0 1,1 ${2 * r},0 a${r},${r} 0 1,1 ${-2 * r},0`);
+    el.setAttribute('stroke-width', L.sw);
+    el.setAttribute('stroke', i === 4 ? ring5Col : C.perola);
+    el._len = 2 * Math.PI * r;
+    stroke(el, pr(i));
   }
   for (let i = 0; i < 7; i++) {
-    const l = g.threads[i], x1 = L.x0 + 2 * L.r + i * L.step, x2 = L.x0 + (i + 1) * L.step, p = prog.t(i);
-    l.setAttribute('x1', x1); l.setAttribute('y1', L.cy); l.setAttribute('y2', L.cy);
-    l.setAttribute('x2', lerp(x1, x2, p)); l.setAttribute('stroke-width', L.tw);
-    l.style.opacity = p > 0 ? 1 : 0;
+    const [x1, y1] = chainPos(L, i), [x2, y2] = chainPos(L, i + 1);
+    const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    const ax = x1 + ux * L.r, ay = y1 + uy * L.r, bx = x2 - ux * L.r, by = y2 - uy * L.r;
+    const el = g.threads[i];
+    el.setAttribute('d', `M${ax.toFixed(2)},${ay.toFixed(2)} L${bx.toFixed(2)},${by.toFixed(2)}`);
+    el.setAttribute('stroke-width', L.tw);
+    el._len = Math.hypot(bx - ax, by - ay);
+    stroke(el, pt(i));
   }
-  const cx5 = L.x0 + L.r + 4 * L.step;
-  g.fill.setAttribute('cx', cx5); g.fill.setAttribute('cy', L.cy);
+  const [fx, fy] = chainPos(L, 4);
+  g.fill.setAttribute('cx', fx); g.fill.setAttribute('cy', fy);
   g.fill.setAttribute('r', Math.max(0, L.r - L.sw / 2 + 0.5));
-  g.fill.setAttribute('fill', fillColor);
+  g.fill.setAttribute('fill', fillCol);
   g.fill.style.opacity = fillP.toFixed(4);
 }
 
-/* ------------------------------------------------------------------ quadro */
-let SCENES;
-function renderAt(t) {
-  const f = Math.round(t * TL.fps);
-  // corte seco: exatamente uma cena visível por quadro
-  let cur = SCENES[0].id;
-  for (const s of SCENES) if (f >= s.from) cur = s.id;
-  for (const s of SCENES) $(s.id).style.display = s.id === cur ? 'block' : 'none';
-  document.body.dataset.scene = cur;
+/* ---- T05 · a corrente: sequência curta de aminoácidos ---- */
+function b05() {
+  const s = shot('t05'), E = s.E;
+  E.title = tx(s.cam, 'title', M, 410, 'Peptídeo');
+  E.chain = chainBuild(s.svg);
+  // cota técnica: colchete fino sob a corrente, com o rótulo de dado embaixo
+  const by = 904;
+  E.br = mk('path', { d: `M${M},${by - 14} V${by} H${M + CW} V${by - 14}`, fill: 'none', stroke: C.nevoa, 'stroke-width': 1.5 }, s.svg);
+  E.lab = tx(s.cam, 'mono', M, by + 26, 'Sequência curta de aminoácidos');
+}
+function r05(t) {
+  const s = SH.t05, E = s.E;
+  camera(s, t, 540, 690);
+  rise(E.title, t, s.tin, 22);
+  // um elo a cada 0,16 s, da esquerda para a direita, enquanto "é uma sequência curta" é dito
+  const c0 = wt('Peptídeo', 1) + 0.12, step = 0.16, cd = 0.32;
+  const pr = i => cio(prog(t, c0 + i * step, cd));
+  const pt = i => cio(prog(t, c0 + i * step + cd * 0.7, 0.12));
+  const fillP = qOut(prog(t, wt('aminoácidos'), ACC));
+  chainDraw(E.chain, CH5, pr, pt, fillP, C.latao, C.latao);
+  stroke(E.br, cio(prog(t, wt('curta') - 0.1, 0.5)));
+  rise(E.lab, t, wt('curta'), 12);
+}
 
-  /* CENA 1: começa já em movimento no quadro 0 (primeira linha a meio caminho) */
-  enter(E.t1a, t, -0.22);
-  enter(E.t1b, t, -0.22 + STAG);
+/* ---- T06 · um pedaço de proteína que funciona como sinal ---- */
+function b06() {
+  const s = shot('t06'), E = s.E;
+  E.chain = chainBuild(s.svg);
+  const opt = { w: CW, align: 'center' };
+  E.l1 = tx(s.cam, 'title', M, 574, 'Um pedaço de proteína', opt);
+  E.l2 = tx(s.cam, 'title', M, 667, 'que funciona como', opt);
+  E.l3 = tx(s.cam, 'title', M, 760, '<em id="w-sinal">sinal</em>', opt);
+}
+function r06(t) {
+  const s = SH.t06, E = s.E;
+  camera(s, t, 540, 720);
+  // corte casado: a corrente começa exatamente onde estava (com a aproximação da tomada anterior) e vai para o canto
+  const k5 = 1 + PUSH, A = {};
+  for (const key in CH5) A[key] = CH5[key];
+  A.x0 = 540 + (CH5.x0 - 540) * k5; A.cy = 690 + (CH5.cy - 690) * k5;
+  A.r = CH5.r * k5; A.step = CH5.step * k5; A.amp = CH5.amp * k5;
+  // compensa a câmera desta tomada para a corrente ficar onde precisa (canto superior) sem deriva
+  const pm = cio(prog(t, s.t0, 0.4));
+  const L = {}; for (const key in CH5) L[key] = lerp(A[key], CH6[key], pm);
+  const tS = wt('sinal.');
+  const ps = cio(prog(t, tS, ACC));
+  chainDraw(E.chain, L, () => 1, () => 1, 1, mix(C.latao, C.bordo, ps), mix(C.latao, C.bordo, ps));
+  rise(E.l1, t, s.t0 + 0.22, 22);              // entra quando a corrente já subiu (sem texto sobre os elos)
+  rise(E.l2, t, Math.max(s.t0 + 0.22 + STAG, wt('que', 2) - 0.12), 22);
+  rise(E.l3, t, Math.max(s.t0 + 0.22 + 2 * STAG, wt('como') - 0.05), 22);
+  $('w-sinal').style.color = mix(C.perola, C.latao, ps);
+}
 
-  /* CENA 2: cada cartão pousa junto com o toque (ataque) e entra enquanto a palavra é dita */
-  const fx = TL.fx.filter(e => e.efeito === 'toque');
-  const F1 = 1 / TL.fps;                          // a entrada começa 1 quadro antes do corte: o quadro do corte já mostra a cena nova
-  const t2 = CUT.c1_c2 / TL.fps - F1;
-  E.cards.forEach((c, i) => {
-    enter(c, t, t2 + i * STAG);                  // os três cartões entram no corte, uma linha a cada 0,15 s
-    enter(c.word, t, fx[i].ataque - ENTER, ENTER, 10);   // o nome pousa junto com o toque, logo depois de ser dito
+/* ---- T07 · a mesma molécula, três categorias ---- */
+function b07() {
+  const s = shot('t07'), E = s.E;
+  E.title = tx(s.cam, 'title', M, 400, 'A mesma molécula', { w: CW, align: 'center' });
+  const top = [540, 608], r = 44, ys = 884, xs = [176, 540, 904];
+  E.mol = mk('circle', { cx: top[0], cy: top[1], r, fill: C.latao }, s.svg);
+  E.th = xs.map(x => {
+    const dx = x - top[0], dy = ys - top[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+    return mk('path', { d: `M${top[0] + ux * r},${top[1] + uy * r} L${x - ux * r},${ys - uy * r}`, fill: 'none', stroke: C.perola, 'stroke-width': 2 }, s.svg);
   });
-  const tq = wt('E', 1);                                  // "E fica a dúvida"
-  const pl = clamp((t - tq) / ENTER);
-  E.q2line.setAttribute('x2', lerp(M, 1080 - M, easeInOut(pl)));
-  E.q2line.style.opacity = pl > 0 ? 1 : 0;
-  const tq2 = wt('isso');                                 // "isso é cosmético..." -> pergunta entra
-  enter(E.q2, t, tq2);
-  // o destaque passa da linha para a pergunta em 0,3 s (um latão por vez)
-  const pa = easeInOut(clamp((t - tq2) / ACC));
-  E.q2line.setAttribute('stroke', mix(C.latao, C.nevoa, pa));
-  E.q2line.setAttribute('stroke-width', lerp(3, 2, pa));
+  E.rings = xs.map(x => ring(s.svg, x, ys, r, C.perola, 3));
+  E.labs = xs.map((x, i) => tx(s.cam, 'mono', x - 60, ys + r + 26, '0' + (i + 1), { w: 120, align: 'center' }));
+}
+function r07(t) {
+  const s = SH.t07, E = s.E;
+  camera(s, t, 540, 690);
+  rise(E.title, t, s.tin, 22);
+  const e = fade(E.mol, t, wt('mesma') - 0.05);
+  E.mol.setAttribute('transform', `translate(0 ${(14 * (1 - e)).toFixed(3)})`);
+  const tp = wt('pode') - 0.05;
+  E.th.forEach((p, i) => stroke(p, cio(prog(t, tp + i * 0.08, 0.45))));
+  E.rings.forEach((p, i) => stroke(p, cio(prog(t, tp + 0.3 + i * 0.08, 0.4))));
+  E.labs.forEach((l, i) => rise(l, t, wt('três') - 0.05 + i * STAG, 12));
+}
 
-  /* CENA 3a: corrente se desenha elo por elo, da esquerda para a direita */
-  const t3 = CUT.c2_c3a / TL.fps - F1;
-  const cStart = i => t3 + i * 0.16, cDur = 0.2, tDur = 0.08;
-  const progA = {
-    c: i => easeOut(clamp((t - cStart(i)) / cDur)),
-    t: i => clamp((t - (cStart(i) + cDur * 0.8)) / tDur),
-  };
-  const fillA = easeOut(clamp((t - (cStart(4) + cDur)) / ACC));
-  drawChain(E.chain_s3a, CH_A, progA, C.latao, fillA, C.latao);
-  enter(E.lab3a, t, wt('sequência'));
-
-  /* CENA 3b: a corrente diminui e vai para o canto superior; entra a frase */
-  const t3b = CUT.c3a_c3b / TL.fps;
-  const pm = easeInOut(clamp((t - t3b) / 0.45));
-  const L = {}; for (const k in CH_A) L[k] = lerp(CH_A[k], CH_B[k], pm);
-  const tSinal = wt('sinal.');
-  const ps = easeInOut(clamp((t - tSinal) / ACC));
-  drawChain(E.chain_s3b, L, { c: () => 1, t: () => 1 }, mix(C.latao, C.bordo, ps), 1, mix(C.latao, C.bordo, ps));
-  const tl1 = Math.max(t3b + 0.3, wt('um'));
-  enter(E.t3b1, t, tl1);
-  enter(E.t3b2, t, tl1 + STAG);
-  enter(E.t3b3, t, tl1 + 2 * STAG);
-  $('sinal').style.color = mix(C.perola, C.latao, ps);
-
-  /* CENA 3c: colunas entram; o filete acompanha a fala e para na primeira */
-  const t3c = CUT.c3b_c3c / TL.fps - F1;
-  E.cols.forEach((c, i) => enter(c, t, t3c + i * STAG));
-  const beats = [[wt('cosmético,', 2), 0], [wt('insumo', 2), 1], [wt('suplemento.'), 2], [wt('E', 2), 0]];
+/* ---- T08 · três colunas, o filete acompanha a fala ---- */
+function b08() {
+  const s = shot('t08'), E = s.E;
+  const w = (CW - 2 * 22) / 3, h = 640, y = 408;
+  const cols = [
+    ['Cosmético', 'Clínica de<br>estética', 'Qual o ativo?'],
+    ['Insumo', 'Farmácia de<br>manipulação', 'Cadê o laudo<br>deste lote?'],
+    ['Suplemento', 'Consultório', 'De onde vem?'],
+  ];
+  E.cols = cols.map((c, i) => {
+    const x = M + i * (w + 22), o = { x, y, w, h };
+    o.bg = mk('rect', { x, y, width: w, height: h, fill: C.bordo }, s.svg);
+    o.fr = frame(s.svg, x, y, w, h, C.nevoa, 2);
+    o.name = tx(s.cam, 'mono', x + 24, y + 36, c[0], { color: C.perola });
+    o.rule = hline(s.svg, x + 24, y + 94, x + w - 24, C.nevoa, 1.5);
+    o.who = tx(s.cam, 'body', x + 24, y + 120, c[1]);
+    o.ask = tx(s.cam, 'body', x + 24, 0, c[2], { color: C.nevoa });
+    o.fil = mk('rect', { x: x - 1, y: y + h - 5, width: w + 2, height: 7, fill: C.latao }, s.svg);
+    return o;
+  });
+}
+function r08(t) {
+  const s = SH.t08, E = s.E;
+  camera(s, t, 540, 700);
+  const said = [wt('cosmético,', 2), wt('insumo', 2), wt('suplemento.')];
+  E.cols.forEach((o, i) => {
+    if (!o.askY) {   // pergunta do comprador alinhada pela base da coluna
+      o.askY = o.y + o.h - 40 - o.ask.offsetHeight;
+      o.ask.style.top = o.askY + 'px';
+    }
+    const te = i === 0 ? s.t0 - 0.12 : said[i] - 0.14;
+    const pf = cOut(prog(t, te, 0.55));
+    o.pf = pf;
+    o.fr.set(pf);
+    rise(o.name, t, Math.max(te + 0.05, s.tin), 12);
+    stroke(o.rule, cio(prog(t, te + 0.1, 0.4)));
+    rise(o.who, t, te + 0.05 + STAG, 14);
+    rise(o.ask, t, te + 0.05 + 2 * STAG, 14);
+  });
+  // filete latão: segue a palavra dita e volta para a primeira coluna, onde para
+  const beats = [[said[0], 0], [said[1], 1], [said[2], 2], [said[2] + 0.4, 0]];
   const FD = 0.25;
-  E.cols.forEach((c, i) => {
-    let s = 0;
+  E.cols.forEach((o, i) => {
+    let sc = 0, origin = 'l';
     for (let b = 0; b < beats.length; b++) {
       const [tb, k] = beats[b];
       const tn = b + 1 < beats.length ? beats[b + 1][0] : 1e9;
       if (k !== i || t < tb) continue;
-      const pin = easeInOut(clamp((t - tb) / FD));
-      const pout = easeInOut(clamp((t - tn) / FD));
-      s = Math.max(s, pin * (1 - pout));
-      c.filete.style.transformOrigin = t >= tn ? 'right center' : 'left center';
+      const pin = cio(prog(t, tb, FD)), pout = cio(prog(t, tn, FD));
+      sc = Math.max(sc, pin * (1 - pout));
+      origin = t >= tn ? 'r' : 'l';
     }
-    c.filete.style.transform = `scaleX(${s.toFixed(4)})`;
+    const W0 = o.w + 2, x0 = o.x - 1;
+    o.fil.setAttribute('width', (W0 * sc).toFixed(3));
+    o.fil.setAttribute('x', origin === 'l' ? x0 : (x0 + W0 * (1 - sc)).toFixed(3));
+    o.fil.style.opacity = sc > 0.001 ? 1 : 0;
+    o.bg.style.opacity = (0.85 * sc * o.pf).toFixed(4);   // a coluna da vez ganha a placa bordô
   });
-  enter(E.t3c, t, wt('categoria') - 0.1);
+}
 
-  /* CENA 4: frase em duas entradas, filete de dado com ponta latão, dados acompanham a fala */
-  const t4 = CUT.c3c_c4 / TL.fps - F1;
-  enter(E.t4a, t, t4);
-  enter(E.t4a2, t, t4 + STAG);
-  enter(E.t4b, t, wt('Se'));
-  enter(E.t4b2, t, wt('Se') + STAG);
-  const pf = easeInOut(clamp((t - (t4 + 2 * STAG)) / 0.5));
-  E.f4line.setAttribute('x2', lerp(M, 1080 - M, pf));
-  E.f4line.style.opacity = pf > 0 ? 1 : 0;
-  E.f4tip.setAttribute('width', (64 * easeOut(clamp((t - (t4 + 2 * STAG)) / 0.3))).toFixed(3));
-  const dts = [wt('categoria,'), wt('lote'), wt('laudo.')];
-  E.f4data.forEach((d, i) => {
-    const p = enter(d.lab, t, dts[i] - 0.05);
-    d.tick.setAttribute('opacity', easeOut(p).toFixed(4));
+/* ---- T09 · o que muda é a categoria ---- */
+function b09() {
+  const s = shot('t09'), E = s.E;
+  E.l1 = tx(s.cam, 'title', M, 560, 'O que muda');
+  E.l2 = tx(s.cam, 'title', M, 653, 'é a <em id="w-categoria">categoria</em>');
+  E.rule = hline(s.svg, M, 812, M + 880, C.nevoa, 1.5);
+  E.mono = tx(s.cam, 'mono', M, 838, 'Cosmético · Insumo · Suplemento');
+}
+function r09(t) {
+  const s = SH.t09, E = s.E;
+  camera(s, t, M, 700);
+  rise(E.l1, t, s.tin, 22);
+  rise(E.l2, t, s.tin + STAG, 22);
+  $('w-categoria').style.color = mix(C.perola, C.latao, cio(prog(t, wt('categoria', 1), ACC)));
+  stroke(E.rule, cio(prog(t, wt('define') - 0.1, 0.5)));
+  rise(E.mono, t, wt('define'), 12);
+}
+
+/* ---- T10 · não se compra pelo nome ---- */
+function b10() {
+  const s = shot('t10'), E = s.E;
+  E.kick = tx(s.cam, 'mono', M, 560, 'Peptídeo');
+  E.l1 = tx(s.cam, 'title', M, 610, 'Não se compra');
+  E.l2 = tx(s.cam, 'title', M, 703, 'pelo <span id="w-nome">nome</span>.');
+  E.strike = mk('rect', { x: 0, y: 0, width: 0, height: 6, fill: C.latao }, s.svg);
+}
+function r10(t) {
+  const s = SH.t10, E = s.E;
+  if (!E.nomeBox) {   // mede a palavra "nome" sem câmera e sem deslocamento
+    const tr = s.cam.style.transform; s.cam.style.transform = 'none';
+    const t2 = E.l2.style.transform; E.l2.style.transform = 'none';
+    const r = $('w-nome').getBoundingClientRect();
+    E.nomeBox = { x: r.left, w: r.width, y: r.top + r.height * 0.56 };
+    s.cam.style.transform = tr; E.l2.style.transform = t2;
+  }
+  camera(s, t, M, 700);
+  rise(E.l1, t, s.tin, 22);                    // o 1º quadro da tomada já mostra a frase
+  rise(E.kick, t, s.tin + 0.05, 12);
+  rise(E.l2, t, wt('pelo', 1) - 0.12, 22);
+  // risco latão sobre "nome", traçado da esquerda para a direita enquanto a palavra termina
+  const p = cio(prog(t, wt('nome.') + 0.02, 0.32));
+  const b = E.nomeBox, ext = 10;
+  E.strike.setAttribute('x', b.x - ext);
+  E.strike.setAttribute('y', (b.y - 3).toFixed(2));
+  E.strike.setAttribute('width', ((b.w + 2 * ext) * p).toFixed(3));
+  E.strike.style.opacity = p > 0 ? 1 : 0;
+  // a linha acompanha o deslocamento da entrada da linha 2
+  E.strike.setAttribute('transform', E.l2.style.transform.replace('translateY(', 'translate(0 ').replace('px)', ')'));
+}
+
+/* ---- T11 · se compra pelo papel: categoria, lote, laudo ---- */
+function b11() {
+  const s = shot('t11'), E = s.E;
+  E.l1 = tx(s.cam, 'title', M, 420, 'Se compra');
+  E.l2 = tx(s.cam, 'title', M, 513, 'pelo <em>papel</em>.');
+  const rows = ['Categoria', 'Lote', 'Laudo'];
+  E.band = mk('rect', { x: M, y: 0, width: CW, height: 96, fill: C.bordo }, s.svg);
+  E.rows = rows.map((nm, i) => {
+    const y = 668 + i * 96, r = { y };
+    r.lab = tx(s.cam, 'mono', M + 24, y + 34, nm, { color: C.perola });
+    r.idx = tx(s.cam, 'mono', M + CW - 84, y + 34, '0' + (i + 1), { w: 60, align: 'right' });
+    r.rule = hline(s.svg, M, y + 96, M + CW, C.nevoa, 1.5);
+    return r;
   });
+  E.tip = mk('rect', { x: M, y: 0, width: 72, height: 5, fill: C.latao }, s.svg);
+}
+function r11(t) {
+  const s = SH.t11, E = s.E;
+  camera(s, t, 540, 680);
+  rise(E.l1, t, s.tin, 22);
+  rise(E.l2, t, s.tin + STAG, 22);
+  const said = [wt('categoria,'), wt('lote'), wt('laudo.')];
+  E.rows.forEach((r, i) => {
+    const te = said[i] - 0.12;
+    rise(r.lab, t, te, 12);
+    rise(r.idx, t, te + 0.05, 12);
+    stroke(r.rule, cio(prog(t, te, 0.45)));
+  });
+  // ponta latão do filete de dado: desce para a linha que está sendo dita
+  let y = E.rows[0].y + 96 - 2;
+  for (let i = 1; i < 3; i++) y = lerp(y, E.rows[i].y + 96 - 2, cio(prog(t, said[i] - 0.05, ACC)));
+  const pw = cio(prog(t, said[0] - 0.05, ACC));
+  E.tip.setAttribute('y', y.toFixed(3));
+  E.band.setAttribute('y', (y + 2 - 96).toFixed(3));
+  E.band.style.opacity = pw.toFixed(4);
+  E.tip.setAttribute('width', (72 * pw).toFixed(3));
+  E.tip.style.opacity = pw > 0 ? 1 : 0;
+}
 
-  /* FECHO: logo entra em 0,6 s; assinatura logo depois; chamada quando é dita */
-  const t5 = CUT.c4_fecho / TL.fps - F1;
-  enter(E.logo, t, t5, 0.6, 14);
-  enter(E.tag, t, t5 + STAG);
-  enter(E.cta, t, wt('Comente'));
+/* ---- T12 · fecho ---- */
+function b12() {
+  const s = shot('t12'), E = s.E;
+  const o = { w: CW, align: 'center' };
+  if (OPTS.logoSrc) {
+    E.logo = mk('div', { class: 'abs txt', id: 'logo', style: `left:${M}px;width:${CW}px;text-align:center;top:470px;height:128px` }, s.cam,
+      `<img src="${OPTS.logoSrc}" alt="Allyvia" style="height:128px;width:auto;display:inline-block">`);
+  } else {
+    E.logo = tx(s.cam, 'logo', M, 470, 'Allyvia', o);   // provisório até chegar o arquivo do logo
+    E.logo.id = 'logo';
+  }
+  E.tag = tx(s.cam, 'tag', M, 716, 'Peptídeos para profissionais', o);
+  E.rule = hline(s.svg, 540 - 40, 838, 540 + 40, C.nevoa, 1.5);
+  E.cta = tx(s.cam, 'cta', M, 884, 'Comente GRUPO', o);
+}
+function r12(t) {
+  const s = SH.t12, E = s.E;
+  camera(s, t, 540, 716);
+  rise(E.logo, t, s.tin, 16, 0.6);      // logo entra em 0,6 s
+  rise(E.tag, t, s.tin + 0.6 - 0.25, 12);
+  stroke(E.rule, cio(prog(t, s.tin + 0.6, 0.4)));
+  rise(E.cta, t, wt('Comente') - 0.1, 16);
+}
+
+const BUILD = [b01, b02, b03, b04, b05, b06, b07, b08, b09, b10, b11, b12];
+const RENDER = { t01: r01, t02: r02, t03: r03, t04: r04, t05: r05, t06: r06, t07: r07, t08: r08, t09: r09, t10: r10, t11: r11, t12: r12 };
+
+/* ---------------------------------------------------------------- quadro */
+function renderAt(t) {
+  const f = Math.round(t * TL.fps);
+  let cur = TL.shots[0].id;
+  for (const s of TL.shots) if (f >= s.from) cur = s.id;
+  for (const s of TL.shots) SH[s.id].root.style.display = s.id === cur ? 'block' : 'none';
+  document.body.dataset.scene = cur;
+  RENDER[cur](t);
 
   /* LEGENDA QUEIMADA */
   const box = $('capbox');
@@ -351,14 +594,13 @@ function renderAt(t) {
     spans.forEach(s => s.style.color = C.perola);
     if (c.hl) {
       const k = c.text.split(' ').indexOf(c.hl.word);
-      spans[k].style.color = mix(C.perola, C.latao, easeInOut(clamp((t - c.hl.at) / ACC)));
+      spans[k].style.color = mix(C.perola, C.latao, cio(prog(t, c.hl.at, ACC)));
     }
   }
 }
 
-/* ------------------------------------------------------------------ inspeção (QA) */
+/* ---------------------------------------------------------------- inspeção (QA) */
 function visibleTextRects() {
-  // caixas de todo texto visível no quadro atual (para provar a área segura)
   const out = [];
   document.querySelectorAll('.txt, #capbox').forEach(el => {
     let n = el, vis = true, op = 1;
@@ -371,10 +613,10 @@ function visibleTextRects() {
     if (!vis || op < 0.01) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) return;
-    // caixa da tinta: intervalo real das linhas de texto (Range), não do bloco inteiro
     const range = document.createRange(); range.selectNodeContents(el);
     const rr = Array.from(range.getClientRects()).filter(q => q.width > 0);
     const ink = rr.length ? rr.reduce((a, q) => ({ left: Math.min(a.left, q.left), top: Math.min(a.top, q.top), right: Math.max(a.right, q.right), bottom: Math.max(a.bottom, q.bottom) }), { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }) : r;
+    // caixa de texto alinhado (centro/direita): a tinta é o que conta; a caixa é a coluna útil
     out.push({ id: el.id || el.className, text: el.textContent.trim().slice(0, 40), box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, ink, opacity: op });
   });
   return out;
@@ -388,17 +630,14 @@ function drawGuides() {
   mk('rect', { x: 0, y: 270, width: 65, height: 1920 - 270 - 672, fill: red }, g);
   mk('rect', { x: 1080 - 65, y: 270, width: 65, height: 1920 - 270 - 672, fill: red }, g);
   mk('rect', { x: 65, y: 270, width: 950, height: 1920 - 942, fill: 'none', stroke: '#00E5FF', 'stroke-width': 2, 'stroke-dasharray': '10 8' }, g);
-  mk('line', { x1: 0, y1: 1280, x2: 1080, y2: 1280, stroke: '#00E5FF', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, g);
 }
 
-window.setup = function (timeline, captions, opts) {
-  TL = timeline; CAPS = captions; CUT = timeline.cuts; W = timeline.words; OPTS = opts || {};
-  SCENES = [
-    { id: 's1', from: 0 }, { id: 's2', from: CUT.c1_c2 }, { id: 's3a', from: CUT.c2_c3a },
-    { id: 's3b', from: CUT.c3a_c3b }, { id: 's3c', from: CUT.c3b_c3c }, { id: 's4', from: CUT.c3c_c4 },
-    { id: 's5', from: CUT.c4_fecho },
-  ];
-  build();
+window.setup = async function (timeline, captions, opts) {
+  TL = timeline; CAPS = captions; W = timeline.words; OPTS = opts || {}; F1 = 1 / TL.fps;
+  // fontes carregadas antes de montar (as medidas dependem delas)
+  for (const s of ['400 88px Newsreader', 'italic 400 88px Newsreader', 'italic 400 48px Newsreader', '300 34px Manrope', '400 34px Manrope', '600 56px Manrope', '500 24px "DM Mono"'])
+    await document.fonts.load(s, 'Áéíóúãçê');
+  BUILD.forEach(b => b());
   drawGuides();
   return true;
 };

@@ -468,20 +468,30 @@
   }
  ],
  "cuts": {
-  "c1_c2": 77,
-  "c2_c3a": 305,
-  "c3a_c3b": 393,
-  "c3b_c3c": 470,
-  "c3c_c4": 678,
-  "c4_fecho": 812
+  "t01_t02": 85,
+  "t02_t03": 175,
+  "t03_t04": 222,
+  "t04_t05": 305,
+  "t05_t06": 393,
+  "t06_t07": 470,
+  "t07_t08": 534,
+  "t08_t09": 608,
+  "t09_t10": 679,
+  "t10_t11": 744,
+  "t11_t12": 812
  },
  "cuts_s": {
-  "c1_c2": 2.567,
-  "c2_c3a": 10.167,
-  "c3a_c3b": 13.1,
-  "c3b_c3c": 15.667,
-  "c3c_c4": 22.6,
-  "c4_fecho": 27.067
+  "t01_t02": 2.833,
+  "t02_t03": 5.833,
+  "t03_t04": 7.4,
+  "t04_t05": 10.167,
+  "t05_t06": 13.1,
+  "t06_t07": 15.667,
+  "t07_t08": 17.8,
+  "t08_t09": 20.267,
+  "t09_t10": 22.633,
+  "t10_t11": 24.8,
+  "t11_t12": 27.067
  },
  "fx": [
   {
@@ -545,5 +555,115 @@
   "final_LRA": 3.3,
   "final_true_peak_dBTP": -2.6,
   "limitador": false
- }
+ },
+ "shots": [
+  {
+   "id": "t01",
+   "from": 0,
+   "to": 85,
+   "dur_s": 2.833,
+   "cena": "Cena 1",
+   "mostra": "gancho: Ele sabe explicar / o que te vende?",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t02",
+   "from": 85,
+   "to": 175,
+   "dur_s": 3.0,
+   "cena": "Cena 2",
+   "mostra": "o nome nos três lugares: rótulo, tabela, grupo (um cartão por toque)",
+   "corte_dentro_da_palavra": "nome"
+  },
+  {
+   "id": "t03",
+   "from": 175,
+   "to": 222,
+   "dur_s": 1.567,
+   "cena": "Cena 2",
+   "mostra": "os três cartões, linha de interrogação e \"afinal, o que é?\"",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t04",
+   "from": 222,
+   "to": 305,
+   "dur_s": 2.767,
+   "cena": "Cena 2",
+   "mostra": "cosmético, insumo ou suplemento? (cada opção quando é dita)",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t05",
+   "from": 305,
+   "to": 393,
+   "dur_s": 2.933,
+   "cena": "Cena 3a",
+   "mostra": "a corrente se desenha: sequência curta de aminoácidos",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t06",
+   "from": 393,
+   "to": 470,
+   "dur_s": 2.567,
+   "cena": "Cena 3b",
+   "mostra": "corrente vai para o canto; \"um pedaço de proteína que funciona como sinal\"",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t07",
+   "from": 470,
+   "to": 534,
+   "dur_s": 2.133,
+   "cena": "Cena 3c",
+   "mostra": "a mesma molécula, três categorias",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t08",
+   "from": 534,
+   "to": 608,
+   "dur_s": 2.467,
+   "cena": "Cena 3c",
+   "mostra": "três colunas com o filete acompanhando a fala",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t09",
+   "from": 608,
+   "to": 679,
+   "dur_s": 2.367,
+   "cena": "Cena 3c",
+   "mostra": "o que muda é a categoria",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t10",
+   "from": 679,
+   "to": 744,
+   "dur_s": 2.167,
+   "cena": "Cena 4",
+   "mostra": "não se compra pelo nome (risco latão no \"nome\")",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t11",
+   "from": 744,
+   "to": 812,
+   "dur_s": 2.267,
+   "cena": "Cena 4",
+   "mostra": "se compra pelo papel: categoria, lote, laudo",
+   "corte_dentro_da_palavra": null
+  },
+  {
+   "id": "t12",
+   "from": 812,
+   "to": 897,
+   "dur_s": 2.833,
+   "cena": "Fecho",
+   "mostra": "logo, assinatura e Comente GRUPO",
+   "corte_dentro_da_palavra": null
+  }
+ ]
 }

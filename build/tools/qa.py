@@ -23,7 +23,7 @@ TL = json.load(open(os.path.join(BUILD, 'timeline.json')))
 CAPS = json.load(open(os.path.join(BUILD, 'captions.json')))
 FPS, N = TL['fps'], TL['total_frames']
 CUTS = TL['cuts']
-SCENE_NAMES = {'s1': 'Cena 1', 's2': 'Cena 2', 's3a': 'Cena 3a', 's3b': 'Cena 3b', 's3c': 'Cena 3c', 's4': 'Cena 4', 's5': 'Fecho'}
+SCENE_NAMES = {s['id']: f"Tomada {int(s['id'][1:])} ({s['cena']})" for s in TL['shots']}
 R = {}
 
 
@@ -111,7 +111,7 @@ def components(mask, cell=8, grow=2):
 
 proc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(BUILD, 'render', 'video-limpo.mkv'), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                         stdout=subprocess.PIPE)
-outside, unexplained, latao = [], [], []
+outside, unexplained, latao, invented = [], [], [], []
 colors_used = Counter()
 prev = None
 diffs = []
@@ -144,6 +144,23 @@ for f in range(N):
         res, _ = seg_resid(px, a, b)
         best = np.minimum(best, res)
     unexplained.append(int((best >= 8).sum()))
+    # o que sobra: é mistura de DUAS cores da paleta sobre o fundo (troca de destaque de 0,3 s, placa bordô acendendo
+    # sob texto que entra)? Se não for nem isso, é cor inventada.
+    rest = best >= 8
+    if rest.any():
+        q, bq = px[rest], bgp[rest]
+        best3 = np.full(len(q), 1e9)
+        for _, a, b in segs:
+            A = np.stack([a - bq, b - bq], axis=2)            # (n,3,2)
+            AtA = np.einsum('nij,nik->njk', A, A) + 1e-6 * np.eye(2)
+            Atb = np.einsum('nij,ni->nj', A, q - bq)
+            uv = np.clip(np.linalg.solve(AtA, Atb[..., None])[..., 0], 0, 1)
+            sc = np.maximum(uv.sum(1, keepdims=True), 1)
+            uv = uv / sc
+            best3 = np.minimum(best3, np.linalg.norm(q - (bq + np.einsum('nij,nj->ni', A, uv)), axis=1))
+        invented.append(int((best3 >= 8).sum()))
+    else:
+        invented.append(0)
     lm = np.zeros((H, W), bool)
     lm[ys[lat], xs[lat]] = True
     top = components(lm[:CAP_Y])
@@ -155,7 +172,10 @@ R['area_segura_pixels'] = {'quadros': N, 'quadros_com_tinta_fora': int(sum(1 for
 R['cores'] = {'pixels_por_cor_da_paleta': dict(colors_used),
               'pixels_fora_da_paleta_max_por_quadro': max(unexplained),
               'pixels_fora_da_paleta_total': int(sum(unexplained)),
-              'quadros_com_pixel_fora_da_paleta': [f for f, u in enumerate(unexplained) if u > 0][:30]}
+              'quadros_com_pixel_fora_da_paleta': [f for f, u in enumerate(unexplained) if u > 0][:30],
+              'quadros_com_pixel_fora_da_paleta_n': sum(1 for u in unexplained if u > 0),
+              'pixels_que_nem_sao_mistura_de_cores_da_paleta_total': int(sum(invented)),
+              'pixels_que_nem_sao_mistura_de_cores_da_paleta_max_por_quadro': int(max(invented))}
 
 # destaque latão por cena: quantas regiões latão na área da cena (fora a legenda), quadro a quadro
 by_scene = defaultdict(list)

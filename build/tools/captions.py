@@ -25,10 +25,10 @@ CHUNKS = [
     ("em três categorias:", None),
     ("cosmético, insumo", None),
     ("ou suplemento.", None),
-    ("E a categoria define", None),
+    ("E a categoria define", "categoria"),
     ("o papel que vem junto.", None),
     ("Peptídeo não se compra", None),
-    ("pelo nome.", None),
+    ("pelo nome.", "nome."),
     ("Se compra pela categoria,", None),
     ("pelo lote e pelo laudo.", None),
     ("Comente grupo", "grupo"),
@@ -50,6 +50,10 @@ for text, hl in CHUNKS:
     st = ws[0]['start'] - LEAD_IN
     if out:
         st = max(st, out[-1]['last_end'])
+    # se o bloco apareceria 1–3 quadros antes de um corte e a fala dele só começa depois do corte, entra no corte
+    for cut in (f / T['fps'] for f in sorted(T['cuts'].values())):
+        if 0 < cut - st < 0.1 and ws[0]['start'] >= cut:
+            st = cut
     item = {'text': text, 'start': round(st, 3), 'last_end': ws[-1]['end'],
             'words': [{'t': w['text'], 's': w['start'], 'e': w['end']} for w in ws]}
     if hl:
