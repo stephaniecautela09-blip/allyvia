@@ -9,7 +9,7 @@ const path = require('path');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(__dirname, 'reel.html'));
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.pronto);
   if (grade) await page.evaluate(() => document.body.classList.add('prova'));
   for (const s of nums) {
     const t = parseFloat(s);
