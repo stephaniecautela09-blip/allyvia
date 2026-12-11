@@ -618,6 +618,8 @@ function sh6(t) {
 }
 
 const FN = { sh1, sh2, sh2c, sh3, sh3a, sh3b, sh3c, sh4a, sh4b, sh5, sh6 };
+// legenda queimada: desligada a pedido do cliente (11/12/2026). Para voltar, troque para true.
+window.LEGENDA = false;
 
 window.render = function (t) {
   let cur = PLANOS[0][0];
@@ -625,7 +627,7 @@ window.render = function (t) {
   for (const [id] of PLANOS) $(id).style.display = id === cur ? 'block' : 'none';
   FN[cur](t);
   const cap = $('cap');
-  const c = C.caps.find(c => t >= c.s && t < c.e);
+  const c = window.LEGENDA && C.caps.find(c => t >= c.s && t < c.e);
   if (c && !document.body.classList.contains('capa')) {
     let h = c.txt.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     if (c.dest) h = h.replace(c.dest, `<span class="hl">${c.dest}</span>`);

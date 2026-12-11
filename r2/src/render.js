@@ -15,7 +15,7 @@ const path = require('path');
   await page.evaluate(() => window.pronto);
   const total = await page.evaluate(() => Math.round(window.CUES.end * 30));
   // instantes que não podem ser atravessados: cortes e trocas de legenda (senão a média misturaria duas legendas)
-  const cortes = await page.evaluate(() => [...window.CORTES, ...window.CUES.caps.flatMap(c => [c.s, c.e])].sort((a, b) => a - b));
+  const cortes = await page.evaluate(() => [...window.CORTES, ...(window.LEGENDA ? window.CUES.caps.flatMap(c => [c.s, c.e]) : [])].sort((a, b) => a - b));
   const ate = parseInt(process.env.ATE || total, 10);
   const filtro = S > 1
     ? `format=gbrp,tmix=frames=${S}:weights=${Array(S).fill(1).join(' ')},select='eq(mod(n\\,${S})\\,${S - 1})',setpts=N/30/TB`
