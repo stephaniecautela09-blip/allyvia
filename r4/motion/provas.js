@@ -38,8 +38,6 @@ const PROVAS = { 'c1-inicio': 0, c1: 118, c2: 275, c3i: 334, c3a: 438, c3b: 528,
     const fora = itens.filter(r => r.l < 65 || r.r > 1015 || r.t < 270 || r.b > 1248);
     rel[cena] = { quadro: f, textos: itens.length, fora, tinta: itens.map(r => `${r.nome} → x ${r.l}–${r.r}, y ${r.t}–${r.b}`) };
   }
-  // largura máxima de cada legenda
-  rel.legendas = await p.evaluate(() => window.LEG.map(([a, b, tx]) => { document.getElementById('leg').style.display = 'block'; const s = document.getElementById('legtxt'); s.innerHTML = tx; const r = s.getBoundingClientRect(); return `${a.toFixed(2)} ${Math.round(r.left)}→${Math.round(r.right)} (${Math.round(r.width)} px, ${Math.round((r.height - 20) / 66)} linha/s)`; }));
   console.log(JSON.stringify(rel, null, 1));
   await b.close();
 })();

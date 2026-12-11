@@ -3,20 +3,22 @@
 Reels de 30 s para @alvpepie, postagem prevista para 12/12/2026 (planilha "Planejamento Allyvia · Dezembro 2026", linha R4).
 Conferência feita em 11/12/2026, **versão 3**. O João reprovou as versões 1 e 2 por parecerem amadoras ("como se fosse uma criança... tem que ser como o melhor profissional da área"). A parte visual foi refeita do zero, com outra linguagem. O áudio é o mesmo.
 
+**Ajuste de 11/12/2026, a pedido do João: a legenda de baixo (legenda queimada) saiu do vídeo todo.** O texto grande da tela continua entrando no tempo da fala. Com a parte de baixo livre, o conteúdo desceu 56 px para ficar no centro da área segura. O arquivo `.srt` continua entregue.
+
 ## Entregas
 
 | Arquivo | O que é |
 |---|---|
 | `reel-r4-procedencia-9x16.mp4` | Vídeo final: 1080×1920, 30 quadros/s, H.264 High, yuv420p, CRF 18, faststart, AAC 48 kHz estéreo |
 | `reel-r4-capa-3x4.png` | Capa 1080×1440: o "1" gigante, "TONELADA" em latão, "de peptídeo irregular" e a fonte, tudo dentro do recorte 3:4 |
-| `reel-r4-legendas.srt` | Legenda em arquivo, igual à legenda queimada no vídeo |
+| `reel-r4-legendas.srt` | Legenda em arquivo, sincronizada com a fala. Não está mais queimada no vídeo, a pedido do João. |
 | `audio/locucao-r4.mp3` | Locução editada, na posição exata do vídeo (mono, 48 kHz) |
 | `audio/sfx-fita-embalagem.mp3` | Efeito: fita de embalagem (cena 2) |
 | `audio/sfx-toque-protecao.mp3` | Efeito: toque baixo (usado 3 vezes, na entrada de cada proteção da cena 3) |
 | `audio/sfx-carimbo-fecho.mp3` | Efeito: carimbo curto (corte para o fecho) |
 | `audio/fundo-instrumental.mp3` | Fundo instrumental, já cortado e no volume da mistura |
 | `legenda-post-r4.md` | Legenda do post, sem alteração |
-| `provas/antes-e-agora.jpg` | Os mesmos 6 momentos da versão 2 e da versão 3, lado a lado |
+| `provas/antes-e-agora.jpg` | Os mesmos 6 momentos da versão 2 e da versão 3 (já sem a legenda de baixo), lado a lado |
 | `provas/` | Um quadro de prova por cena com as guias da área segura, a checagem automática e 6 quadros tirados do MP4 final |
 | `motion/`, `scripts/`, `fontes/` | Animação, captura e montagem (refazem tudo de novo, igual) |
 | `brutos/` | Gravações originais do ElevenLabs e a transcrição |
@@ -61,10 +63,10 @@ As faixas de `audio/` estão no volume em que entram na mistura. A mistura final
 | Fonte legível nas cenas 1 e 2 | **OK** | "ICTQ · 2026 · 1º TRIMESTRE" em DM Mono 24 px, cor névoa, contraste de 15,0:1 sobre o vinho (o mínimo de leitura confortável é 4,5:1). Aparece no quadro 0 junto com o "1" e fica parada no topo até o fim da cena 2 (9,23 s). |
 | Nenhum print, logotipo de imprensa ou foto de terceiros | **OK** | Tudo é desenho vetorial e texto. A nota fiscal, o laudo e o rótulo são desenhos, sem número, nome ou dado real. O ICTQ aparece só como crédito escrito. |
 | Nenhum texto fora da área segura | **OK** | Cada texto foi fotografado sozinho no quadro de prova da sua cena, e a caixa foi medida pela tinta real das letras, já com a câmera. São 9 quadros: um por cena e mais o quadro 0, onde o "1" está mais perto. Limites: 270 px no topo, 672 px no pé e 65 px nas laterais. Resultado: zero textos fora (`provas/checagem-area-segura.json`). No pé só há grafismo: o chão bordô das cenas 1 e 2. |
-| Legenda na especificação | **OK, com 1 ajuste** | Manrope 600, 56 px, #F7F2F0, destaque #D9A24E, caixa vinho a 82% com 10 px de folga, centralizada, no máximo 2 linhas, sem caixa alta. A base fica a 672 px do pé, e não a 640 px (ver Desvios). Largura máxima medida: 776 px. Nenhuma legenda passa de um corte: a que está na tela sai no quadro exato do corte. |
-| .srt batendo com a transcrição real | **OK** | As 13 legendas têm as mesmas 68 palavras da transcrição do Scribe (ElevenLabs), na mesma ordem. Cada legenda entra de 5 a 32 ms antes da primeira palavra; a primeira já está na tela no quadro 0. |
-| Só cores da lista; um latão por cena | **OK** | 60 quadros conferidos (13,8 milhões de pixels de amostra). Todos são as 5 cores da lista ou misturas de duas delas, contando o fundo com a luz e a vinheta. A exceção são 2 pixels isolados no quadro 495, no ponto onde a linha latão encosta na borda do laudo e no fundo ao mesmo tempo (mistura de três cores da lista). Latão por cena: C1 "*TONELADA*" · C2 "*assina*" · abertura da C3 "*você.*" · 3a marca-texto no CNPJ · 3b marca-texto nos dois lotes e a ligação entre eles · 3c chave embaixo das categorias · C4 "*Procedência*" · fecho "PROCEDÊNCIA". Na legenda, o latão só repete a palavra da tela. |
-| Nenhum fade; cortes secos | **OK** | Diferença entre quadros vizinhos no MP4: cada um dos 7 cortes (4,00 · 9,23 · 11,20 · 14,67 · 17,67 · 21,50 · 26,40 s) muda num único quadro, de 9,7 a 37,1 pontos. A maior mudança fora de um corte é 12,5, no quadro logo depois do corte de 11,20 s: é a nota fiscal subindo, não uma fusão. O desfoque de movimento nunca mistura duas cenas, porque os 10 instantes de cada quadro ficam antes do quadro seguinte. |
+| Legenda queimada | **Retirada a pedido do João (11/12/2026)** | O vídeo não tem mais a legenda de baixo em nenhum quadro. A regra da casa pede legenda queimada em todo vídeo com fala; aqui vale o pedido do João. Quem assiste sem som continua lendo as palavras principais, que aparecem grandes no tempo da fala. |
+| .srt batendo com a transcrição real | **OK** | As 13 legendas têm as mesmas 68 palavras da transcrição do Scribe (ElevenLabs), na mesma ordem. Cada legenda entra de 5 a 32 ms antes da primeira palavra; a primeira começa em 0,00 s. |
+| Só cores da lista; um latão por cena | **OK** | 60 quadros conferidos (13,8 milhões de pixels de amostra). Todos são as 5 cores da lista ou misturas de duas delas, contando o fundo com a luz e a vinheta. A exceção são 4 pixels isolados, 2 no quadro 480 e 2 no 495, em cantos onde o latão encosta no papel e no fundo ao mesmo tempo (mistura de três cores da lista). Latão por cena: C1 "*TONELADA*" · C2 "*assina*" · abertura da C3 "*você.*" · 3a marca-texto no CNPJ · 3b marca-texto nos dois lotes e a ligação entre eles · 3c chave embaixo das categorias · C4 "*Procedência*" · fecho "PROCEDÊNCIA". |
+| Nenhum fade; cortes secos | **OK** | Diferença entre quadros vizinhos no MP4: cada um dos 7 cortes (4,00 · 9,23 · 11,20 · 14,67 · 17,67 · 21,50 · 26,40 s) muda num único quadro, de 8,7 a 35,8 pontos. A maior mudança fora de um corte é 12,5, no quadro logo depois do corte de 11,20 s: é a nota fiscal subindo, não uma fusão. O desfoque de movimento nunca mistura duas cenas, porque os 10 instantes de cada quadro ficam antes do quadro seguinte. |
 | Nada da lista de proibidos do nicho; nenhum concorrente | **OK** | Sem preço, oferta, promoção, dose, protocolo, antes e depois, selo, comparação com remédio, nome de molécula ou injetável como item. A nota fiscal desenhada não tem valor nem total. Nenhuma empresa ou pessoa citada. Nenhuma frase sugere que a Allyvia é fiscalizada ou aprovada por órgão. Sem seringa, agulha, rosto, corpo, azul, dourado metálico, emoji, foto, sombra ou 3D. Sem molécula, mapa, sirene, vermelho de alerta ou seta. |
 | Logo com área de proteção, sem sombra e sem contorno | **OK, logo provisório** | Nome "Allyvia" em Newsreader pérola 212 px, sem sombra e sem contorno. Da ponta de baixo do "y" até a assinatura há 123 px livres, mais que a altura do "x" da marca (cerca de 98 px). Nada acima nem dos lados. Fica na tela por 3,40 s (o pedido é no mínimo 1,5 s). |
 | 6 quadros do MP4 vistos | **OK** | Tirados do arquivo final aos 1,5 · 7,0 · 12,5 · 16,9 · 20,6 · 28,5 s (`provas/seis-quadros-do-mp4.jpg`). Os mesmos instantes da versão 2 estão lado a lado em `provas/antes-e-agora.jpg`. Também foram vistos o quadro 0 e dois quadros em movimento (caixa caindo e "Procedência" subindo), para conferir o desfoque. |
@@ -151,10 +153,10 @@ Os tempos das cenas mudaram um pouco em relação ao briefing (cena 1 até 4,0 s
    - Aproximação lenta de 3% dentro de cada tomada.
    - O logo assenta 5% junto com o carimbo, em 0,35 s.
    - A cena 4 fica parada.
-6. **Legenda subiu 32 px.** O briefing pede a base a 640 px do pé, mas a área segura pede 672 px livres. Fiquei com a área segura.
+6. **Sem legenda queimada**, a pedido do João (11/12/2026). Com isso, o conteúdo desceu 56 px para ficar no centro da área segura.
 7. **Título da cena 2 em 3 linhas** ("Quem compra *assina* / pelo que entra / no estoque."). Numa linha só não caberia na largura útil.
 8. **Acentos e "º" na tela**: "1º TRIMESTRE", "COSMÉTICO", "NÃO", "RÓTULO". O briefing escreveu sem acento.
-9. **Legenda e .srt em minúsculas** ("Comente procedência"), porque a legenda é sem caixa alta. A locução continua falando "PROCEDÊNCIA".
+9. **.srt em minúsculas** ("Comente procedência"), porque o briefing pede legenda sem caixa alta. A locução continua falando "PROCEDÊNCIA".
 10. **Locução 5% mais rápida e pausas encurtadas** para caber em 30 s. As duas versões vieram com cerca de 31 s.
 11. **Logo provisório.** A Allyvia ainda não tem logo (está no dossiê como próxima etapa). Usei o nome "Allyvia" em Newsreader pérola. Quando o logo oficial chegar, basta trocar no `motion/index.html` e rodar de novo (`motion/render.js` e `scripts/montar_video.sh`).
 

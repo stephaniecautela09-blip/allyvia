@@ -26,6 +26,8 @@ body.capa,body.capa #tela{height:1440px}
 .perola{color:var(--perola)}.nevoa{color:var(--nevoa)}.latao{color:var(--latao)}.vinho{color:var(--vinho)}
 svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
 #luz{position:absolute;inset:-200px}
+/* sem a legenda de baixo, o conteúdo desce para o centro da área segura */
+#conteudo{position:absolute;inset:0;transform:translateY(56px)}
 #vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 62% at 50% 42%, rgba(30,4,8,0) 50%, rgba(14,1,4,.46) 100%)}
 #leg{position:absolute;left:65px;width:950px;bottom:672px;text-align:center;display:none}
 #leg span{display:inline-block;max-width:950px;padding:10px;background:rgba(30,4,8,.82);
@@ -38,6 +40,7 @@ svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible
 <body>
 <div id="tela">
 <div id="luz"></div>
+<div id="conteudo">
 
 <!-- ===== CENA 1 · o número ===== -->
 <div class="cena" id="c1"><div class="cam" id="cam1">
@@ -115,6 +118,8 @@ svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible
   <svg class="g"><rect x="510" y="890" width="60" height="3" fill="#E9E0DC" opacity=".6"/></svg>
   <div class="a man perola" id="chamada" style="left:0;width:1080px;text-align:center;top:944px;font-size:50px;line-height:60px;font-weight:600">Comente <span class="latao">PROCEDÊNCIA</span></div>
 </div>
+
+</div><!-- conteudo -->
 
 <div id="vinheta"></div>
 <div id="leg"><span id="legtxt"></span></div>
@@ -355,12 +360,12 @@ window.renderFrame = function(f){
   fala('chamada',t,[26.80,27.32]);
   { const e=expoOut(P(t,F.c5/FPS,.35)); $('logo').style.transform=`scale(${(1+.05*(1-e)).toFixed(5)})`; $('logo').style.transformOrigin='540px 590px'; }
 
-  const c=LEG.find(([a,b])=>f>=Math.round(a*FPS)&&f<Math.round(b*FPS));
-  $('leg').style.display=c?'block':'none'; if(c) $('legtxt').innerHTML=c[2];
+  // legenda queimada retirada a pedido do João (11/12/2026): a lista LEG continua só para gerar o .srt
+  $('leg').style.display='none';
 };
 window.mostrarGuias = on => { $('guias').style.display = on?'block':'none'; };
 window.modoCapa = function(){
-  document.body.classList.add('capa');
+  document.body.classList.add('capa'); $('conteudo').style.transform='none';
   window.renderFrame(80); window.renderFrame(80);
   $('leg').style.display='none'; $('fxchao').style.display='none';
   const dy=92; ['c1','fxcred'].forEach(id=>{ $(id).style.transform=`translateY(${dy}px)`; });
