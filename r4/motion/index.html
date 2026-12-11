@@ -16,17 +16,17 @@ body.capa,body.capa #tela{height:1440px}
 .cena,.fixo{position:absolute;inset:0;display:none}
 .cam{position:absolute;inset:0}
 .a{position:absolute;white-space:nowrap}
-.m{display:block;overflow:hidden;padding:.16em .09em .24em;margin:-.16em -.09em -.24em}
-.i{display:block}
-.news{font-family:"Newsreader";font-weight:400;font-optical-sizing:auto;font-feature-settings:"kern","liga"}
+/* máscara de cada palavra: a palavra sobe de trás de uma linha invisível */
+.mk{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .10em .28em;margin:-.14em -.10em -.28em}
+.in{display:inline-block;transform:translateY(calc(100% + .5em))}
+.news{font-family:"Newsreader";font-weight:400;font-optical-sizing:auto;font-feature-settings:"kern","liga","lnum"}
 .it{font-style:italic}
 .man{font-family:"Manrope"}
 .mono{font-family:"DM Mono";font-weight:500;text-transform:uppercase;letter-spacing:3px}
-.perola{color:var(--perola)}.nevoa{color:var(--nevoa)}.latao{color:var(--latao)}
+.perola{color:var(--perola)}.nevoa{color:var(--nevoa)}.latao{color:var(--latao)}.vinho{color:var(--vinho)}
 svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
-/* luz de estúdio: bordô muito suave atrás do assunto, sem sombra */
-#luz{position:absolute;inset:0;background:radial-gradient(ellipse 70% 46% at 44% 36%, rgba(110,18,34,.34) 0%, rgba(110,18,34,.14) 45%, rgba(110,18,34,0) 78%)}
-#vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 64% at 50% 44%, rgba(30,4,8,0) 56%, rgba(12,1,3,.40) 100%)}
+#luz{position:absolute;inset:-200px}
+#vinheta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 62% at 50% 42%, rgba(30,4,8,0) 50%, rgba(14,1,4,.46) 100%)}
 #leg{position:absolute;left:65px;width:950px;bottom:672px;text-align:center;display:none}
 #leg span{display:inline-block;max-width:950px;padding:10px;background:rgba(30,4,8,.82);
   font-family:"Manrope";font-weight:600;font-size:56px;line-height:66px;color:var(--perola);white-space:nowrap}
@@ -39,84 +39,81 @@ svg.g{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible
 <div id="tela">
 <div id="luz"></div>
 
-<!-- corrente de procedência (grafismo da marca): quebrada no início, fecha com as três proteções -->
-<div class="fixo" id="fxcorr"><svg class="g" id="corrbase"></svg></div>
-
-<!-- ===== CENA 1 · cartão de citação ===== -->
+<!-- ===== CENA 1 · o número ===== -->
 <div class="cena" id="c1"><div class="cam" id="cam1">
-  <svg class="g" id="c1top"></svg>
-  <div class="a news perola" id="c1n1" style="left:76px;top:366px;font-size:160px;line-height:170px;letter-spacing:-1px"><span class="m"><span class="i">1</span></span></div>
-  <svg class="g" id="c1regua"></svg>
-  <div class="a news it latao" id="c1n2" style="left:74px;top:536px;font-size:160px;line-height:170px;letter-spacing:-2px"><span class="m"><span class="i">TONELADA</span></span></div>
-  <div class="a man perola" id="c1fr" style="left:80px;top:748px;font-size:48px;line-height:60px;font-weight:500"><span class="m"><span class="i">de peptídeo irregular</span></span></div>
+  <div class="a news perola" id="c1n" style="left:31px;top:395px;font-size:620px;line-height:520px">1</div>
+  <div class="a man perola" id="c1f1" style="left:420px;top:689px;font-size:56px;line-height:66px;font-weight:500">de peptídeo</div>
+  <div class="a man perola" id="c1f2" style="left:420px;top:755px;font-size:56px;line-height:66px;font-weight:500">irregular</div>
+  <div class="a news it latao" id="c1t" style="left:57px;top:840px;font-size:172px;line-height:184px;letter-spacing:-3px">TONELADA</div>
 </div></div>
 
-<!-- chão + crédito: ficam parados no mesmo lugar do corte da cena 1 para a cena 2 -->
+<!-- chão bordô: sobe em "apreensão" e continua igual na cena 2 (o corte casa) -->
 <div class="fixo" id="fxchao"><svg class="g" id="chao"></svg></div>
+<!-- fonte: parada no mesmo lugar nas cenas 1 e 2 -->
 <div class="fixo" id="fxcred">
-  <svg class="g"><line x1="80" y1="902" x2="116" y2="902" stroke="#E9E0DC" stroke-width="2"/></svg>
-  <div class="a mono nevoa" id="credtxt" style="left:132px;top:888px;font-size:24px;line-height:28px">ICTQ · 2026 · 1º TRIMESTRE</div>
+  <svg class="g"><rect x="80" y="301" width="34" height="3" fill="#E9E0DC"/></svg>
+  <div class="a mono nevoa" id="credtxt" style="left:130px;top:288px;font-size:24px;line-height:28px">ICTQ · 2026 · 1º TRIMESTRE</div>
 </div>
 
-<!-- ===== CENA 2 · caixas ===== -->
+<!-- ===== CENA 2 · o estoque ===== -->
 <div class="cena" id="c2"><div class="cam" id="cam2">
-  <div class="a news perola" id="c2t1" style="left:78px;top:296px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">Quem compra <span class="it latao">assina</span></span></span></div>
-  <div class="a news perola" id="c2t2" style="left:78px;top:389px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">pelo que entra</span></span></div>
-  <div class="a news perola" id="c2t3" style="left:78px;top:482px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">no estoque.</span></span></div>
-  <svg class="g" id="c2caixas"></svg>
-  <svg class="g" id="c2cota"></svg>
+  <div class="a news perola" id="c2l1" style="left:76px;top:344px;font-size:98px;line-height:98px;letter-spacing:-1.3px">Quem compra <span class="it latao">assina</span></div>
+  <div class="a news perola" id="c2l2" style="left:76px;top:442px;font-size:98px;line-height:98px;letter-spacing:-1.3px">pelo que entra</div>
+  <div class="a news perola" id="c2l3" style="left:76px;top:540px;font-size:98px;line-height:98px;letter-spacing:-1.3px">no estoque.</div>
+  <svg class="g" id="c2cx"></svg>
 </div>
-  <div class="a mono nevoa" id="c2rot" style="left:80px;top:932px;font-size:24px;line-height:28px"><span class="m"><span class="i">VIRACOPOS · 1º TRIMESTRE DE 2026</span></span></div>
+  <div class="a mono nevoa" id="c2rot" style="left:80px;top:1030px;font-size:24px;line-height:28px">VIRACOPOS · 1º TRIMESTRE DE 2026</div>
 </div>
+
+<!-- barra das três proteções (cena 3 inteira) -->
+<div class="fixo" id="fxbarra"><svg class="g" id="barra"></svg></div>
 
 <!-- ===== CENA 3 · abertura ===== -->
-<div class="cena" id="c3i"><div class="cam" id="cam3i"><svg class="g" id="c3ielos"></svg></div></div>
-
-<!-- ===== CENA 3a ===== -->
-<div class="cena" id="c3a">
-  <svg class="g" id="c3acorr"></svg>
-  <div class="cam" id="cam3a">
-  <svg class="g" id="c3afio"></svg>
-  <div class="a mono perola" id="c3a1" style="left:80px;top:508px;font-size:88px;line-height:100px"><span class="m"><span class="i">CNP<span style="margin-left:-.14em">J</span></span></span></div>
-  <div class="a mono perola" id="c3a2" style="left:80px;top:668px;font-size:88px;line-height:100px"><span class="m"><span class="i">NOTA FISCAL</span></span></div>
-  <svg class="g" id="c3afil"></svg>
+<div class="cena" id="c3i"><div class="cam" id="cam3i">
+  <div class="a news perola" id="c3il1" style="left:74px;top:512px;font-size:162px;line-height:156px;letter-spacing:-3px">Três coisas</div>
+  <div class="a news perola" id="c3il2" style="left:74px;top:668px;font-size:162px;line-height:156px;letter-spacing:-3px">protegem</div>
+  <div class="a news it latao" id="c3il3" style="left:74px;top:824px;font-size:162px;line-height:156px;letter-spacing:-3px">você.</div>
 </div></div>
 
-<!-- ===== CENA 3b ===== -->
-<div class="cena" id="c3b">
-  <svg class="g" id="c3bcorr"></svg>
-  <div class="cam" id="cam3b">
-  <div class="a mono perola" id="c3b1" style="left:80px;top:362px;font-size:64px;line-height:72px"><span class="m"><span class="i">LAUDO DO LOTE,</span></span></div>
-  <div class="a mono perola" id="c3b2" style="left:80px;top:434px;font-size:64px;line-height:72px"><span class="m"><span class="i">NÃO DA MARCA</span></span></div>
-  <svg class="g" id="c3blaudo"></svg>
-  <svg class="g" id="c3brot"></svg>
-  <svg class="g" id="c3blig"></svg>
-  <div class="a mono nevoa" id="c3bmarca" style="left:620px;top:858px;font-size:56px;line-height:64px"><span class="m"><span class="i">MARCA</span></span></div>
+<!-- ===== CENA 3a · CNPJ e nota fiscal ===== -->
+<div class="cena" id="c3a"><div class="cam" id="cam3a">
+  <div class="a mono nevoa" id="c3ak" style="left:80px;top:372px;font-size:26px;line-height:30px">Compra com</div>
+  <div class="a mono perola" id="c3a1" style="left:72px;top:412px;font-size:178px;line-height:190px;letter-spacing:-4px">CNPJ</div>
+  <div class="a news it perola" id="c3a2" style="left:560px;top:430px;font-size:84px;line-height:84px;letter-spacing:-1px">e nota</div>
+  <div class="a news it perola" id="c3a3" style="left:560px;top:514px;font-size:84px;line-height:84px;letter-spacing:-1px">fiscal.</div>
+  <svg class="g" id="c3anf"></svg>
+</div></div>
+
+<!-- ===== CENA 3b · laudo do lote ===== -->
+<div class="cena" id="c3b"><div class="cam" id="cam3b">
+  <div class="a news perola" id="c3bl1" style="left:76px;top:386px;font-size:96px;line-height:96px;letter-spacing:-1.2px">Laudo do lote</div>
+  <div class="a news perola" id="c3bl2" style="left:76px;top:482px;font-size:96px;line-height:96px;letter-spacing:-1.2px">que chegou,</div>
+  <div class="a news it perola" id="c3bl3" style="left:76px;top:578px;font-size:96px;line-height:96px;letter-spacing:-1.2px">não da <span id="c3bmarca">marca.</span></div>
+  <svg class="g" id="c3bdoc"></svg>
   <svg class="g" id="c3brisco"></svg>
 </div></div>
 
-<!-- ===== CENA 3c ===== -->
-<div class="cena" id="c3c">
-  <svg class="g" id="c3ccorr"></svg>
-  <div class="cam" id="cam3c">
-  <svg class="g" id="c3ccols"></svg>
-  <svg class="g" id="c3cfil"></svg>
-  <svg class="g" id="c3cfora"></svg>
-  <div class="a man nevoa" id="c3cfora_t" style="left:794px;width:206px;text-align:center;top:640px;font-size:34px;line-height:44px;font-weight:400"><span class="m"><span class="i">fora</span></span></div>
-  <div class="a man nevoa" id="c3cfrase" style="left:80px;top:1024px;font-size:34px;line-height:44px;font-weight:400"><span class="m"><span class="i">injetável sem registro fica fora</span></span></div>
+<!-- ===== CENA 3c · categorias ===== -->
+<div class="cena" id="c3c"><div class="cam" id="cam3c">
+  <div class="a news perola" id="c3cl1" style="left:76px;top:386px;font-size:100px;line-height:98px;letter-spacing:-1.4px">Dentro de uma</div>
+  <div class="a news perola" id="c3cl2" style="left:76px;top:484px;font-size:100px;line-height:98px;letter-spacing:-1.4px">categoria.</div>
+  <svg class="g" id="c3ccol"></svg>
+  <div class="a man nevoa" id="c3cfora" style="left:788px;width:212px;text-align:center;top:790px;font-size:36px;line-height:44px;font-weight:500">fora</div>
+  <div class="a man nevoa" id="c3cfr" style="left:80px;top:1036px;font-size:34px;line-height:44px;font-weight:500">injetável sem registro fica fora</div>
 </div></div>
 
 <!-- ===== CENA 4 · frase da marca, parada ===== -->
 <div class="cena" id="c4">
-  <div class="a news it latao" id="c4t1" style="left:76px;top:632px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">Procedência</span></span></div>
-  <div class="a news perola" id="c4t2" style="left:78px;top:725px;font-size:88px;line-height:93px;letter-spacing:-.5px"><span class="m"><span class="i">antes do preço.</span></span></div>
+  <div class="a news it latao" id="c4l1" style="left:76px;top:548px;font-size:184px;line-height:184px;letter-spacing:-4px">Procedência</div>
+  <div class="a news perola" id="c4l2" style="left:76px;top:744px;font-size:126px;line-height:126px;letter-spacing:-2px">antes do preço.</div>
 </div>
 
 <!-- ===== FECHO ===== -->
 <div class="cena" id="c5">
-  <div class="a news perola" id="logo" style="left:0;width:1080px;text-align:center;top:500px;font-size:168px;line-height:180px;letter-spacing:-1px">Allyvia</div>
-  <div class="a man nevoa" id="assin" style="left:0;width:1080px;text-align:center;top:752px;font-size:34px;line-height:44px;font-weight:300;letter-spacing:.5px">Peptídeos para profissionais</div>
-  <div class="a man perola" id="chamada" style="left:0;width:1080px;text-align:center;top:968px;font-size:44px;line-height:56px;font-weight:600"><span class="m"><span class="i">Comente <span class="latao">PROCEDÊNCIA</span></span></span></div>
+  <div class="a news perola" id="logo" style="left:0;width:1080px;text-align:center;top:452px;font-size:212px;line-height:220px;letter-spacing:-3px">Allyvia</div>
+  <div class="a man nevoa" id="assin" style="left:0;width:1080px;text-align:center;top:776px;font-size:38px;line-height:46px;font-weight:300;letter-spacing:.5px">Peptídeos para profissionais</div>
+  <svg class="g"><rect x="510" y="890" width="60" height="3" fill="#E9E0DC" opacity=".6"/></svg>
+  <div class="a man perola" id="chamada" style="left:0;width:1080px;text-align:center;top:944px;font-size:50px;line-height:60px;font-weight:600">Comente <span class="latao">PROCEDÊNCIA</span></div>
 </div>
 
 <div id="vinheta"></div>
@@ -148,217 +145,226 @@ const LEG = [
 ];
 window.LEG = LEG; window.F = F;
 const C = { perola:'#F7F2F0', nevoa:'#E9E0DC', latao:'#D9A24E', bordo:'#6E1222', vinho:'#1E0408' };
-
 const NS='http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
-function el(p,tag,at){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); p.appendChild(e); return e; }
+function el(p,tag,at,txt){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); if(txt!=null) e.textContent=txt; p.appendChild(e); return e; }
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const expoOut=p=>p>=1?1:(1-Math.pow(2,-10*p))/(1-Math.pow(2,-10));
-const cubOut=p=>1-Math.pow(1-p,3);
+const quartOut=p=>1-Math.pow(1-p,4);
 const quartInOut=p=>p<.5?8*p*p*p*p:1-Math.pow(-2*p+2,4)/2;
+const P=(t,t0,d)=>clamp((t-t0)/d,0,1);
 
-// ---- entrada padrão: 0,4 s, sobe 22 px saindo de trás de uma linha (máscara), sem nada de lado ----
-function entra(node,t,t0,sobe=22){ const tgt=node.querySelector?.(':scope > .m > .i')||node; const e=expoOut(clamp((t-t0)/0.4,0,1));
-  tgt.style.opacity=e; tgt.style.transform=`translateY(${((1-e)*sobe).toFixed(2)}px)`; }
-// ---- traço que se desenha ----
-function desenha(p,t,t0,d=.45,ease=cubOut){ const L=p.__L||(p.__L=p.getTotalLength()); const e=ease(clamp((t-t0)/d,0,1));
-  p.style.strokeDasharray=`${L} ${L}`; p.style.strokeDashoffset=(L*(1-e)).toFixed(2); p.style.visibility = e>0?'visible':'hidden'; }
-// ---- recorte que revela um grupo da esquerda para a direita (réguas com marcações) ----
-function revela(rect,t,t0,d,w){ const e=quartInOut(clamp((t-t0)/d,0,1)); rect.setAttribute('width',(w*e).toFixed(2)); }
-// ---- aproximação lenta de câmera (sem lado, sem giro): 0 → 2% ao longo da tomada ----
-function cam(id,t,t0,t1,ax,ay,k=.02){ const p=clamp((t-t0)/(t1-t0),0,1); $(id).style.transformOrigin=`${ax}px ${ay}px`; $(id).style.transform=`scale(${(1+k*p).toFixed(5)})`; }
+// ---------- palavras com máscara ----------
+const PAL={};
+function quebra(id){ const node=$(id); const kids=[...node.childNodes]; node.innerHTML=''; const ws=[];
+  const add=(txt,cls,elId)=>{ const mk=document.createElement('span'); mk.className='mk'; const i=document.createElement('span'); i.className='in'+(cls?' '+cls:''); if(elId) i.id=elId; i.textContent=txt; mk.appendChild(i); node.appendChild(mk); ws.push(i); };
+  kids.forEach(k=>{ const cls=k.nodeType===1?k.className:''; const eid=k.nodeType===1?k.id:'';
+    k.textContent.split(/(\s+)/).forEach(s=>{ if(!s) return; if(/^\s+$/.test(s)) node.appendChild(document.createTextNode(' ')); else add(s,cls,eid); }); });
+  PAL[id]=ws; return ws; }
+// cada palavra entra no instante em que é falada (ou junto com a anterior)
+function fala(id,t,tempos,d=.62){ PAL[id].forEach((w,i)=>{ const t0=tempos[Math.min(i,tempos.length-1)]; const k=1-expoOut(P(t,t0,d));
+  w.style.transform = k<=0 ? 'none' : `translateY(calc(${(k*100).toFixed(3)}% + ${(k*.5).toFixed(4)}em))`; }); }
 
-// ---- filete de dado: linha fina com marcações finas e pontas firmes ----
-let CLIPN=0;
-function filete(svg,x1,x2,y,cor,{sw=1.5,passo=32,ponta=16,menor=7,op=.5}={}){
-  const id='cl'+(CLIPN++); const defs=el(svg,'defs',{}); const cp=el(defs,'clipPath',{id}); const r=el(cp,'rect',{x:x1-2,y:y-40,width:0,height:80});
-  const g=el(svg,'g',{'clip-path':`url(#${id})`});
-  el(g,'line',{x1,y1:y,x2,y2:y,stroke:cor,'stroke-width':sw});
-  el(g,'line',{x1,y1:y-ponta/2,x2:x1,y2:y+ponta/2,stroke:cor,'stroke-width':sw+.5});
-  el(g,'line',{x1:x2,y1:y-ponta/2,x2,y2:y+ponta/2,stroke:cor,'stroke-width':sw+.5});
-  if(passo) for(let x=x1+passo;x<x2-passo/2;x+=passo) el(g,'line',{x1:x,y1:y-menor,x2:x,y2:y,stroke:cor,'stroke-width':1,opacity:op});
-  return {r,w:x2-x1+4}; }
-function fileteV(svg,x,y1,y2,cor,{sw=1.5,passo=30,ponta=16,menor=7,op=.5}={}){ // vertical, revela de baixo para cima
-  const id='cl'+(CLIPN++); const defs=el(svg,'defs',{}); const cp=el(defs,'clipPath',{id}); const r=el(cp,'rect',{x:x-40,y:y1+2,width:80,height:0});
-  const g=el(svg,'g',{'clip-path':`url(#${id})`});
-  el(g,'line',{x1:x,y1,x2:x,y2,stroke:cor,'stroke-width':sw});
-  el(g,'line',{x1:x-ponta/2,y1,x2:x+ponta/2,y2:y1,stroke:cor,'stroke-width':sw+.5}); el(g,'line',{x1:x-ponta/2,y1:y2,x2:x+ponta/2,y2,stroke:cor,'stroke-width':sw+.5});
-  for(let y=y1-passo;y>y2+passo/2;y-=passo) el(g,'line',{x1:x-menor,y1:y,x2:x,y2:y,stroke:cor,'stroke-width':1,opacity:op});
-  return {r,h:y1-y2+4,y1}; }
-function sobeV(o,t,t0,d){ const e=quartInOut(clamp((t-t0)/d,0,1)); const h=o.h*e; o.r.setAttribute('height',h.toFixed(2)); o.r.setAttribute('y',(o.y1+2-h).toFixed(2)); }
+// ---------- graficos ----------
+function sobeG(g,t,t0,dy=90,d=.7){ const e=expoOut(P(t,t0,d)); g.setAttribute('transform',`translate(0 ${((1-e)*dy).toFixed(2)})`); g.setAttribute('opacity', clamp((t-t0)/.12,0,1).toFixed(3)); }
+function caiG(g,t,t0,dy=150,d=.55){ const e=expoOut(P(t,t0,d)); g.setAttribute('transform',`translate(0 ${(-(1-e)*dy).toFixed(2)})`); g.setAttribute('opacity', clamp((t-t0)/.1,0,1).toFixed(3)); }
+function desenha(p,t,t0,d=.45,ease=quartOut){ const L=p.__L||(p.__L=p.getTotalLength()); const e=ease(P(t,t0,d));
+  p.style.strokeDasharray=`${L} ${L}`; p.style.strokeDashoffset=(L*(1-e)).toFixed(2); p.style.visibility=e>0?'visible':'hidden'; }
+function largura(r,t,t0,d,w,ease=quartInOut){ r.setAttribute('width',(w*ease(P(t,t0,d))).toFixed(2)); }
+function cam(id,t,t0,t1,ax,ay,k=.03){ const p=P(t,t0,t1-t0); $(id).style.transformOrigin=`${ax}px ${ay}px`; $(id).style.transform=`scale(${(1+k*p).toFixed(5)})`; }
 
-// ---- métricas de texto (para alinhar traços à letra) ----
-function metr(n,txt){ const cs=getComputedStyle(n); const cv=document.createElement('canvas').getContext('2d');
-  cv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m=cv.measureText(txt);
-  const lh=parseFloat(cs.lineHeight), fa=m.fontBoundingBoxAscent, fd=m.fontBoundingBoxDescent; const base=n.offsetTop+(lh-(fa+fd))/2+fa;
-  return {base, topo:base-m.actualBoundingBoxAscent, esq:n.offsetLeft-m.actualBoundingBoxLeft, dir:n.offsetLeft+m.actualBoundingBoxRight}; }
-
-// =============== CORRENTE DE PROCEDÊNCIA (pé do quadro) ===============
-// elos grandes, fio fino. Começa quebrada (faltam três elos); cada proteção fecha um.
-const CB=$('corrbase'), CY=1572, CR=62, CP=236; const ELOS={}, LINKS=[]; const GAP=[-1,0,1];
-(function(){ for(let k=-3;k<=3;k++){ const x=540+k*CP; ELOS[k]={x};
-    if(!GAP.includes(k)) ELOS[k].c=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.nevoa,'stroke-width':2,opacity:.42});
-    else { ELOS[k].ph=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.bordo,'stroke-width':2,'stroke-dasharray':'3 7',opacity:0});
-           ELOS[k].c=el(CB,'circle',{cx:x,cy:CY,r:CR,fill:'none',stroke:C.perola,'stroke-width':2.5,transform:`rotate(-90 ${x} ${CY})`}); } }
-  for(let k=-3;k<3;k++){ const a=ELOS[k].x+CR, b=ELOS[k+1].x-CR; const l=el(CB,'line',{x1:a,y1:CY,x2:b,y2:CY,stroke:C.nevoa,'stroke-width':2,opacity:.42}); LINKS.push({k,l}); }
-  // pontas partidas: o fio sai do elo e para no vazio
-  [[ELOS[-2].x+CR, 1],[ELOS[2].x-CR,-1]].forEach(([x,d])=>{ const g=el(CB,'g',{class:'ponta'});
-    el(g,'line',{x1:x,y1:CY,x2:x+d*44,y2:CY,stroke:C.nevoa,'stroke-width':2,opacity:.42});
-    el(g,'line',{x1:x+d*44,y1:CY-8,x2:x+d*44,y2:CY+8,stroke:C.nevoa,'stroke-width':2,opacity:.42}); });
-})();
-const PONTAS=[...CB.querySelectorAll('.ponta')];
-// quando cada elo que falta se fecha (entrada de cada proteção, junto com o toque)
-const FECHA={'-1':F.c3a/FPS,'0':F.c3b/FPS,'1':F.c3c/FPS};
+// ---------- luz de estúdio (bordô suave, sem sombra) ----------
+function luz(x,y,a){ $('luz').style.background=`radial-gradient(ellipse 760px 900px at ${x+200}px ${y+200}px, rgba(110,18,34,${a}) 0%, rgba(110,18,34,${(a*.42).toFixed(3)}) 42%, rgba(110,18,34,0) 74%)`; }
 
 // =============== CENA 1 ===============
-const T1 = filete($('c1top'),80,1000,318,C.nevoa,{passo:0});
-let REGUA=null;
-function montaRegua(){ const n=$('c1n1'); const m=metr(n,'1'); const y=Math.round(m.base-(m.base-m.topo)*0.5); const x1=Math.round(m.dir+40);
-  REGUA = filete($('c1regua'),x1,1000,y,C.nevoa,{passo:32,ponta:22,menor:9,op:.55}); }
-const CHAO = filete($('chao'),80,1000,860,C.nevoa,{passo:40,ponta:16,menor:7,op:.4});
+['c1f1','c1f2','c1t'].forEach(quebra);
+// chão bordô
+const CH=$('chao'); const CHY=1012;
+const CHAO = el(CH,'rect',{x:0,y:1920,width:1080,height:0,fill:C.bordo,opacity:.55});
+const CHAOL = el(CH,'rect',{x:0,y:CHY-2,width:0,height:4,fill:C.nevoa});
 
 // =============== CENA 2 · caixas fechadas, sem identificação ===============
-const CX=$('c2caixas'); const CAIXAS=[]; let FITA;
-(function(){ const W=208,H=118,G=8,B=860;
-  const pos=[[80,0],[296,0],[512,0],[728,0],[512,1],[728,1]];
-  pos.forEach(([x,r],i)=>{ const y=B-(r+1)*H-r*G; const g=el(CX,'g',{});
-    el(g,'rect',{x,y,width:W,height:H,fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
-    el(g,'line',{x1:x,y1:y+24,x2:x+W,y2:y+24,stroke:C.nevoa,'stroke-width':1.2,opacity:.75});          // aba
-    el(g,'line',{x1:x+W/2,y1:y,x2:x+W/2,y2:y+24,stroke:C.nevoa,'stroke-width':1.2,opacity:.75});         // emenda da aba
-    const fx=x+W/2-10, fh=y+H*.5;
-    const f=el(g,'path',{d:`M${fx} ${y} V${fh} M${fx+20} ${y} V${fh}`,stroke:C.nevoa,'stroke-width':1.4,fill:'none'}); // fita
-    el(g,'line',{x1:x+12,y1:y+H-12,x2:x+40,y2:y+H-12,stroke:C.nevoa,'stroke-width':1.2,opacity:.45});   // vinco
-    if(i===0) FITA=f; CAIXAS.push(g); });
+['c2l1','c2l2','c2l3'].forEach(quebra);
+const CX=$('c2cx'); const CAIXAS=[];
+(function(){ const W=200,H=146,G=8;
+  const defs=el(CX,'defs',{}); const cp=el(el(defs,'clipPath',{id:'jan'}),'rect',{x:0,y:664,width:1080,height:CHY-664});
+  const grp=el(CX,'g',{'clip-path':'url(#jan)'});
+  const pos=[[80,0],[288,0],[496,0],[704,0],[184,1],[392,1],[600,1]];
+  pos.forEach(([x,r])=>{ const y=CHY-(r+1)*H-r*G; const g=el(grp,'g',{});
+    el(g,'rect',{x:x+1.5,y:y+1.5,width:W-3,height:H-3,fill:C.bordo,stroke:C.nevoa,'stroke-width':3});
+    el(g,'rect',{x:x+1.5,y:y+34,width:W-3,height:2.5,fill:C.nevoa,opacity:.55});          // aba
+    const fita=el(g,'rect',{x:x+W/2-15,y:y+1.5,width:30,height:0,fill:C.nevoa});          // fita
+    el(g,'rect',{x:x+18,y:y+H-30,width:44,height:2.5,fill:C.nevoa,opacity:.4});            // vinco
+    CAIXAS.push({g,fita,fh:H*.44}); });
 })();
-const COTA = fileteV($('c2cota'),972,860,616,C.nevoa,{passo:30,ponta:18,menor:7,op:.45});
+// cota de altura do estoque
+const COTA=(()=>{ const g=el(CX,'g',{}); const x=962, y1=CHY-16, y2=CHY-2*146-8;
+  const L=el(g,'path',{d:`M${x} ${y1} V${y2}`,stroke:C.nevoa,'stroke-width':3,fill:'none'});
+  const a=el(g,'rect',{x:x-14,y:y2-1.5,width:28,height:3,fill:C.nevoa}); const b=el(g,'rect',{x:x-14,y:y1-1.5,width:28,height:3,fill:C.nevoa});
+  const ticks=[]; for(let y=y1-36;y>y2+18;y-=36) ticks.push(el(g,'rect',{x:x-9,y:y-1,width:9,height:2,fill:C.nevoa,opacity:.6}));
+  return {L,a,b,ticks}; })();
 
-// =============== CENA 3 · abertura: três elos ===============
-const EI=[]; const EIL=[];
-(function(){ const s=$('c3ielos'); const R=76, xs=[264,540,816], y=640;
-  xs.forEach(x=>EI.push(el(s,'circle',{cx:x,cy:y,r:R,fill:'none',stroke:C.nevoa,'stroke-width':3,transform:`rotate(-90 ${x} ${y})`})));
-  for(let i=0;i<2;i++) EIL.push(el(s,'path',{d:`M${xs[i]+R} ${y} H${xs[i+1]-R}`,stroke:C.nevoa,'stroke-width':3,fill:'none'}));
+// =============== BARRA DAS TRÊS PROTEÇÕES ===============
+const BR=$('barra'); const SEG=[]; const SW=(920-2*20)/3;
+['CNPJ E NOTA','LAUDO DO LOTE','CATEGORIA'].forEach((nome,i)=>{ const x=80+i*(SW+20);
+  const base=el(BR,'rect',{x,y:296,width:0,height:6,fill:C.nevoa,opacity:.28});
+  const fill=el(BR,'rect',{x,y:296,width:0,height:6,fill:C.perola});
+  const tx=el(BR,'text',{x,y:336,fill:C.nevoa,'font-family':'DM Mono','font-weight':500,'font-size':21,'letter-spacing':3,opacity:0},nome);
+  SEG.push({x,base,fill,tx}); });
+
+// =============== CENA 3 abertura ===============
+['c3il1','c3il2','c3il3'].forEach(quebra);
+
+// =============== CENA 3a · nota fiscal ===============
+['c3ak','c3a1','c3a2','c3a3'].forEach(quebra); PAL.c3a1[0].innerHTML='CNP<span style="margin-left:-.13em">J</span>';
+const NF=$('c3anf'); let NFG, NFHL, NFCAMPOS=[];
+(function(){ const x0=80,y0=652,w=920,h=420; NFG=el(NF,'g',{});
+  el(NFG,'rect',{x:x0,y:y0,width:w,height:h,fill:C.nevoa});
+  el(NFG,'text',{x:x0+36,y:y0+50,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':26,'letter-spacing':3},'NOTA FISCAL');
+  el(NFG,'rect',{x:x0+w-36-150,y:y0+32,width:150,height:16,fill:C.vinho,opacity:.22});
+  el(NFG,'rect',{x:x0+36,y:y0+72,width:w-72,height:2.5,fill:C.vinho,opacity:.3});
+  // destaque latão (marca-texto) no campo do CNPJ
+  NFHL=el(NFG,'rect',{x:x0+24,y:y0+92,width:0,height:84,fill:C.latao});
+  const lab=(t,y)=>el(NFG,'text',{x:x0+36,y,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':19,'letter-spacing':3,opacity:.72},t);
+  lab('CNPJ',y0+120);
+  // número do CNPJ desenhado como blocos (sem algarismos)
+  const g1=el(NFG,'g',{}); let cx=x0+36; [2,3,3,4,2].forEach((n,gi)=>{ for(let k=0;k<n;k++){ el(g1,'rect',{x:cx,y:y0+134,width:22,height:28,rx:3,fill:C.vinho}); cx+=27; } cx+=gi===2?30:18; });
+  NFCAMPOS.push(g1);
+  lab('EMITENTE',y0+212); const g2=el(NFG,'g',{}); el(g2,'rect',{x:x0+36,y:y0+226,width:560,height:22,fill:C.vinho,opacity:.8}); NFCAMPOS.push(g2);
+  lab('DESTINATÁRIO',y0+282); const g3=el(NFG,'g',{}); el(g3,'rect',{x:x0+36,y:y0+296,width:470,height:22,fill:C.vinho,opacity:.8}); NFCAMPOS.push(g3);
+  const g4=el(NFG,'g',{}); [[352,640],[378,560],[404,600]].forEach(([dy,ww])=>{ el(g4,'rect',{x:x0+36,y:y0+dy-10,width:ww,height:10,fill:C.vinho,opacity:.32}); el(g4,'rect',{x:x0+w-36-120,y:y0+dy-10,width:120,height:10,fill:C.vinho,opacity:.32}); }); NFCAMPOS.push(g4);
 })();
-
-// corrente pequena no topo das três tomadas (qual proteção está na tela)
-function corrPeq(id,ativo){ const s=$(id); const xs=[92,152,212], y=316, r=11;
-  for(let i=0;i<2;i++) el(s,'line',{x1:xs[i]+r,y1:y,x2:xs[i+1]-r,y2:y,stroke:C.nevoa,'stroke-width':2,opacity:.7});
-  xs.forEach((x,i)=>el(s,'circle',{cx:x,cy:y,r,fill:i===ativo?C.perola:'none',stroke:i===ativo?C.perola:C.nevoa,'stroke-width':2,opacity:i===ativo?1:.7})); }
-corrPeq('c3acorr',0); corrPeq('c3bcorr',1); corrPeq('c3ccorr',2);
-
-// =============== CENA 3a ===============
-const F3T = filete($('c3afio'),80,1000,470,C.nevoa,{passo:0});
-const F3D = (()=>{ const s=$('c3afio'); return el(s,'path',{d:'M80 640 H1000',stroke:C.bordo,'stroke-width':2,fill:'none'}); })();
-const F3A = filete($('c3afil'),80,1000,812,C.latao,{sw:2.5,passo:32,ponta:22,menor:9,op:.8});
 
 // =============== CENA 3b · laudo do lote x rótulo ===============
+['c3bl1','c3bl2','c3bl3'].forEach(quebra);
 const BARRAS=[3,1,1,2,1,3,1,1,2,2,1,3,1,2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,2,1,1,2,1,1,3,1,2];
-function codigo(s,x,y,w,h){ el(s,'rect',{x,y,width:w,height:h,fill:'none',stroke:C.nevoa,'stroke-width':1.4,opacity:.8});
-  const tot=BARRAS.reduce((a,b)=>a+b+1.4,0); const k=(w-40)/tot; let cx=x+20;
-  BARRAS.forEach(b=>{ el(s,'rect',{x:cx.toFixed(2),y:y+14,width:(b*k).toFixed(2),height:h-28,fill:C.nevoa}); cx+=(b+1.4)*k; }); }
-const LAUDO=$('c3blaudo'), ROT=$('c3brot');
-(function(){ // laudo: folha com canto dobrado
-  el(LAUDO,'path',{d:'M80 560 H432 L470 598 V1010 H80 Z',fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
-  el(LAUDO,'path',{d:'M432 560 V598 H470',fill:'none',stroke:C.nevoa,'stroke-width':1.3,opacity:.8});
-  [[112,676,300],[112,708,262],[112,740,286],[112,772,230]].forEach(([x,y,w])=>el(LAUDO,'line',{x1:x,y1:y,x2:x+w,y2:y,stroke:C.nevoa,'stroke-width':2,opacity:.38}));
-  codigo(LAUDO,112,872,326,96);
-  // rótulo: etiqueta de cantos arredondados
-  el(ROT,'rect',{x:590,y:560,width:410,height:250,rx:18,fill:C.vinho,stroke:C.nevoa,'stroke-width':1.6});
-  codigo(ROT,622,688,346,96);
+function codigo(g,x,y,w,h){ const tot=BARRAS.reduce((a,b)=>a+b+1.4,0); const k=w/tot; let cx=x;
+  BARRAS.forEach(b=>{ el(g,'rect',{x:cx.toFixed(2),y,width:(b*k).toFixed(2),height:h,fill:C.vinho}); cx+=(b+1.4)*k; }); }
+const DOC=$('c3bdoc'); let LAU, ROT, HL1, HL2, LIG;
+(function(){ LAU=el(DOC,'g',{}); ROT=el(DOC,'g',{});
+  // laudo: folha com canto dobrado
+  el(LAU,'path',{d:'M80 706 H450 L500 756 V1074 H80 Z',fill:C.nevoa});
+  el(LAU,'path',{d:'M450 706 V756 H500 Z',fill:C.vinho,opacity:.18});
+  el(LAU,'text',{x:112,y:756,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':24,'letter-spacing':3},'LAUDO');
+  [[800,330],[828,290],[856,312],[884,250]].forEach(([y,w])=>el(LAU,'rect',{x:112,y,width:w,height:9,fill:C.vinho,opacity:.3}));
+  HL1=el(LAU,'rect',{x:100,y:916,width:0,height:134,fill:C.latao});
+  el(LAU,'text',{x:112,y:946,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':19,'letter-spacing':3,opacity:.75},'LOTE');
+  codigo(LAU,112,960,356,74);
+  // rótulo do frasco: etiqueta de cantos arredondados
+  el(ROT,'rect',{x:604,y:770,width:396,height:270,rx:26,fill:C.nevoa});
+  el(ROT,'text',{x:636,y:818,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':24,'letter-spacing':3},'RÓTULO');
+  el(ROT,'rect',{x:636,y:838,width:200,height:9,fill:C.vinho,opacity:.3});
+  HL2=el(ROT,'rect',{x:624,y:874,width:0,height:146,fill:C.latao});
+  el(ROT,'text',{x:636,y:904,fill:C.vinho,'font-family':'DM Mono','font-weight':500,'font-size':19,'letter-spacing':3,opacity:.75},'LOTE');
+  codigo(ROT,636,918,332,84);
+  LIG=el(DOC,'path',{d:'M500 984 H552 V948 H604',stroke:C.latao,'stroke-width':5,fill:'none','stroke-linejoin':'round'});
 })();
-function rotulo(s,txt,x,y){ const t=el(s,'text',{x,y,fill:C.nevoa,'font-family':'DM Mono','font-weight':500,'font-size':24,'letter-spacing':3}); t.textContent=txt; return t; }
-rotulo(LAUDO,'LAUDO',112,612); rotulo(LAUDO,'LOTE',112,850); rotulo(ROT,'RÓTULO',622,612); rotulo(ROT,'LOTE',622,666);
-const LIG = el($('c3blig'),'path',{d:'M438 920 H500 Q514 920 514 906 V750 Q514 736 528 736 H622',stroke:C.latao,'stroke-width':3,fill:'none'});
-const LIGP=[el($('c3blig'),'circle',{cx:438,cy:920,r:6.5,fill:C.latao}),el($('c3blig'),'circle',{cx:622,cy:736,r:6.5,fill:C.latao})];
 let RISCO=null;
-function montaRisco(){ const n=$('c3bmarca'); const m=metr(n,'MARCA'); const y=Math.round(m.base-(m.base-m.topo)*.48);
-  RISCO=el($('c3brisco'),'path',{d:`M${Math.round(m.esq-12)} ${y} H${Math.round(m.dir+12)}`,stroke:C.bordo,'stroke-width':6,fill:'none'}); }
+function montaRisco(){ const n=$('c3bl3'), w=$('c3bmarca'); const cs=getComputedStyle(n); const cv=document.createElement('canvas').getContext('2d');
+  cv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const mx=cv.measureText('x'), mp=cv.measureText('.');
+  const lh=parseFloat(cs.lineHeight), fa=mx.fontBoundingBoxAscent, fd=mx.fontBoundingBoxDescent; const base=n.offsetTop+(lh-(fa+fd))/2+fa;
+  const y=base-mx.actualBoundingBoxAscent*.5; const x1=n.offsetLeft+w.offsetLeft-8, x2=n.offsetLeft+w.offsetLeft+w.offsetWidth-mp.width+4;
+  RISCO=el($('c3brisco'),'path',{d:`M${x1.toFixed(1)} ${y.toFixed(1)} H${x2.toFixed(1)}`,stroke:C.bordo,'stroke-width':10,fill:'none'}); }
 
 // =============== CENA 3c · categorias ===============
-const COLS=[]; (function(){ const s=$('c3ccols'); const Y0=380,Y1=962,W=206;
-  [[80,'COSMÉTICO'],[318,'INSUMO'],[556,'SUPLEMENTO']].forEach(([x,nome])=>{ const g=el(s,'g',{});
-    el(g,'rect',{x,y:Y0,width:W,height:Y1-Y0,fill:'none',stroke:C.nevoa,'stroke-width':1.6});
-    const t=el(g,'text',{x:x+W/2,y:Y0+44,'text-anchor':'middle',fill:C.perola,'font-family':'DM Mono','font-weight':500,'font-size':26,'letter-spacing':3}); t.textContent=nome;
-    el(g,'line',{x1:x+20,y1:Y0+72,x2:x+W-20,y2:Y0+72,stroke:C.nevoa,'stroke-width':1.2,opacity:.6});
-    // prateleiras com caixas pequenas (estoque organizado)
-    [[620,[[24,70,62],[104,58,48]]],[780,[[24,52,44],[86,84,74]]],[940,[[24,90,56],[124,58,40]]]].forEach(([py,cx])=>{
-      el(g,'line',{x1:x+12,y1:py,x2:x+W-12,y2:py,stroke:C.nevoa,'stroke-width':1.2,opacity:.55});
-      cx.forEach(([dx,w,h])=>{ el(g,'rect',{x:x+dx,y:py-h,width:w,height:h,fill:'none',stroke:C.nevoa,'stroke-width':1.3,opacity:.8});
-                               el(g,'line',{x1:x+dx,y1:py-h+12,x2:x+dx+w,y2:py-h+12,stroke:C.nevoa,'stroke-width':1,opacity:.5}); }); });
-    COLS.push(g); }); })();
-const F3C = filete($('c3cfil'),80,762,992,C.latao,{sw:2.5,passo:32,ponta:22,menor:9,op:.8});
-const FORA = el($('c3cfora'),'rect',{x:794,y:380,width:206,height:582,fill:'none',stroke:C.bordo,'stroke-width':3});
+['c3cl1','c3cl2','c3cfora','c3cfr'].forEach(quebra);
+const COL=$('c3ccol'); const COLS=[]; let FORA, CHAVE;
+(function(){ const Y0=598,Y1=1000,W=212;
+  [[80,'COSMÉTICO'],[316,'INSUMO'],[552,'SUPLEMENTO']].forEach(([x,nome])=>{ const g=el(COL,'g',{});
+    el(g,'rect',{x,y:Y0,width:W,height:Y1-Y0,fill:C.bordo});
+    el(g,'text',{x:x+W/2,y:Y0+46,'text-anchor':'middle',fill:C.perola,'font-family':'DM Mono','font-weight':500,'font-size':22,'letter-spacing':2.5},nome);
+    el(g,'rect',{x:x+18,y:Y0+68,width:W-36,height:2.5,fill:C.nevoa,opacity:.5});
+    [[790,[[22,74,70],[108,60,52]]],[892,[[22,54,46],[88,90,80]]],[986,[[22,96,62],[130,58,42]]]].forEach(([py,cxs])=>{
+      el(g,'rect',{x:x+12,y:py,width:W-24,height:4,fill:C.nevoa,opacity:.7});
+      cxs.forEach(([dx,w,h])=>{ el(g,'rect',{x:x+dx,y:py-h,width:w,height:h,fill:C.nevoa,opacity:.86}); el(g,'rect',{x:x+dx,y:py-h+12,width:w,height:2,fill:C.bordo,opacity:.6}); }); });
+    COLS.push(g); });
+  FORA=el(COL,'rect',{x:789.5,y:Y0+1.5,width:209,height:Y1-Y0-3,fill:'none',stroke:C.bordo,'stroke-width':3,'stroke-dasharray':'12 10'});
+  CHAVE=el(COL,'path',{d:'M82 1004 V1018 H762 V1004',stroke:C.latao,'stroke-width':5,fill:'none','stroke-linejoin':'miter'});
+})();
+
+// =============== CENA 4 e FECHO ===============
+['c4l1','c4l2','chamada'].forEach(quebra);
 
 // =============== relógio determinístico: tempo = quadro/30 ===============
 window.renderFrame = function(f){
   const t=f/FPS;
   for(const [id,a,b] of CENAS) $(id).style.display=(f>=a&&f<b)?'block':'none';
-  $('fxcorr').style.display = f<F.c4 ? 'block':'none';
   $('fxchao').style.display = f<F.c3i ? 'block':'none';
   $('fxcred').style.display = f<F.c3i ? 'block':'none';
+  $('fxbarra').style.display = (f>=F.c3i && f<F.c4) ? 'block':'none';
 
-  // corrente de procedência: três elos faltando; cada proteção fecha um
-  for(const k of GAP){ const E=ELOS[k], tf=FECHA[k];
-    E.ph.setAttribute('opacity', (f>=F.c3i && t<tf) ? .9 : 0);
-    desenha(E.c,t,tf,.4); }
-  for(const {k,l} of LINKS){ const g=[k,k+1].filter(j=>GAP.includes(j)); const tf=g.length?Math.max(...g.map(j=>FECHA[j])):-1;
-    if(tf<0) continue; desenha(l,t,tf+.12,.3); }
-  // as pontas partidas somem quando o elo vizinho se fecha
-  PONTAS[0].style.opacity = t>=FECHA['-1']+.1 ? 0 : 1; PONTAS[1].style.opacity = t>=FECHA['1']+.1 ? 0 : 1;
+  // luz: acompanha o assunto de cada cena, quase parada
+  if(f<F.c2) luz(300, 560-t*6, .40); else if(f<F.c3i) luz(560,520,.34); else if(f<F.c3a) luz(420,760,.38);
+  else if(f<F.c4) luz(540,700,.30); else if(f<F.c5) luz(420,720,.36); else luz(540,620,.34);
 
-  // CENA 1: número e fonte já no quadro 0; régua mede "1"; chão fecha o cartão em "numa só apreensão"
-  cam('cam1',t,0,4.0,80,860);
-  revela(T1.r,t,-0.45,.7,T1.w);
-  entra($('c1n1'),t,-0.32); entra($('c1n2'),t,-0.18);
-  if(f<F.c2 && !REGUA) montaRegua(); if(REGUA) revela(REGUA.r,t,-0.12,.8,REGUA.w);
-  entra($('c1fr'),t,1.00);
-  revela(CHAO.r,t,2.76,.55,CHAO.w);
+  // ---------- CENA 1: o "1" já está na tela no quadro 0 e assenta; cada palavra entra quando é falada ----------
+  { const e=expoOut(P(t,0,1.1)); const s=1+.04*(1-e)+.025*P(t,0,4); $('cam1').style.transformOrigin='225px 565px'; $('cam1').style.transform=`scale(${s.toFixed(5)})`; }
+  fala('c1t',t,[0.30],.7);
+  fala('c1f1',t,[1.00,1.12]); fala('c1f2',t,[1.76]);
+  // "apreensão": o chão bordô sobe e fecha o cartão
+  { const e=expoOut(P(t,3.22,.75)); const y=1920-(1920-CHY)*e; CHAO.setAttribute('y',y.toFixed(2)); CHAO.setAttribute('height',(1920-y).toFixed(2));
+    largura(CHAOL,t,2.80,.5,1080); }
 
-  // CENA 2: caixas entram uma a uma (a primeira leva a fita, junto com o som)
-  const t2=F.c2/FPS; cam('cam2',t,t2,F.c3i/FPS,80,860);
-  CAIXAS.forEach((g,i)=>entra(g,t,i?t2+i*.24:t2-.12,20)); desenha(FITA,t,t2+.02,.48);
-  entra($('c2t1'),t,4.60); entra($('c2t2'),t,4.75); entra($('c2t3'),t,4.90);
-  entra($('c2rot'),t,5.60);
-  sobeV(COTA,t,7.36,.6);
+  // ---------- CENA 2: estoque ----------
+  const t2=F.c2/FPS; cam('cam2',t,t2,F.c3i/FPS,80,CHY,.03);
+  fala('c2l1',t,[4.62,4.89,5.28],.6); fala('c2l2',t,[5.90,6.00,6.10]); fala('c2l3',t,[6.48,6.59]);
+  CAIXAS.forEach((c,i)=>{ caiG(c.g,t,(t2-.10)+i*.34,150,.55); });
+  CAIXAS.forEach((c,i)=>{ c.fita.setAttribute('height',(c.fh*quartOut(P(t, i?(t2-.10)+i*.34+.25:t2+.02, i?.01:.42))).toFixed(2)); });
+  { const p=P(t,7.36,.7); const e=quartInOut(p); desenha(COTA.L,t,7.36,.7,quartInOut);
+    COTA.a.setAttribute('opacity', p>=.98?1:0); COTA.b.setAttribute('opacity',p>0?1:0);
+    COTA.ticks.forEach((k,i)=>k.setAttribute('opacity', e*(COTA.ticks.length)>i+.5?.6:0)); }
+  { const e=expoOut(P(t,5.60,.6)); $('c2rot').style.opacity=clamp((t-5.6)/.15,0,1); $('c2rot').style.transform=`translateY(${((1-e)*30).toFixed(2)}px)`; }
 
-  // CENA 3 abertura: "Três · coisas · protegem"
-  const ti=F.c3i/FPS; cam('cam3i',t,ti,F.c3a/FPS,540,640,.025);
-  [9.19,9.80,10.16].forEach((t0,i)=>desenha(EI[i],t,t0,.42)); desenha(EIL[0],t,9.70,.25); desenha(EIL[1],t,10.06,.25);
+  // ---------- BARRA das três proteções ----------
+  const ti=F.c3i/FPS;
+  SEG.forEach((s,i)=>{ largura(s.base,t,ti-.16+i*.06,.5,SW,quartOut); s.tx.setAttribute('opacity', clamp((t-(ti+.1+i*.08))/.2,0,1)*.55);
+    const tf=[F.c3a,F.c3b,F.c3c][i]/FPS; largura(s.fill,t,tf-.04,.32,SW,quartOut);
+    if(t>=tf-.04){ s.tx.setAttribute('fill',C.perola); s.tx.setAttribute('opacity',1); } else s.tx.setAttribute('fill',C.nevoa); });
 
-  // 3a
-  const ta=F.c3a/FPS; cam('cam3a',t,ta,F.c3b/FPS,80,640);
-  revela(F3T.r,t,ta-.12,.45,F3T.w); desenha(F3D,t,ta,.5);
-  entra($('c3a1'),t,ta-.1); entra($('c3a2'),t,13.55); revela(F3A.r,t,13.78,.55,F3A.w);
+  // ---------- CENA 3 abertura ----------
+  cam('cam3i',t,ti,F.c3a/FPS,80,760,.035);
+  fala('c3il1',t,[9.20,9.88]); fala('c3il2',t,[10.20]); fala('c3il3',t,[10.66]);
 
-  // 3b
-  const tb=F.c3b/FPS; cam('cam3b',t,tb,F.c3c/FPS,80,780);
-  entra($('c3b1'),t,tb-.1); entra($('c3b2'),t,tb+.05);
-  entra(LAUDO,t,15.00,20); entra(ROT,t,15.22,20);
-  desenha(LIG,t,15.54,.45); LIGP.forEach((p,i)=>p.setAttribute('opacity', t>=15.54+(i?0.42:0)?1:0));
-  if(f>=F.c3b && f<F.c3c && !RISCO) montaRisco();
-  entra($('c3bmarca'),t,16.72); if(RISCO) desenha(RISCO,t,17.07,.3);
+  // ---------- 3a ----------
+  const ta=F.c3a/FPS; cam('cam3a',t,ta,F.c3b/FPS,80,700);
+  sobeG(NFG,t,ta-.08,110,.75);
+  NFCAMPOS.forEach((g,i)=>g.setAttribute('opacity', clamp((t-(ta+.22+i*.09))/.12,0,1)));
+  fala('c3ak',t,[11.53,11.90]); fala('c3a1',t,[12.11],.7);
+  largura(NFHL,t,12.16,.42,520,quartOut);
+  fala('c3a2',t,[13.58,13.75]); fala('c3a3',t,[14.02]);
 
-  // 3c
-  const tc=F.c3c/FPS; cam('cam3c',t,tc,F.c4/FPS,80,700);
-  COLS.forEach((g,i)=>entra(g,t,tc-.1+i*.15,20));
-  revela(F3C.r,t,19.14,.55,F3C.w);
-  entra(FORA,t,19.86,20); entra($('c3cfora_t'),t,19.98); entra($('c3cfrase'),t,20.10);
+  // ---------- 3b ----------
+  const tb=F.c3b/FPS; cam('cam3b',t,tb,F.c3c/FPS,80,880);
+  sobeG(LAU,t,tb-.08,110,.75); sobeG(ROT,t,tb+.06,110,.75);
+  fala('c3bl1',t,[15.02,15.41,15.54]); fala('c3bl2',t,[15.84,15.95]); fala('c3bl3',t,[16.72,16.93,17.07]);
+  largura(HL1,t,15.54,.34,380,quartOut); largura(HL2,t,15.70,.34,358,quartOut); desenha(LIG,t,15.62,.3);
+  if(f>=F.c3b && f<F.c3c && !RISCO) montaRisco(); if(RISCO) desenha(RISCO,t,17.30,.28);
 
-  // 4: frase parada, fundo limpo
-  const t4=F.c4/FPS; entra($('c4t1'),t,t4-.1); entra($('c4t2'),t,22.62);
+  // ---------- 3c ----------
+  const tc=F.c3c/FPS; cam('cam3c',t,tc,F.c4/FPS,80,800);
+  COLS.forEach((g,i)=>sobeG(g,t,tc-.08+i*.12,140,.7));
+  fala('c3cl1',t,[18.63,18.94,19.00]); fala('c3cl2',t,[19.14],.7);
+  FORA.setAttribute('opacity', clamp((t-19.86)/.12,0,1)); fala('c3cfora',t,[19.90]);
+  desenha(CHAVE,t,20.06,.5,quartInOut);
+  fala('c3cfr',t,[20.10,20.18,20.26,20.34,20.42]);
 
-  // fecho: logo parado desde o corte; só a chamada entra
-  entra($('chamada'),t,26.80);
+  // ---------- 4: frase parada ----------
+  fala('c4l1',t,[F.c4/FPS-.06],.8); fala('c4l2',t,[22.69,23.03,23.15]);
 
-  const c=LEG.find(([a,b])=>f>=Math.round(a*FPS)&&f<Math.round(b*FPS)); // por quadro: a legenda troca exatamente no corte
+  // ---------- fecho: logo parado desde o corte (com o carimbo); chamada entra com a fala ----------
+  fala('chamada',t,[26.80,27.32]);
+  { const e=expoOut(P(t,F.c5/FPS,.35)); $('logo').style.transform=`scale(${(1+.05*(1-e)).toFixed(5)})`; $('logo').style.transformOrigin='540px 590px'; }
+
+  const c=LEG.find(([a,b])=>f>=Math.round(a*FPS)&&f<Math.round(b*FPS));
   $('leg').style.display=c?'block':'none'; if(c) $('legtxt').innerHTML=c[2];
 };
 window.mostrarGuias = on => { $('guias').style.display = on?'block':'none'; };
 window.modoCapa = function(){
   document.body.classList.add('capa');
-  window.renderFrame(110); window.renderFrame(110);
-  $('fxcorr').style.display='none'; $('leg').style.display='none';
-  const dy=94; ['c1','fxchao','fxcred'].forEach(id=>{ $(id).style.transform=`translateY(${dy}px)`; });
-  $('cam1').style.transform='none';
+  window.renderFrame(80); window.renderFrame(80);
+  $('leg').style.display='none'; $('fxchao').style.display='none';
+  const dy=92; ['c1','fxcred'].forEach(id=>{ $(id).style.transform=`translateY(${dy}px)`; });
+  $('cam1').style.transform='none'; luz(300,600,.40);
 };
 window.pronto = document.fonts.ready.then(()=>true);
 </script>

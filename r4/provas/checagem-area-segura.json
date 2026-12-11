@@ -1,106 +1,121 @@
 {
- "c1": {
-  "elementos": 5,
+ "c1-inicio": {
+  "quadro": 0,
+  "textos": 3,
   "fora": [],
-  "legenda": {
-   "l": 262,
-   "r": 818,
-   "t": 1162,
-   "b": 1248,
-   "linhas": 1
-  }
+  "tinta": [
+   "c1n: 1 → x 76–371, y 341–809",
+   "credtxt: ICTQ · 2026 · 1º TRIMESTRE → x 132–577, y 292–312",
+   "legtxt: Uma toneladade peptídeo irre → x 263–817, y 1119–1240"
+  ]
+ },
+ "c1": {
+  "quadro": 118,
+  "textos": 6,
+  "fora": [],
+  "tinta": [
+   "c1n: 1 → x 78–369, y 345–805",
+   "c1f1: de peptídeo → x 427–744, y 701–760",
+   "c1f2: irregular → x 429–650, y 772–829",
+   "c1t: TONELADA → x 69–1000, y 849–986",
+   "credtxt: ICTQ · 2026 · 1º TRIMESTRE → x 132–577, y 292–312",
+   "legtxt: numa só apreensão. → x 276–802, y 1181–1239"
+  ]
  },
  "c2": {
-  "elementos": 6,
+  "quadro": 275,
+  "textos": 6,
   "fora": [],
-  "legenda": {
-   "l": 217,
-   "r": 863,
-   "t": 1096,
-   "b": 1248,
-   "linhas": 2
-  }
+  "tinta": [
+   "credtxt: ICTQ · 2026 · 1º TRIMESTRE → x 132–577, y 292–312",
+   "c2l1: Quem compra assina → x 80–981, y 324–421",
+   "c2l2: pelo que entra → x 77–704, y 424–521",
+   "c2l3: no estoque. → x 78–573, y 540–622",
+   "c2rot: VIRACOPOS · 1º TRIMESTRE DE  → x 80–632, y 1034–1051",
+   "legtxt: Não perde só o dinheirodo pe → x 231–850, y 1115–1239"
+  ]
  },
  "c3i": {
-  "elementos": 1,
+  "quadro": 334,
+  "textos": 7,
   "fora": [],
-  "legenda": {
-   "l": 167,
-   "r": 913,
-   "t": 1162,
-   "b": 1248,
-   "linhas": 1
-  }
+  "tinta": [
+   "text: CNPJ E NOTA → x 80–247, y 321–336",
+   "text: LAUDO DO LOTE → x 395–591, y 321–336",
+   "text: CATEGORIA → x 707–843, y 321–336",
+   "c3il1: Três coisas → x 77–856, y 498–625",
+   "c3il2: protegem → x 76–761, y 685–823",
+   "c3il3: você. → x 77–375, y 824–948",
+   "legtxt: Três coisas protegem você. → x 177–897, y 1183–1240"
+  ]
  },
  "c3a": {
-  "elementos": 3,
+  "quadro": 438,
+  "textos": 8,
   "fora": [],
-  "legenda": {
-   "l": 285,
-   "r": 795,
-   "t": 1096,
-   "b": 1248,
-   "linhas": 2
-  }
+  "tinta": [
+   "text: CNPJ E NOTA → x 80–247, y 321–336",
+   "text: LAUDO DO LOTE → x 395–591, y 321–336",
+   "text: CATEGORIA → x 707–843, y 321–336",
+   "c3ak: Compra com → x 80–267, y 367–386",
+   "c3a1: CNPJ → x 76–461, y 432–565",
+   "c3a2: e nota → x 575–784, y 430–485",
+   "c3a3: fiscal. → x 566–757, y 506–590",
+   "legtxt: Compra com CNPJe nota fiscal → x 297–780, y 1118–1226"
+  ]
  },
  "c3b": {
-  "elementos": 8,
+  "quadro": 528,
+  "textos": 7,
   "fora": [],
-  "legenda": {
-   "l": 345,
-   "r": 735,
-   "t": 1162,
-   "b": 1248,
-   "linhas": 1
-  }
+  "tinta": [
+   "text: CNPJ E NOTA → x 80–247, y 321–336",
+   "text: LAUDO DO LOTE → x 395–591, y 321–336",
+   "text: CATEGORIA → x 707–843, y 321–336",
+   "c3bl1: Laudo do lote → x 79–669, y 370–446",
+   "c3bl2: que chegou, → x 79–582, y 468–564",
+   "c3bl3: não da marca. → x 79–639, y 567–641",
+   "legtxt: não da marca. → x 358–720, y 1183–1226"
+  ]
  },
  "c3c": {
-  "elementos": 6,
+  "quadro": 643,
+  "textos": 11,
   "fora": [],
-  "legenda": {
-   "l": 156,
-   "r": 924,
-   "t": 1162,
-   "b": 1248,
-   "linhas": 1
-  }
+  "tinta": [
+   "text: CNPJ E NOTA → x 80–247, y 321–336",
+   "text: LAUDO DO LOTE → x 395–591, y 321–336",
+   "text: CATEGORIA → x 707–843, y 321–336",
+   "c3cl1: Dentro de uma → x 79–748, y 371–449",
+   "c3cl2: categoria. → x 79–501, y 473–572",
+   "text: COSMÉTICO → x 117–258, y 618–639",
+   "text: INSUMO → x 385–477, y 623–639",
+   "text: SUPLEMENTO → x 595–752, y 623–639",
+   "c3cfora: fora → x 884–950, y 798–826",
+   "c3cfr: injetável sem registro fica  → x 82–570, y 1050–1086",
+   "legtxt: com registro ou notificação. → x 168–908, y 1183–1240"
+  ]
  },
  "c4": {
-  "elementos": 3,
+  "quadro": 790,
+  "textos": 3,
   "fora": [],
-  "legenda": {
-   "l": 184,
-   "r": 896,
-   "t": 1096,
-   "b": 1248,
-   "linhas": 2
-  }
+  "tinta": [
+   "c4l1: Procedência → x 69–950, y 546–684",
+   "c4l2: antes do preço. → x 81–888, y 742–865",
+   "legtxt: É o que separa fornecedorde  → x 198–884, y 1105–1226"
+  ]
  },
  "c5": {
-  "elementos": 4,
+  "quadro": 892,
+  "textos": 4,
   "fora": [],
-  "legenda": {
-   "l": 223,
-   "r": 857,
-   "t": 1096,
-   "b": 1248,
-   "linhas": 2
-  }
- },
- "larguras": {
-  "c1n2": "0→0",
-  "c1fr": "0→0",
-  "c2t1": "0→0",
-  "c2t2": "0→0",
-  "c2rot": "0→0",
-  "credtxt": "0→0",
-  "c3a2": "0→0",
-  "c3b1": "0→0",
-  "c3cfrase": "0→0",
-  "c4t2": "0→0",
-  "logo": "278→802",
-  "assin": "315→765",
-  "chamada": "-4→1084"
+  "tinta": [
+   "logo: Allyvia → x 212–870, y 453–660",
+   "assin: Peptídeos para profissionais → x 292–788, y 783–822",
+   "chamada: Comente PROCEDÊNCIA → x 252–827, y 945–993",
+   "legtxt: Comente procedênciaque a equ → x 235–842, y 1117–1239"
+  ]
  },
  "legendas": [
   "0.00 251→829 (578 px, 2 linha/s)",
